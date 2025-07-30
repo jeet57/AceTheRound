@@ -566,31 +566,129 @@ export default function App() {
     question:
       "Implement global state using Context API + useReducer. Manage a simple cart with actions like ADD_ITEM, REMOVE_ITEM.",
     answer: ``,
-    code: `import React, { createContext, useReducer, useContext } from "react";
+    code: `1. Create the Context and Reducer
+    // CartContext.js
+import React, { createContext, useReducer, useContext } from 'react';
 
-    const CartContext = createContext();
-    
-    const reducer = (state, action) => {
-      switch (action.type) {
-        case "ADD_ITEM":
-          return [...state, action.payload];
-        case "REMOVE_ITEM":
-          return state.filter(item => item.id !== action.payload.id);
-        default:
-          return state;
-      }
-    };
-    
-    export const CartProvider = ({ children }) => {
-      const [state, dispatch] = useReducer(reducer, []);
-      return (
-        <CartContext.Provider value={{ state, dispatch }}>
-          {children}
-        </CartContext.Provider>
-      );
-    };
-    
-    export const useCart = () => useContext(CartContext);`,
+// Initial state
+const initialState = {
+  cart: [],
+};
+
+// Reducer function
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'ADD_ITEM':
+      return {
+        ...state,
+        cart: [...state.cart, action.payload],
+      };
+    case 'REMOVE_ITEM':
+      return {
+        ...state,
+        cart: state.cart.filter(item => item.id !== action.payload.id),
+      };
+    default:
+      return state;
+  }
+}
+
+// Create Context
+const CartContext = createContext();
+
+// Provider component
+export function CartProvider({ children }) {
+  const [state, dispatch] = useReducer(cartReducer, initialState);
+  return (
+    <CartContext.Provider value={{ state, dispatch }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+// Custom hook for easy access
+export function useCart() {
+  return useContext(CartContext);
+}
+
+2. Wrap your App in CartProvider
+// App.js
+import React from 'react';
+import { CartProvider } from './CartContext';
+import ProductList from './ProductList';
+import Cart from './Cart';
+
+function App() {
+  return (
+    <CartProvider>
+      <h1>My Shop</h1>
+      <ProductList />
+      <Cart />
+    </CartProvider>
+  );
+}
+
+export default App;
+
+3. Dispatch Actions in Components
+// ProductList.js
+import React from 'react';
+import { useCart } from './CartContext';
+
+const sampleProducts = [
+  { id: 1, name: 'Shoes' },
+  { id: 2, name: 'Hat' },
+];
+
+function ProductList() {
+  const { dispatch } = useCart();
+
+  const addToCart = (product) => {
+    dispatch({ type: 'ADD_ITEM', payload: product });
+  };
+
+  return (
+    <div>
+      {sampleProducts.map(product => (
+        <div key={product.id}>
+          {product.name}
+          <button onClick={() => addToCart(product)}>Add to Cart</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default ProductList;
+
+🛒 View & Remove from Cart
+// Cart.js
+import React from 'react';
+import { useCart } from './CartContext';
+
+function Cart() {
+  const { state, dispatch } = useCart();
+
+  const removeFromCart = (item) => {
+    dispatch({ type: 'REMOVE_ITEM', payload: item });
+  };
+
+  return (
+    <div>
+      <h2>Cart</h2>
+      {state.cart.length === 0 && <p>Cart is empty</p>}
+      {state.cart.map(item => (
+        <div key={item.id}>
+          {item.name}
+          <button onClick={() => removeFromCart(item)}>Remove</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Cart;
+`,
   },
   {
     qID: 28,
