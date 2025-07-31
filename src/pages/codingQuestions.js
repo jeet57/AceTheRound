@@ -776,24 +776,23 @@ export default Cart;
   {
     qID: 31,
     question:
-      "Count the occurrence of keys and convert the result into array of objects where each object belongs to one key and it's occurrence (count)",
+      "Extract city and code using destructuring",
     answer: ``,
     code: `// Example data
-    const aob = 
-    [
-        { framework: 'React.JS', website: 'Paypal' },
-        { framework: 'React.JS', website: 'Tesla' },
-        { framework: 'Angular', website: 'Google' },
-        { framework: 'Vue.JS', website: 'Vue' },
-        { framework: 'JavaScript', website: 'inblack67' },
-    ]
+    const user = {
+  name: "Alice",
+  address: {
+    city: "Wonderland",
+    zip: {
+      code: 12345
+    }
+  }
+};
     
     // output:-
-// [
-//     { victim: 'React.JS', count: 2 },
-//     { victim: 'Angular', count: 1 },
-//     { victim: 'Vue.JS', count: 1 },
-//     { victim: 'JavaScript', count: 1 }
-// ]`,
+const {address:{city,zip:{code}}}=user
+console.log(city); // "Wonderland"
+console.log(code); // 12345
+`,
   },
 ];
