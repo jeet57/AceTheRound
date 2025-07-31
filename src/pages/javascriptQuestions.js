@@ -829,4 +829,44 @@ function ScrollTracker() {
 | Example      | Wait 500ms after typing stops          | Run every 1s while scrolling |
 `,
   },
+   {
+    qID: 21,
+    question: "what is Promises?",
+    answer: `A Promise represents a value that is not available yet, but will be resolved (or rejected) in the future.
+    🔁 States of a Promise
+A Promise has three possible states:
+Pending – initial state, not yet fulfilled or rejected.
+Fulfilled – the operation completed successfully.
+Rejected – the operation failed.`,
+    code: `🔧 Creating a Promise
+    const promise = new Promise((resolve, reject) => {
+  // Simulate async operation (e.g. network request)
+  setTimeout(() => {
+    const success = true;
+    if (success) {
+      resolve("Data loaded");
+    } else {
+      reject("Failed to load data");
+    }
+  }, 1000);
+});
+
+📥 Using a Promise
+promise
+  .then((result) => {
+    console.log("Success:", result); // Success: Data loaded
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+.then() handles success.
+.catch() handles failure.
+
+✅ Real-World Example
+fetch("https://api.example.com/data") // returns a Promise
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(err => console.error("Fetch error:", err));
+`,
+  },
 ];
