@@ -20,6 +20,10 @@ const InterviewPrepPage = () => {
   useEffect(() => {
     setPage(1);
   }, [topicKey]); // or [topic] if topicKey isn't available
+  // 🔼 Scroll to top when the page changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [page]);
 
   if (!topic) {
     return (
@@ -46,14 +50,13 @@ const InterviewPrepPage = () => {
       <Typography variant="h4" gutterBottom>
         {topic.title || "Interview Prep"}
       </Typography>
+      {topic.description && (
+        <Typography variant="body1" gutterBottom>
+          {topic.description}
+        </Typography>
+      )}
 
       <Paper sx={{ p: 3 }}>
-        {topic.description && (
-          <Typography variant="body1" gutterBottom>
-            {topic.description}
-          </Typography>
-        )}
-
         {currentContent.map((qa, index) => (
           <React.Fragment key={qa.qID || startIndex + index}>
             <Box sx={{ mb: 4 }}>
