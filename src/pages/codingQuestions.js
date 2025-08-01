@@ -795,4 +795,250 @@ console.log(city); // "Wonderland"
 console.log(code); // 12345
 `,
   },
+   {
+    qID: 32,
+    question:"flatten a nested JavaScript object so that all nested keys are brought to the top level, with their key paths represented as strings using dot notation.",
+    answer: ``,
+    code: `function flattenObject(obj, prefix = '', result = {}) {
+  for (const key in obj) {
+    const value = obj[key];
+    const newKey = prefix ? `${prefix}.${key}` : key;
+
+    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      flattenObject(value, newKey, result);
+    } else {
+      result[newKey] = value;
+    }
+  }
+  return result;
+}
+
+// Example usage:
+const input = {
+  a: 5,
+  b: 6,
+  c: {
+    f: 9,
+    g: {
+      m: 17,
+      n: 3,
+    },
+  },
+};
+
+const flattened = flattenObject(input);
+console.log(flattened);
+//Output:
+// {
+//   a: 5,
+//   b: 6,
+//   "c.f": 9,
+//   "c.g.m": 17,
+//   "c.g.n": 3
+// }
+`,
+  },
+   {
+    qID: 33,
+    question:"What is output of this?",
+    answer: `🔢 Execution Order
+Synchronous (runs immediately):
+1.console.log('1') → prints: 1
+2.Inside Promise constructor:
+    console.log('4') → prints: 4
+3.console.log('8') → prints: 8
+    All this happens before any setTimeout runs.
+
+Asynchronous (setTimeouts + microtasks):
+After ~300ms:
+    console.log('3') → prints: 3
+    reject() → promise is rejected (first to settle)
+    .catch() is queued
+
+After ~500ms:
+    console.log('2') → prints: 2
+    resolve() is ignored because the promise is already settled (rejected)
+
+Then:
+    .catch() runs: console.log('6') → prints: 6
+    .finally() runs: console.log('7') → prints: 7`,
+  code: `console.log('1'); // (A)
+
+// Create a new Promise
+(new Promise((resolve, reject) => {
+  setTimeout(() => {
+    console.log('2'); // (E)
+    resolve(); 
+  }, 500);
+
+  setTimeout(() => {
+    console.log('3'); // (D)
+    reject();
+  }, 300);
+
+  console.log('4'); // (B)
+})
+  .then(() => {
+    console.log('5'); // (F)
+  })
+  .catch(() => {
+    console.log('6'); // (F-alt)
+  })
+  .finally(() => {
+    console.log('7'); // (G)
+  }));
+
+console.log('8'); // (C)
+//Output
+// 1
+// 4
+// 8
+// 3
+// 2
+// 6
+// 7
+`,
+  },
+  {
+    qID: 34,
+    question:"Flatten Deeply Nested Array",
+    answer: `Given a multi-dimensional array arr and a depth n, return a flattened version of that array.
+
+A multi-dimensional array is a recursive data structure that contains integers or other multi-dimensional arrays.
+
+A flattened array is a version of that array with some or all of the sub-arrays removed and replaced with the actual elements in that sub-array. This flattening operation should only be done if the current depth of nesting is less than n. The depth of the elements in the first array are considered to be 0.
+
+Please solve it without the built-in Array.flat method.
+
+ 
+
+Example 1:
+
+Input
+arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+n = 0
+Output
+[1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+
+Explanation
+Passing a depth of n=0 will always result in the original array. This is because the smallest possible depth of a subarray (0) is not less than n=0. Thus, no subarray should be flattened. 
+Example 2:
+
+Input
+arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+n = 1
+Output
+[1, 2, 3, 4, 5, 6, 7, 8, [9, 10, 11], 12, 13, 14, 15]
+
+Explanation
+The subarrays starting with 4, 7, and 13 are all flattened. This is because their depth of 0 is less than 1. However [9, 10, 11] remains unflattened because its depth is 1.
+Example 3:
+
+Input
+arr = [[1, 2, 3], [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+n = 2
+Output
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+Explanation
+The maximum depth of any subarray is 1. Thus, all of them are flattened.
+ 
+
+Constraints:
+
+0 <= count of numbers in arr <= 105
+0 <= count of subarrays in arr <= 105
+maxDepth <= 1000
+-1000 <= each number <= 1000
+0 <= n <= 1000`,
+    code: `function flattenToDepth(arr, depth, maxDepth) {
+  const result = [];
+
+  for (const item of arr) {
+    if (Array.isArray(item) && depth < maxDepth) {
+      // Recurse deeper
+      result.push(...flattenToDepth(item, depth + 1, maxDepth));
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+
+// Wrapper function
+function flatten(arr, n) {
+  return flattenToDepth(arr, 0, n);
+}
+const arr1 = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]];
+
+console.log(flatten(arr1, 0));
+// ➞ [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+
+console.log(flatten(arr1, 1));
+// ➞ [1, 2, 3, 4, 5, 6, 7, 8, [9, 10, 11], 12, 13, 14, 15]
+
+console.log(flatten(arr1, 2));
+// ➞ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+`,
+  },
+  {
+    qID: 35,
+    question:`Article Sorting -You're given an articles prop: an array of objects where each object includes:
+
+title (string),
+upvotes (number),
+date (string in YYYY-MM-DD format).
+By default, articles must be displayed sorted by descending upvotes.
+Clicking "Most Upvoted" sorts by upvotes descending, while "Most Recent" sorts by date descending`,
+    answer: ``,
+    code: `import "h8k-components";
+import { useState, useEffect } from "react";
+import Articles from "./components/Articles";
+
+function App({ articles }) {
+  const [filtered, setFiltered] = useState(articles || []);
+
+  const handleMostUpvoted = () =>
+    setFiltered([...articles].sort((a, b) => b.upvotes - a.upvotes));
+
+  const handleMostRecent = () =>
+    setFiltered([...articles].sort((a, b) => new Date(b.date) - new Date(a.date)));
+
+  useEffect(() => {
+    handleMostUpvoted(); // initialize with most-upvoted on mount
+  }, []);
+
+  return (
+    <>
+      <h8k-navbar header="Sorting Articles" />
+      <div className="navigation">
+        <button data-testid="most-upvoted-link" onClick={handleMostUpvoted}>Most Upvoted</button>
+        <button data-testid="most-recent-link" onClick={handleMostRecent}>Most Recent</button>
+      </div>
+      <Articles articles={filtered} />
+    </>
+  );
+}
+
+export default App;
+
+function Articles({ articles = [] }) {
+  return (
+    <table>
+      <tbody>
+        {articles.map(article => (
+          <tr data-testid="article" key={article.title}>
+            <td data-testid="article-title">{article.title}</td>
+            <td data-testid="article-upvotes">{article.upvotes}</td>
+            <td data-testid="article-date">{article.date}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+`,
+  },
 ];
