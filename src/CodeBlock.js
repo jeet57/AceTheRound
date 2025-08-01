@@ -13,8 +13,6 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import EditIcon from "@mui/icons-material/Edit";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 const CodeBlock = ({ language = "js", code }) => {
   const [copied, setCopied] = useState(false);
@@ -130,7 +128,7 @@ const CodeBlock = ({ language = "js", code }) => {
             wordBreak: "break-word",
           }}
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{codeValue}</ReactMarkdown>
+          {codeValue}
         </Box>
       )}
 
