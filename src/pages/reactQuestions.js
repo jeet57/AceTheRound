@@ -4,18 +4,19 @@ export const reactQuestions = [
     question:
       "What are the main differences between a class component and a functional component?",
     answer: "",
-    code: `   **Aspect**                           **Class Component**                                                                 **Functional Component**       
-| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Definition Syntax** | Uses ES6 'class' syntax                                                                  | Uses a plain JavaScript function (or arrow function)          |
-| **State Management**  | Uses 'this.state' and 'this.setState'                                                    | Uses the 'useState' hook                                      |
-| **Lifecycle Methods** | Uses explicit methods: 'componentDidMount', 'componentDidUpdate', 'componentWillUnmount' | Uses the 'useEffect' hook to mimic lifecycle behavior         |
-| **Hooks Support**     | ❌ Cannot use hooks                                                                       | ✅ Can use hooks ('useState', 'useEffect', 'useContext', etc.) |
-| **Code Verbosity**    | More verbose ('constructor', 'this', method binding)                                     | Cleaner and more concise                                      |
-| **Context Usage**     | Uses 'contextType' or 'Context.Consumer'                                                 | Uses 'useContext' hook                                        |
-| **'this' Keyword**    | Required for state, props, and methods                                                   | Not needed — simpler syntax                                   |
-| **Performance**       | Slightly heavier due to class overhead                                                   | Generally more performant and modern                          |
-| **Recommended Usage** | Older codebases, legacy components                                                       | Preferred in modern React development                         |
-`,
+    code: `
+  | **Aspect**            | **Class Component**                                                                  | **Functional Component**                                     |
+  |-----------------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------|
+  | **Definition Syntax** | Uses ES6 \`class\` syntax                                                              | Uses a plain JavaScript function (or arrow function)          |
+  | **State Management**  | Uses \`this.state\` and \`this.setState\`                                              | Uses the \`useState\` hook                                    |
+  | **Lifecycle Methods** | Uses explicit methods: \`componentDidMount\`, \`componentDidUpdate\`, \`componentWillUnmount\` | Uses the \`useEffect\` hook to mimic lifecycle behavior       |
+  | **Hooks Support**     | ❌ Cannot use hooks                                                                     | ✅ Can use hooks (\`useState\`, \`useEffect\`, \`useContext\`, etc.) |
+  | **Code Verbosity**    | More verbose (\`constructor\`, \`this\`, method binding)                               | Cleaner and more concise                                      |
+  | **Context Usage**     | Uses \`contextType\` or \`Context.Consumer\`                                           | Uses \`useContext\` hook                                      |
+  | **'this' Keyword**    | Required for state, props, and methods                                                 | Not needed — simpler syntax                                   |
+  | **Performance**       | Slightly heavier due to class overhead                                                 | Generally more performant and modern                          |
+  | **Recommended Usage** | Older codebases, legacy components                                                     | Preferred in modern React development                         |
+  `,
   },
   {
     qID: 2,
@@ -194,14 +195,30 @@ export const reactQuestions = [
   {
     qID: 9,
     question: "How would you optimize a large React application?",
-    answer: `Code Splitting and Lazy Loading - Use dynamic import() with React.lazy() and Suspense to load only what's needed.
-    const HeavyComponent = React.lazy(() => import('./HeavyComponent'));
-    Memoization & Preventing Unnecessary Renders - Use useMemo and useCallback to memoize expensive calculations and functions.
-    Virtualization - This renders only what’s visible in the viewport. Virtualize lists using libraries (e.g., react-window)
-    Avoiding Prop Drilling
-    Bundle Optimization - Use tools like Webpack, Vite, or ESBuild with tree-shaking enabled.
-    Performance Monitoring - Use Lighthouse, Web Vitals, and Sentry for real-time diagnostics.`,
-    code: ``,
+    answer: `Here are some common strategies to optimize performance in a large React app:
+  
+  1. **Code Splitting & Lazy Loading**  
+     Use \`React.lazy()\` and \`Suspense\` to load components only when they’re needed.
+  
+     \`\`\`jsx
+     const HeavyComponent = React.lazy(() => import('./HeavyComponent'));
+     \`\`\`
+  
+  2. **Memoization & Preventing Unnecessary Renders**  
+     Use \`useMemo\` and \`useCallback\` to avoid recalculating or recreating values/functions unnecessarily.
+  
+  3. **Virtualization**  
+     Render only what's visible in the viewport. Use libraries like \`react-window\` or \`react-virtualized\` for long lists.
+  
+  4. **Avoiding Prop Drilling**  
+     Use the Context API or state management libraries like Redux, Zustand, or Recoil to manage deeply nested state.
+  
+  5. **Bundle Optimization**  
+     Use modern bundlers (e.g., Webpack, Vite, ESBuild) with tree-shaking and code-splitting to reduce bundle size.
+  
+  6. **Performance Monitoring**  
+     Use tools like **Lighthouse**, **Web Vitals**, **Sentry**, or **LogRocket** to monitor and diagnose performance in real-time.
+  `,
   },
   {
     qID: 10,
