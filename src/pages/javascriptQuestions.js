@@ -829,7 +829,7 @@ function ScrollTracker() {
 | Example      | Wait 500ms after typing stops          | Run every 1s while scrolling |
 `,
   },
-   {
+  {
     qID: 21,
     question: "what is Promises?",
     answer: `A Promise represents a value that is not available yet, but will be resolved (or rejected) in the future.
