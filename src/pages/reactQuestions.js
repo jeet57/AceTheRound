@@ -539,4 +539,127 @@ You have user interactions or local component state.`,
     
     //Here, each <li> has a key equal to its content. If the list changes (e.g., "Banana" is removed), React knows exactly which <li> to remove.`,
   },
+   {
+    qID: 22,
+    question: "react js can we pass props to child or vise versa?",
+    answer: `In React, props are used to pass data from parent to child components — but not directly from child to parent. Here's how it works:
+    `,
+    code: `✅ Passing Props: Parent ➡️ Child
+This is the standard direction for data flow in React.
+
+// ChildComponent.jsx
+function ChildComponent({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+
+// ParentComponent.jsx
+function ParentComponent() {
+  return <ChildComponent name="Alice" />;
+}
+
+🔄 Can a Child Send Data to a Parent? (Child ➡️ Parent)
+Yes, indirectly. You do it by passing a callback function from the parent to the child.
+// ChildComponent.jsx
+function ChildComponent({ onSend }) {
+  return (
+    <button onClick={() => onSend('Data from child')}>
+      Send to Parent
+    </button>
+  );
+}
+
+// ParentComponent.jsx
+function ParentComponent() {
+  const handleChildData = (data) => {
+    console.log('Received from child:', data);
+  };
+
+  return <ChildComponent onSend={handleChildData} />;
+}
+
+Explanation:
+Parent provides a function handleChildData to the child via props.
+Child calls this function to "send" data to the parent.
+`,
+  },
+   {
+    qID: 23,
+    question: "why used jest. jest and rtl alone sufficient?",
+    answer: `Jest is a JavaScript testing framework developed by Meta (Facebook). It's primarily used for unit testing and integration testing.
+    
+    ✅ What Jest does:
+Runs your test files
+Provides assertion methods (e.g., expect())
+Tracks test coverage
+Supports mocking functions, modules, timers, etc.
+Fast & works out of the box (especially with React, Babel, TypeScript)
+
+❓ What is RTL (React Testing Library)?
+React Testing Library (RTL) is a library for testing React components, focusing on how users interact with your UI — not the internal implementation.
+✅ What RTL does:
+Renders components in a test environment
+Helps simulate user actions (click, type, etc.)
+Finds DOM elements the way users do (by text, role, placeholder, etc.)
+
+❌ No, Jest OR RTL alone is not enough for React component testing.
+You need both together — because they serve different purposes.
+
+✅ Jest Alone — What it Can & Cannot Do
+What Jest can do alone:
+Run test files
+Provide test functions like describe, it, test
+Provide assertions: expect(), .toBe(), .toEqual(), etc.
+Mock functions and modules
+Handle code coverage and snapshots
+
+What Jest cannot do alone:
+It cannot render or interact with React components
+It doesn't simulate user interactions like click, typing, etc.
+You’d need to manually write all DOM operations (which is low-level and error-prone)
+
+✅ React Testing Library (RTL) Alone — What it Can & Cannot Do
+What RTL can do alone:
+Provides APIs like render, screen, fireEvent, userEvent
+Helps you query DOM elements like a user (by text, label, role, etc.)
+
+What RTL cannot do alone:
+RTL is not a test runner
+It cannot run your .test.js files on its own
+You need Jest (or another test runner like Vitest) to run and assert test results
+🔄 Relationship Between Jest & RTL
+They work together like this:
+`,
+    code: `// test/MyComponent.test.jsx
+import { render, screen } from '@testing-library/react';
+import MyComponent from '../MyComponent';
+
+test('renders the title', () => {
+  render(<MyComponent />);
+  const title = screen.getByText(/hello/i);
+  expect(title).toBeInTheDocument(); // <-- comes from Jest
+});
+`,
+  },
+  {
+    qID: 24,
+    question: "Unit Testing vs Automation Testing",
+    answer: `🎯 In Simple Terms:
+Unit Testing:
+"Test the engine of the car by itself."
+Automation Testing (End-to-End or UI):
+"Test the whole car by driving it on the road."`,
+    code: `| Feature                  | **Unit Testing**                                  | **Automation Testing**                                    |
+| ------------------------ | ------------------------------------------------- | --------------------------------------------------------- |
+| 🎯 **Purpose**           | Test **individual units** (functions, components) | Automate **end-to-end**, **integration**, or **UI tests** |
+| 🧪 **Scope**             | Very **small**, focused (e.g., one function)      | Broad — can cover **whole user workflows**                |
+| ⚙️ **Tools Used**        | Jest, Mocha, Jasmine, xUnit, etc.                 | Selenium, Cypress, Playwright, Puppeteer, etc.            |
+| 🧩 **What It Tests**     | Logic inside functions, methods, components       | User interactions, browser behavior, full applications    |
+| 👨‍💻 **Written By**     | Developers                                        | QA Engineers / Test Automation Engineers / Developers     |
+| ⚡ **Speed**              | Very fast                                         | Slower (requires browser or system interaction)           |
+| 📦 **Dependencies**      | Few or none — isolated testing                    | Often needs full app, backend, or UI running              |
+| 🔁 **Run Frequency**     | Frequently (every commit or build)                | Daily, nightly, or before deployment (CI/CD pipelines)    |
+| 📉 **Failure Indicates** | Bug in isolated logic                             | Bug in full flow, environment, or integration             |
+`,
+  },
 ];
+
