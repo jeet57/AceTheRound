@@ -869,4 +869,276 @@ fetch("https://api.example.com/data") // returns a Promise
   .catch(err => console.error("Fetch error:", err));
 `,
   },
+  {
+    qID: 20,
+    question: "Throttle in JavaScript",
+    answer: `Throttling is a technique that limits the number of times a function is executed over time. Unlike debounce, which waits for a pause in activity, throttle ensures the function is called at regular intervals, no matter how frequently the event fires.
+    🔹 Real-World Use Case
+Scroll listeners
+Window resize events
+Mouse movement tracking
+Button spam prevention`,
+    code: `function throttle(func, limit) {
+      let inThrottle = false;
+      return function (...args) {
+        if (!inThrottle) {
+          func.apply(this, args);
+          inThrottle = true;
+          setTimeout(() => {
+            inThrottle = false;
+          }, limit);
+        }
+      };
+    }
+    
+    function onResize() {
+      console.log('Resized at:', new Date().toISOString());
+    }
+    
+    window.addEventListener('resize', throttle(onResize, 1000));
+    ➡️ The onResize function will only run once per second, no matter how fast you resize the window.
+    
+    🔹 React + Throttle Example
+    
+    import React, { useState } from 'react';
+
+function throttle(fn, limit) {
+  let inThrottle;
+  return function (...args) {
+    if (!inThrottle) {
+      fn.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => (inThrottle = false), limit);
+    }
+  };
+}
+
+function ScrollTracker() {
+  const [scrollY, setScrollY] = useState(0);
+
+  const handleScroll = throttle(() => {
+    setScrollY(window.scrollY);
+  }, 300);
+
+  React.useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return <div>Scrolled: {scrollY}px</div>;
+}
+
+🔹 Throttle vs Debounce (Quick Comparison)
+| Feature      | Debounce                               | Throttle                     |
+| ------------ | -------------------------------------- | ---------------------------- |
+| When it runs | After user **stops** performing action | At **regular intervals**     |
+| Use cases    | Search input, text validation          | Scroll, resize, drag events  |
+| Frequency    | Fires **once** after delay             | Fires **every X ms**         |
+| Example      | Wait 500ms after typing stops          | Run every 1s while scrolling |
+`,
+  },
+  {
+    qID: 22,
+    question: "What is the difference between package dependencies and dev dependencies in software development?",
+    answer: `In software development, particularly in package management (like npm, yarn, pip, etc.), dependencies are categorized into two main types: package dependencies (often just called "dependencies") and development dependencies (or "dev dependencies").
+
+✅ Package Dependency (dependencies)
+These are essential for your application to run in production.
+Used at runtime
+Installed both in development and production environments
+Required by the actual functioning of your app
+
+📌 Examples:
+In a Node.js web server: express, react, axios
+In Python: requests, flask
+
+🧪 Dev Dependency (devDependencies)
+These are only needed during development or testing. They are not used in production runtime.
+Used for building, testing, linting, or transpiling code
+Installed only in development environments
+Not bundled or required when your app is deployed to production
+
+📌 Examples:
+Testing tools: jest, mocha
+Linters/formatters: eslint, prettier
+Build tools: webpack, babel
+
+🎯 Best Practices
+Always install runtime libraries as dependencies.
+Use devDependencies for anything related to development, build, or test workflows.
+In npm, use flags to install properly:
+npm install <package> → as a dependency
+npm install <package> --save-dev → as a devDependency
+`,
+    code: `"dependencies": {
+  "express": "^4.18.2"
+}
+
+"devDependencies": {
+  "jest": "^29.7.0",
+  "eslint": "^8.56.0"
+}
+
+🆚 Key Differences Table:
+| Feature                  | `dependencies`                     | `devDependencies`           |
+| ------------------------ | ---------------------------------- | --------------------------- |
+| Used in production?      | ✅ Yes                              | ❌ No                        |
+| Used during development? | ✅ Yes                              | ✅ Yes                       |
+| Installed in production? | ✅ Yes (`npm install --production`) | ❌ No                        |
+| Examples                 | `react`, `express`                 | `eslint`, `jest`, `webpack` |
+`,
+  },
+  {
+    qID: 23,
+    question: "What is Webpack and how does it help in modern web development?",
+    answer: `Webpack is a popular open-source JavaScript module bundler. It's commonly used in modern web development to bundle JavaScript files along with CSS, images, fonts, and more, into a smaller number of files that are easier to manage and serve efficiently in the browser.
+
+🔧 What Does Webpack Do?
+At its core, Webpack:
+Takes your project files (JavaScript, CSS, images, etc.)
+Analyzes the dependencies between them
+Bundles them into one or more optimized output files
+
+🚀 Why Use Webpack?
+Combines many assets into optimized bundles
+Supports code splitting and lazy loading
+Works with any front-end framework (React, Vue, Angular, etc.)
+Highly configurable and extensible
+`,
+    code: `🛠 Key Concepts
+| Concept     | Description                                                                 |
+| ----------- | --------------------------------------------------------------------------- |
+| **Entry**   | The starting point of your app (e.g., `index.js`)                           |
+| **Output**  | Where to emit the bundled files (e.g., `/dist`)                             |
+| **Loaders** | Transform files before bundling (e.g., Babel for JS, CSS loader for styles) |
+| **Plugins** | Extend functionality (e.g., `HtmlWebpackPlugin`, `MiniCssExtractPlugin`)    |
+| **Mode**    | Can be `'development'` or `'production'` — controls optimization levels     |
+
+📦 Example webpack.config.js
+const path = require('path');
+
+module.exports = {
+  entry: './src/index.js',         // Entry point
+  output: {
+    filename: 'bundle.js',
+    path: path.resolve(__dirname, 'dist'),
+  },
+  mode: 'development',             // or 'production'
+  module: {
+    rules: [
+      {
+        test: /\.js$/,             // Use Babel for JS files
+        exclude: /node_modules/,
+        use: 'babel-loader',
+      },
+      {
+        test: /\.css$/,            // Load CSS
+        use: ['style-loader', 'css-loader'],
+      },
+    ],
+  },
+  plugins: [],
+};
+
+`,
+  },
+    {
+    qID: 24,
+    question: "What is the difference between a named export and a default export in JavaScript",
+    answer: `Named imports/exports allow you to export multiple values from a module and import only the ones you need by their names.
+    Named imports/exports allow you to export multiple values from a module and import only the ones you need by their names.
+    
+    🧠 Key Rules
+    | Rule                                     | Example                      |
+| ---------------------------------------- | ---------------------------- |
+| Names must **match exactly**             | `import { add }` — not `Add` |
+| You can import **some, not all** exports | `import { multiply }`        |
+| You can rename using `as`                | `import { add as sum }`      |
+`,
+    code: `📤 Named Export
+You export variables, functions, or classes using their names:
+// utils.js
+export const add = (a, b) => a + b;
+export const subtract = (a, b) => a - b;
+
+Or all at once:
+const multiply = (a, b) => a * b;
+const divide = (a, b) => a / b;
+
+export { multiply, divide };
+
+
+📥 Named Import
+You import them by using curly braces with the exact exported names:
+
+// main.js
+import { add, subtract } from './utils.js';
+
+console.log(add(2, 3));       // 5
+console.log(subtract(5, 2));  // 3
+`,
+  },
+  {
+    qID: 25,
+    question: "What is the difference between a named export and a default export in JavaScript",
+    answer: `In JavaScript (and related environments like Node.js), require and import are both used to load modules, but they belong to different module systems.
+
+🔹 require – CommonJS Module System
+Used in: Node.js (traditionally)
+Syntax: const module = require('module-name')
+Synchronous: Loads modules at runtime, blocking execution until the module is loaded.
+File extension support: Can load .js, .json, .node files automatically.
+Exports using: module.exports or exports
+
+🔸 import – ES Modules (ESM)
+Used in: Modern JavaScript (ES6+), browsers, and supported in Node.js with .mjs or package settings.
+Syntax: import module from 'module-name'
+Asynchronous: Works asynchronously (especially in browsers); supports tree shaking (removing unused code).
+Must use export in module: Named or default exports
+
+✅ Key Differences:
+| Feature           | `require`                    | `import`                            |
+| ----------------- | ---------------------------- | ----------------------------------- |
+| Module System     | CommonJS                     | ES Modules (ESM)                    |
+| Synchronous/Async | Synchronous                  | Asynchronous                        |
+| Environment       | Node.js (legacy)             | Modern JS (browsers & Node.js)      |
+| When Loaded       | At runtime                   | At parse time (before code runs)    |
+| Export Style      | `module.exports` / `exports` | `export`, `export default`          |
+| Dynamic Import?   | Not natively                 | Use `import()` function dynamically |
+| Tree Shaking      | ❌ No                         | ✅ Yes (with bundlers)               |
+
+⚠️ Can you mix require and import?
+Not recommended unless you understand the environment.
+You cannot use import without proper setup in Node.js unless:
+The file has .mjs extension, or
+type: "module" is set in package.json
+`,
+    code: `// math.js
+module.exports = {
+  add: (a, b) => a + b,
+};
+
+// app.js
+const math = require('./math');
+console.log(math.add(2, 3)); // 5
+
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+
+// app.js
+import { add } from './math.js';
+console.log(add(2, 3)); // 5
+
+✅ When to use what?
+| Use Case                   | Recommended Module System |
+| -------------------------- | ------------------------- |
+| Node.js (legacy project)   | `require` (CommonJS)      |
+| New web project (frontend) | `import` (ESM)            |
+| Node.js (modern)           | Prefer `import` (ESM)     |
+If you're working in a Node.js environment, it's becoming increasingly common to use ES Modules (import) for better compatibility with modern JS tools and syntax.
+`,
+  },
 ];
+
