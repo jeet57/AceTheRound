@@ -1005,7 +1005,8 @@ Supports code splitting and lazy loading
 Works with any front-end framework (React, Vue, Angular, etc.)
 Highly configurable and extensible
 `,
-    code: `🛠 Key Concepts
+    code: `
+    //🛠 Key Concepts
 | Concept     | Description                                                                 |
 | ----------- | --------------------------------------------------------------------------- |
 | **Entry**   | The starting point of your app (e.g., 'index.js')                           |
@@ -1141,3 +1142,4 @@ If you're working in a Node.js environment, it's becoming increasingly common to
 `,
   },
 ];
+
