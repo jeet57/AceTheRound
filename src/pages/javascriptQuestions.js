@@ -988,34 +988,34 @@ npm install <package> --save-dev → as a devDependency
 | Examples                 | 'react', 'express'                 | 'eslint', 'jest', 'webpack' |
 `,
   },
-  {
-    qID: 23,
-    question: "What is Webpack and how does it help in modern web development?",
-    answer: `Webpack is a popular open-source JavaScript module bundler. It's commonly used in modern web development to bundle JavaScript files along with CSS, images, fonts, and more, into a smaller number of files that are easier to manage and serve efficiently in the browser.
+ {
+  qID: 23,
+  question: "What is Webpack and how does it help in modern web development?",
+  answer: `Webpack is a popular open-source JavaScript module bundler. It's commonly used in modern web development to bundle JavaScript files along with CSS, images, fonts, and more, into a smaller number of files that are easier to manage and serve efficiently in the browser.
 
 🔧 What Does Webpack Do?
 At its core, Webpack:
-Takes your project files (JavaScript, CSS, images, etc.)
-Analyzes the dependencies between them
-Bundles them into one or more optimized output files
+- Takes your project files (JavaScript, CSS, images, etc.)
+- Analyzes the dependencies between them
+- Bundles them into one or more optimized output files
 
 🚀 Why Use Webpack?
-Combines many assets into optimized bundles
-Supports code splitting and lazy loading
-Works with any front-end framework (React, Vue, Angular, etc.)
-Highly configurable and extensible
+- Combines many assets into optimized bundles
+- Supports code splitting and lazy loading
+- Works with any front-end framework (React, Vue, Angular, etc.)
+- Highly configurable and extensible
 `,
-    code: `
-    //🛠 Key Concepts
-| Concept     | Description                                                                 |
-| ----------- | --------------------------------------------------------------------------- |
-| **Entry**   | The starting point of your app (e.g., 'index.js')                           |
-| **Output**  | Where to emit the bundled files (e.g., `/dist`)                             |
-| **Loaders** | Transform files before bundling (e.g., Babel for JS, CSS loader for styles) |
-| **Plugins** | Extend functionality (e.g., 'HtmlWebpackPlugin', 'MiniCssExtractPlugin')    |
-| **Mode**    | Can be 'development' or 'production' — controls optimization levels     |
+  code: `
+// 🛠 Key Concepts
+// | Concept     | Description                                                                 |
+// | ----------- | --------------------------------------------------------------------------- |
+// | Entry       | The starting point of your app (e.g., 'index.js')                           |
+// | Output      | Where to emit the bundled files (e.g., './dist')                            |
+// | Loaders     | Transform files before bundling (e.g., Babel for JS, CSS loader for styles) |
+// | Plugins     | Extend functionality (e.g., 'HtmlWebpackPlugin', 'MiniCssExtractPlugin')    |
+// | Mode        | Can be 'development' or 'production' — controls optimization levels         |
 
-📦 Example webpack.config.js
+// 📦 Example webpack.config.js
 const path = require('path');
 
 module.exports = {
@@ -1028,21 +1028,20 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.js$/,             // Use Babel for JS files
+        test: /\\.js$/,            // Use Babel for JS files
         exclude: /node_modules/,
         use: 'babel-loader',
       },
       {
-        test: /\.css$/,            // Load CSS
+        test: /\\.css$/,           // Load CSS
         use: ['style-loader', 'css-loader'],
       },
     ],
   },
   plugins: [],
 };
-
-`,
-  },
+`
+},
     {
     qID: 24,
     question: "What is the difference between a named export and a default export in JavaScript",
@@ -1142,4 +1141,5 @@ If you're working in a Node.js environment, it's becoming increasingly common to
 `,
   },
 ];
+
 
