@@ -980,12 +980,12 @@ npm install <package> --save-dev → as a devDependency
 }
 
 🆚 Key Differences Table:
-| Feature                  | `dependencies`                     | `devDependencies`           |
+| Feature                  | 'dependencies'                     | 'devDependencies'           |
 | ------------------------ | ---------------------------------- | --------------------------- |
 | Used in production?      | ✅ Yes                              | ❌ No                        |
 | Used during development? | ✅ Yes                              | ✅ Yes                       |
-| Installed in production? | ✅ Yes (`npm install --production`) | ❌ No                        |
-| Examples                 | `react`, `express`                 | `eslint`, `jest`, `webpack` |
+| Installed in production? | ✅ Yes ('npm install --production') | ❌ No                        |
+| Examples                 | 'react', 'express'                 | 'eslint', 'jest', 'webpack' |
 `,
   },
   {
@@ -1008,11 +1008,11 @@ Highly configurable and extensible
     code: `🛠 Key Concepts
 | Concept     | Description                                                                 |
 | ----------- | --------------------------------------------------------------------------- |
-| **Entry**   | The starting point of your app (e.g., `index.js`)                           |
+| **Entry**   | The starting point of your app (e.g., 'index.js')                           |
 | **Output**  | Where to emit the bundled files (e.g., `/dist`)                             |
 | **Loaders** | Transform files before bundling (e.g., Babel for JS, CSS loader for styles) |
-| **Plugins** | Extend functionality (e.g., `HtmlWebpackPlugin`, `MiniCssExtractPlugin`)    |
-| **Mode**    | Can be `'development'` or `'production'` — controls optimization levels     |
+| **Plugins** | Extend functionality (e.g., 'HtmlWebpackPlugin', 'MiniCssExtractPlugin')    |
+| **Mode**    | Can be 'development' or 'production' — controls optimization levels     |
 
 📦 Example webpack.config.js
 const path = require('path');
@@ -1051,9 +1051,9 @@ module.exports = {
     🧠 Key Rules
     | Rule                                     | Example                      |
 | ---------------------------------------- | ---------------------------- |
-| Names must **match exactly**             | `import { add }` — not `Add` |
-| You can import **some, not all** exports | `import { multiply }`        |
-| You can rename using `as`                | `import { add as sum }`      |
+| Names must **match exactly**             | 'import { add }' — not 'Add' |
+| You can import **some, not all** exports | 'import { multiply }'        |
+| You can rename using 'as'                | 'import { add as sum }'      |
 `,
     code: `📤 Named Export
 You export variables, functions, or classes using their names:
@@ -1097,14 +1097,14 @@ Asynchronous: Works asynchronously (especially in browsers); supports tree shaki
 Must use export in module: Named or default exports
 
 ✅ Key Differences:
-| Feature           | `require`                    | `import`                            |
+| Feature           | 'require'                    | 'import'                            |
 | ----------------- | ---------------------------- | ----------------------------------- |
 | Module System     | CommonJS                     | ES Modules (ESM)                    |
 | Synchronous/Async | Synchronous                  | Asynchronous                        |
 | Environment       | Node.js (legacy)             | Modern JS (browsers & Node.js)      |
 | When Loaded       | At runtime                   | At parse time (before code runs)    |
-| Export Style      | `module.exports` / `exports` | `export`, `export default`          |
-| Dynamic Import?   | Not natively                 | Use `import()` function dynamically |
+| Export Style      | 'module.exports' / 'exports' | 'export', 'export default'          |
+| Dynamic Import?   | Not natively                 | Use 'import()' function dynamically |
 | Tree Shaking      | ❌ No                         | ✅ Yes (with bundlers)               |
 
 ⚠️ Can you mix require and import?
@@ -1134,11 +1134,10 @@ console.log(add(2, 3)); // 5
 ✅ When to use what?
 | Use Case                   | Recommended Module System |
 | -------------------------- | ------------------------- |
-| Node.js (legacy project)   | `require` (CommonJS)      |
-| New web project (frontend) | `import` (ESM)            |
-| Node.js (modern)           | Prefer `import` (ESM)     |
+| Node.js (legacy project)   | 'require' (CommonJS)      |
+| New web project (frontend) | 'import' (ESM)            |
+| Node.js (modern)           | Prefer 'import' (ESM)     |
 If you're working in a Node.js environment, it's becoming increasingly common to use ES Modules (import) for better compatibility with modern JS tools and syntax.
 `,
   },
 ];
-
