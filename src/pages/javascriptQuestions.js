@@ -1080,7 +1080,7 @@ console.log(subtract(5, 2));  // 3
   },
   {
     qID: 25,
-    question: "What is the difference between a named export and a default export in JavaScript",
+    question: "What is the difference between require and import in JavaScript",
     answer: `In JavaScript (and related environments like Node.js), require and import are both used to load modules, but they belong to different module systems.
 
 🔹 require – CommonJS Module System
@@ -1141,5 +1141,6 @@ If you're working in a Node.js environment, it's becoming increasingly common to
 `,
   },
 ];
+
 
 
