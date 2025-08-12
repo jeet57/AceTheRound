@@ -7,8 +7,6 @@ import menuData from "./menuData";
 const componentMap = {
   home: React.lazy(() => import("./pages/Home")),
   tutorials: React.lazy(() => import("./pages/TutorialsPage")),
-  "web development": React.lazy(() => import("./pages/WebDevelopmentPage")),
-  seo: React.lazy(() => import("./pages/SEOPage")),
   "interview prep": React.lazy(() => import("./pages/InterviewPrep")),
 };
 
