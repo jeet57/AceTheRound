@@ -58,8 +58,12 @@ const Navbar = () => {
     <>
       <AppBar position="static">
         <Toolbar>
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            MySite
+          <Typography variant="h6"
+  sx={{ flexGrow: 1, cursor: "pointer" }}
+  component={RouterLink}
+  to="/"
+  style={{ textDecoration: "none", color: "inherit" }}>
+            AceTheRound
           </Typography>
 
           {isMobile ? (
@@ -182,3 +186,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
