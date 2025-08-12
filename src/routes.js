@@ -6,7 +6,9 @@ import menuData from "./menuData";
 // Lazily load components by a consistent key (title or custom ID)
 const componentMap = {
   home: React.lazy(() => import("./pages/Home")),
-  tutorials: React.lazy(() => import("./pages/TutorialsPage")),
+  tutorials: React.lazy(() => import("./pages/Tutorials")),
+  //"web development": React.lazy(() => import("./pages/WebDevelopmentPage")),
+  //seo: React.lazy(() => import("./pages/SEOPage")),
   "interview prep": React.lazy(() => import("./pages/InterviewPrep")),
 };
 
