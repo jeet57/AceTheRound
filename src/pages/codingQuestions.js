@@ -926,4 +926,93 @@ function Articles({ articles = [] }) {
 }
   `,
   },
+   {
+    qID: 36,
+    question: "Sliding Window",
+    answer: "",
+    code: `const bestTotalPrice = (prices, k) => {
+    if (prices.length < k) return 0;
+
+    // Calculate initial sum
+    let total = 0;
+    for (let i = 0; i < k; i++) {
+        total += prices[i];
+    }
+    let maxTotal = total;
+
+    // Slide the window
+    for (let j = k; j < prices.length; j++) {
+        //total+nextIndexPrice-initialIndexPrice
+        total += prices[j] - prices[j - k];
+        if (total > maxTotal) {
+            maxTotal = total;
+        }
+    }
+
+    return maxTotal;
+};
+console.log(bestTotalPrice([2, 1, 5, 1, 3, 2], 3));//9
+console.log(bestTotalPrice([1, 3, 2, 6, -1, 4, 1, 8, 2], 3)); // 13
+`,
+  },
+  {
+    qID: 37,
+    question: "anagram",
+    answer: "",
+    code: `const isAnagram=( s,  t)=> {
+        if(s.length!==t.length) return false
+       let count = {}   
+        for(let i=0;i<s.length;i++){
+            count[s[i]] = (count[s[i]] || 0)+1
+            count[t[i]] = (count[t[i]] || 0)-1
+        }
+        for(let key in count){
+            if(count[key]!==0) return false
+        }
+        return true
+    }
+    
+console.log(isAnagram("anagram", "namaram")); `,
+  },
+  {
+    qID: 38,
+    question: `Search Insert Position
+    Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+    Example 1:
+
+Input: nums = [1,3,5,6], target = 5
+Output: 2
+Example 2:
+
+Input: nums = [1,3,5,6], target = 2
+Output: 1
+Example 3:
+
+Input: nums = [1,3,5,6], target = 7
+Output: 4`,
+    answer: "",
+    code: `const searchInsert = (nums, target)=> {
+  let targetIndex = nums?.indexOf(target)
+    if(targetIndex!==-1){
+        return targetIndex
+    }
+    // Find insert position without sorting
+    for(let i=0;i<nums.length;i++){
+        if(nums[i]>target){
+            return i
+        }
+    }
+    // If target is bigger than all elements, insert at end
+    return nums.length
+};
+nums1 = [1,3,5,6], target1 = 4
+console.log(searchInsert(nums1,target1)) `,
+  },
+  {
+    qID: 38,
+    question: "",
+    answer: "",
+    code: ` `,
+  },
 ];
+
