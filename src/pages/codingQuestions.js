@@ -1009,10 +1009,78 @@ nums1 = [1,3,5,6], target1 = 4
 console.log(searchInsert(nums1,target1)) `,
   },
   {
-    qID: 38,
-    question: "",
+    qID: 39,
+    question: "Create a counter that start on button click and stop on same button click",
+    answer: "",
+    code: `//app.js
+    import React, { useState, useCallback, useEffect } from 'react';
+import './style.css';
+import CounterComponent from './CounterComponent';
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+  useEffect(() => {
+    let timer;
+    if (isRunning) {
+      timer = setInterval(() => {
+        setCount((prev) => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [isRunning]);
+  const handleClick = useCallback(
+    (e) => {
+      setIsRunning((prev) => !prev);
+    },
+    [isRunning]
+  );
+  return (
+    <div>
+      <h1>Hello StackBlitz!</h1>
+      <CounterComponent
+        handleClick={handleClick}
+        count={count}
+        isRunning={isRunning}
+      />
+    </div>
+  );
+}
+//CounterCompoent.js
+import React from 'react';
+const CounterComponent = ({ handleClick, count, isRunning }) => {
+  return (
+    <div>
+      <button onClick={handleClick}>{isRunning ? 'Stop' : 'Start'}</button>
+      <p> {count}</p>
+    </div>
+  );
+};
+export default CounterComponent;
+`,
+  },
+  {
+    qID: 40,
+    question: `Given 
+    const arr = [1,2,3,4,5,6];
+    //output=[3,7,11]`,
     answer: "",
     code: ` `,
   },
+  {
+    qID: 41,
+    question: "",
+    answer: "",
+    code: ` const arr1 = [1,2,3,4,5,6]
+ const getSum = (arr)=>{
+     let result = []
+     for(i=0;i<arr?.length;i+=2){
+         result?.push(arr[i]+arr[i+1])
+     }
+     return result
+ }
+console.log(getSum(arr1));//[3,7,11] `,
+  },
 ];
+
 
