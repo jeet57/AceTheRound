@@ -1726,7 +1726,7 @@ export default function Autocomplete() {
       }
 
       // Fetch results from API
-      const res = await fetch(`/api/search?q=${encodeURIComponent(text)}`);
+      const res = await fetch(\`/api/search?q=\${encodeURIComponent(text)}\`);
       if (res.ok) {
         // Update results state with JSON response
         setResults(await res.json());
@@ -2380,4 +2380,3 @@ console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
 ];
-
