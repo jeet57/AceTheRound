@@ -1065,12 +1065,6 @@ export default CounterComponent;
     const arr = [1,2,3,4,5,6];
     //output=[3,7,11]`,
     answer: "",
-    code: ` `,
-  },
-  {
-    qID: 41,
-    question: "",
-    answer: "",
     code: ` const arr1 = [1,2,3,4,5,6]
  const getSum = (arr)=>{
      let result = []
@@ -1081,6 +1075,801 @@ export default CounterComponent;
  }
 console.log(getSum(arr1));//[3,7,11] `,
   },
+  {
+    qID: 41,
+    question: `Flatten a Deeply Nested Array
+      Problem: Convert [1, [2, [3, 4]], 5] → [1, 2, 3, 4, 5]. `,
+    answer: `Explanation:
+Recursively check if element is array → flatten deeper.
+Otherwise, push directly.
+Complexity: O(n) (n = total number of elements).
+Alternative: Use arr.flat(Infinity) in modern JS`,
+    code: `function flatten(arr) {
+  const result = [];
+  for (let item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...flatten(item));
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+}
+
+// Example
+console.log(flatten([1, [2, [3, 4]], 5])); // [1,2,3,4,5] `,
+  },
+   {
+    qID: 42,
+    question: `Deep Clone an Object
+Problem: Create a true copy of object including nested objects/arrays (without reference sharing). `,
+    answer: `Handles nested arrays/objects.
+Uses WeakMap to avoid infinite loops in circular structures.
+Complexity: O(n) (n = number of keys).`,
+    code: `function deepClone(obj, map = new WeakMap()) {
+  if (obj === null || typeof obj !== "object") return obj;
+  if (map.has(obj)) return map.get(obj); // handle circular refs
+
+  let clone = Array.isArray(obj) ? [] : {};
+  map.set(obj, clone);
+
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      clone[key] = deepClone(obj[key], map);
+    }
+  }
+  return clone;
+}
+
+// Example
+const a = { x: 1, y: { z: 2 } };
+const b = deepClone(a);
+b.y.z = 10;
+console.log(a.y.z); // 2 (not affected) `,
+  },
+   {
+    qID: 43,
+    question: `once(fn) Function
+Problem: A function should run only the first time, later calls should do nothing. `,
+    answer: `Explanation:
+Keeps called flag in closure.
+Returns cached result for subsequent calls.`,
+    code: `function once(fn) {
+  let called = false;
+  let result;
+  return function(...args) {
+    if (!called) {
+      result = fn.apply(this, args);
+      called = true;
+    }
+    return result;
+  };
+}
+
+// Example
+const logOnce = once(() => console.log("Run!"));
+logOnce(); // Run!
+logOnce(); // ignored
+ `,
+  },
+   {
+    qID: 44,
+    question: `Polyfill for Promise.all
+Problem: Implement Promise.all manually. `,
+    answer:`Key Points:
+Preserve order using index.
+Reject immediately on first failure.`,
+    code: `function promiseAll(promises) {
+  return new Promise((resolve, reject) => {
+    let results = [];
+    let completed = 0;
+
+    promises.forEach((p, index) => {
+      Promise.resolve(p).then(
+        value => {
+          results[index] = value;
+          completed++;
+          if (completed === promises.length) resolve(results);
+        },
+        err => reject(err)
+      );
+    });
+  });
+}
+
+// Example
+promiseAll([Promise.resolve(1), Promise.resolve(2)])
+  .then(console.log); // [1, 2] `,
+  },
+   {
+    qID: 45,
+    question: `Polyfill for bind
+Problem: Implement Function.prototype.bind. `,
+    answer: `Notes:
+Needs handling of new operator for full polyfill.
+`,
+    code: `Function.prototype.myBind = function(context, ...args) {
+  const fn = this;
+  return function(...rest) {
+    return fn.apply(context, [...args, ...rest]);
+  };
+};
+
+// Example
+function greet(g, n) { return g + " " + n; }
+const hiJohn = greet.myBind(null, "Hi", "John");
+console.log(hiJohn()); // "Hi John" `,
+  },
+   {
+    qID: 46,
+    question: `Memoize a Function
+Problem: Cache results of expensive function for same inputs. `,
+    answer: "",
+    code: `function memoize(fn) {
+  const cache = new Map();
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+
+// Example
+const fib = memoize(function(n) {
+  if (n <= 1) return n;
+  return fib(n - 1) + fib(n - 2);
+});
+console.log(fib(40)); // Fast due to memoization `,
+  },
+   {
+    qID: 47,
+    question: `Promisify (Convert callback → Promise)
+Problem: Convert a Node-style callback ((err, result)) into a promise. `,
+    answer: "",
+    code: `function promisify(fn) {
+  return function(...args) {
+    return new Promise((resolve, reject) => {
+      fn(...args, (err, result) => {
+        if (err) reject(err);
+        else resolve(result);
+      });
+    });
+  };
+}
+
+// Example
+const fs = require("fs");
+const readFileAsync = promisify(fs.readFile);
+readFileAsync("test.txt", "utf8").then(console.log); `,
+  },
+   {
+    qID: 48,
+    question: `Implement LRU Cache
+Problem: Least Recently Used cache with get and put.`,
+    answer: "",
+    code: `class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.map = new Map();
+  }
+
+  get(key) {
+    if (!this.map.has(key)) return -1;
+    const value = this.map.get(key);
+    this.map.delete(key);
+    this.map.set(key, value); // move to end
+    return value;
+  }
+
+  put(key, value) {
+    if (this.map.has(key)) this.map.delete(key);
+    this.map.set(key, value);
+    if (this.map.size > this.capacity) {
+      const oldest = this.map.keys().next().value;
+      this.map.delete(oldest);
+    }
+  }
+}
+
+// Example
+const cache = new LRUCache(2);
+cache.put(1, "A");
+cache.put(2, "B");
+cache.get(1);   // "A"
+cache.put(3, "C"); // evicts key 2
+console.log(cache.get(2)); // -1`,
+  },
+   {
+    qID: 49,
+    question: `First Non-Repeating Character in a String
+Problem: "swiss" → "w" `,
+    answer: "",
+    code: `function firstNonRepeating(str) {
+  const freq = {};
+  for (let ch of str) freq[ch] = (freq[ch] || 0) + 1;
+  for (let ch of str) if (freq[ch] === 1) return ch;
+  return null;
+}
+
+console.log(firstNonRepeating("swiss")); // "w" `,
+  },
+   {
+    qID: 50,
+    question: `Pub-Sub (Event Emitter)
+Problem: Implement on, emit, off. `,
+    answer: "",
+    code: `class EventEmitter {
+  constructor() {
+    this.events = {};
+  }
+
+  on(event, listener) {
+    if (!this.events[event]) this.events[event] = [];
+    this.events[event].push(listener);
+  }
+
+  off(event, listener) {
+    if (!this.events[event]) return;
+    this.events[event] = this.events[event].filter(l => l !== listener);
+  }
+
+  emit(event, ...args) {
+    if (!this.events[event]) return;
+    for (const listener of this.events[event]) {
+      listener(...args);
+    }
+  }
+}
+// Example
+const bus = new EventEmitter();
+const greet = (name) => console.log("Hello " + name);
+bus.on("hi", greet);
+bus.emit("hi", "John"); // Hello John
+bus.off("hi", greet);
+bus.emit("hi", "John"); // nothing
+ `,
+  },
+   {
+    qID: 51,
+    question: `Implement debounce Function
+Problem: Ensure a function is executed only after a delay since the last call. `,
+    answer: `Use Case: Search box, resize events.
+Complexity: O(1) per call.`,
+    code: `function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+// Example
+const log = debounce(() => console.log("API call"), 500);
+window.addEventListener("resize", log); `,
+  },
+   {
+    qID: 52,
+    question: `Implement throttle Function
+Problem: Execute a function at most once in a given time window. `,
+    answer: `Use Case: Scroll, mousemove, API rate-limiting.
+Complexity: O(1).`,
+    code: `Solution
+function throttle(fn, delay) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= delay) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+// Example
+const logScroll = throttle(() => console.log("Scroll event"), 1000);
+window.addEventListener("scroll", logScroll); `,
+  },
+   {
+    qID: 53,
+    question: `Infinite Scroll Component
+Problem: Load more data when reaching bottom of page. `,
+    answer: `Use Case: Social feeds, product listings.
+Complexity: O(1) per scroll.
+`,
+    code: `import { useEffect } from "react";
+
+function InfiniteScroll({ loadMore }) {
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+        loadMore();
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [loadMore]);
+
+  return <div>Content...</div>;
+} `,
+  },
+   {
+    qID: 54,
+    question: `Autocomplete Search Box (with Debounce)
+Problem: Call API only after user stops typing. `,
+    answer: "",
+    code: `import { useState } from "react";
+
+function Autocomplete() {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState([]);
+
+  const fetchData = debounce(async (text) => {
+    const res = await fetch(`/api/search?q=${text}`);
+    setResults(await res.json());
+  }, 500);
+
+  return (
+    <div>
+      <input value={query} onChange={e => {
+        setQuery(e.target.value);
+        fetchData(e.target.value);
+      }} />
+      <ul>
+        {results.map(r => <li key={r}>{r}</li>)}
+      </ul>
+    </div>
+  );
+} `,
+  },
+   {
+    qID: 55,
+    question: `Virtualized List (Render 10,000 items efficiently)
+Problem: Avoid DOM overload. `,
+    answer: "",
+    code: `import { useState } from "react";
+
+function VirtualList({ items, rowHeight = 30, height = 300 }) {
+  const [scrollTop, setScrollTop] = useState(0);
+  const totalHeight = items.length * rowHeight;
+  const visibleCount = Math.ceil(height / rowHeight);
+  const start = Math.floor(scrollTop / rowHeight);
+  const visibleItems = items.slice(start, start + visibleCount);
+
+  return (
+    <div
+      style={{ height, overflow: "auto" }}
+      onScroll={e => setScrollTop(e.target.scrollTop)}
+    >
+      <div style={{ height: totalHeight, position: "relative" }}>
+        {visibleItems.map((item, i) => (
+          <div
+            key={start + i}
+            style={{ position: "absolute", top: (start + i) * rowHeight }}
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+} `,
+  },
+  {
+    qID: 56,
+    question: `Drag-and-Drop List Reorder
+Problem: Allow list items to be rearranged. `,
+    answer: "",
+    code: `import { useState } from "react";
+
+function DraggableList({ initial }) {
+  const [items, setItems] = useState(initial);
+
+  const onDragStart = (e, index) => e.dataTransfer.setData("index", index);
+  const onDrop = (e, index) => {
+    const from = e.dataTransfer.getData("index");
+    const list = [...items];
+    const [moved] = list.splice(from, 1);
+    list.splice(index, 0, moved);
+    setItems(list);
+  };
+
+  return (
+    <ul>
+      {items.map((item, i) => (
+        <li
+          key={i}
+          draggable
+          onDragStart={(e) => onDragStart(e, i)}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => onDrop(e, i)}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+} `,
+  },
+  {
+    qID: 57,
+    question: `Multi-Step Form with Validation
+Problem: Form split across steps, with validation.`,
+    answer: "",
+    code: `import { useState } from "react";
+
+function MultiStepForm() {
+  const [step, setStep] = useState(1);
+  const [data, setData] = useState({ name: "", email: "" });
+
+  const next = () => setStep(step + 1);
+  const prev = () => setStep(step - 1);
+
+  return (
+    <div>
+      {step === 1 && (
+        <input
+          placeholder="Name"
+          value={data.name}
+          onChange={e => setData({ ...data, name: e.target.value })}
+        />
+      )}
+      {step === 2 && (
+        <input
+          placeholder="Email"
+          value={data.email}
+          onChange={e => setData({ ...data, email: e.target.value })}
+        />
+      )}
+      {step === 3 && <div>Summary: {JSON.stringify(data)}</div>}
+
+      <button disabled={step === 1} onClick={prev}>Back</button>
+      {step < 3 && <button onClick={next}>Next</button>}
+    </div>
+  );
+} `,
+  },
+  {
+    qID: 58,
+    question: `Dark/Light Theme Toggle
+Problem: Persist user theme preference. `,
+    answer: "",
+    code: `import { useEffect, useState } from "react";
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    document.body.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  return (
+    <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+      {theme === "light" ? "🌞" : "🌙"}
+    </button>
+  );
+} `,
+  },
+  {
+    qID: 59,
+    question: `Custom Hook for API Fetching
+Problem: Reusable API hook with loading & error state. `,
+    answer: "",
+    code: `import { useEffect, useState } from "react";
+
+function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let cancel = false;
+    setLoading(true);
+    fetch(url)
+      .then(res => res.json())
+      .then(json => !cancel && setData(json))
+      .catch(e => !cancel && setError(e))
+      .finally(() => !cancel && setLoading(false));
+    return () => { cancel = true; };
+  }, [url]);
+
+  return { data, loading, error };
+}
+
+// Example
+const App = () => {
+  const { data, loading } = useFetch("/api/users");
+  if (loading) return <p>Loading...</p>;
+  return <pre>{JSON.stringify(data)}</pre>;
+}; `,
+  },
+  {
+    qID: 60,
+    question: `File Uploader with Progress Bar
+Problem: Upload file with progress + cancel.
+ `,
+    answer: "",
+    code: `import { useState } from "react";
+
+function FileUploader() {
+  const [progress, setProgress] = useState(0);
+
+  const uploadFile = (file) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/upload");
+
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) {
+        setProgress((e.loaded / e.total) * 100);
+      }
+    };
+
+    xhr.send(file);
+  };
+
+  return (
+    <div>
+      <input
+        type="file"
+        onChange={(e) => uploadFile(e.target.files[0])}
+      />
+      <progress value={progress} max="100" />
+    </div>
+  );
+} `,
+  },
+  {
+    qID: 61,
+    question: `Two Sum
+Problem: Given an array and a target, return indices of two numbers that add up to target. `,
+    answer: "",
+    code: `function twoSum(nums, target) {
+  const map = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    let complement = target - nums[i];
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+    map.set(nums[i], i);
+  }
+  return [];
+}
+
+// Example
+console.log(twoSum([2, 7, 11, 15], 9)); // [0, 1] `,
+  },
+  {
+    qID: 62,
+    question: `Longest Substring Without Repeating Characters
+Problem: Find the length of the longest substring without repeating characters. `,
+    answer: "",
+    code: `function lengthOfLongestSubstring(s) {
+  let set = new Set();
+  let left = 0, maxLen = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    while (set.has(s[right])) {
+      set.delete(s[left]);
+      left++;
+    }
+    set.add(s[right]);
+    maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
+}
+
+// Example
+console.log(lengthOfLongestSubstring("abcabcbb")); // 3 `,
+  },
+  {
+    qID: 63,
+    question: `Valid Parentheses
+Problem: Check if string has valid parentheses.
+ `,
+    answer: "",
+    code: `function isValid(s) {
+  const stack = [];
+  const map = { ")": "(", "}": "{", "]": "[" };
+
+  for (let ch of s) {
+    if (["(", "{", "["].includes(ch)) stack.push(ch);
+    else {
+      if (stack.pop() !== map[ch]) return false;
+    }
+  }
+  return stack.length === 0;
+}
+
+// Example
+console.log(isValid("()[]{}")); // true
+console.log(isValid("(]"));     // false `,
+  },
+  {
+    qID: 64,
+    question: `Merge Intervals
+Problem: Merge overlapping intervals. `,
+    answer: "",
+    code: `function merge(intervals) {
+  if (!intervals.length) return [];
+  intervals.sort((a, b) => a[0] - b[0]);
+
+  const result = [intervals[0]];
+  for (let i = 1; i < intervals.length; i++) {
+    const last = result[result.length - 1];
+    if (intervals[i][0] <= last[1]) {
+      last[1] = Math.max(last[1], intervals[i][1]);
+    } else {
+      result.push(intervals[i]);
+    }
+  }
+  return result;
+}
+
+// Example
+console.log(merge([[1,3],[2,6],[8,10],[15,18]]));
+// [[1,6],[8,10],[15,18]]`,
+  },
+  {
+    qID: 65,
+    question: `Search in Rotated Sorted Array
+Problem: Search for target in rotated sorted array.`,
+    answer: "",
+    code: `function search(nums, target) {
+  let left = 0, right = nums.length - 1;
+
+  while (left <= right) {
+    let mid = Math.floor((left + right) / 2);
+
+    if (nums[mid] === target) return mid;
+
+    if (nums[left] <= nums[mid]) {
+      if (nums[left] <= target && target < nums[mid]) right = mid - 1;
+      else left = mid + 1;
+    } else {
+      if (nums[mid] < target && target <= nums[right]) left = mid + 1;
+      else right = mid - 1;
+    }
+  }
+
+  return -1;
+}
+
+// Example
+console.log(search([4,5,6,7,0,1,2], 0)); // 4 `,
+  },
+  {
+    qID: 66,
+    question: `Longest Increasing Subsequence (LIS)
+Problem: Find length of LIS.`,
+    answer: "",
+    code: `function lengthOfLIS(nums) {
+  const dp = new Array(nums.length).fill(1);
+  let maxLen = 1;
+
+  for (let i = 1; i < nums.length; i++) {
+    for (let j = 0; j < i; j++) {
+      if (nums[i] > nums[j]) {
+        dp[i] = Math.max(dp[i], dp[j] + 1);
+      }
+    }
+    maxLen = Math.max(maxLen, dp[i]);
+  }
+  return maxLen;
+}
+
+// Example
+console.log(lengthOfLIS([10,9,2,5,3,7,101,18])); // 4 `,
+  },
+  {
+    qID: 67,
+    question: `Maximum Subarray (Kadane’s Algorithm)
+Problem: Find maximum sum subarray. `,
+    answer: "",
+    code: `function maxSubArray(nums) {
+  let maxSoFar = nums[0], current = nums[0];
+
+  for (let i = 1; i < nums.length; i++) {
+    current = Math.max(nums[i], current + nums[i]);
+    maxSoFar = Math.max(maxSoFar, current);
+  }
+  return maxSoFar;
+}
+
+// Example
+console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4])); // 6 `,
+  },
+    {
+    qID: 68,
+    question: `Binary Search
+Problem: Implement binary search. `,
+    answer: "",
+    code: `function binarySearch(arr, target) {
+  let left = 0, right = arr.length - 1;
+  while (left <= right) {
+    let mid = Math.floor((left + right) / 2);
+    if (arr[mid] === target) return mid;
+    if (arr[mid] < target) left = mid + 1;
+    else right = mid - 1;
+  }
+  return -1;
+}
+
+// Example
+console.log(binarySearch([1,2,3,4,5,6], 4)); // 3 `,
+  },
+   {
+    qID: 69,
+    question: `Top K Frequent Elements
+Problem: Find k most frequent elements. `,
+    answer: "",
+    code: `function topKFrequent(nums, k) {
+  const freq = {};
+  nums.forEach(n => freq[n] = (freq[n] || 0) + 1);
+
+  const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+  return sorted.slice(0, k).map(([num]) => Number(num));
+}
+
+// Example
+console.log(topKFrequent([1,1,1,2,2,3], 2)); // [1,2] `,
+  },
+   {
+    qID: 70,
+    question: `Trie (Prefix Tree)
+Problem: Implement Trie with insert, search, startsWith.
+ `,
+    answer: "",
+    code: `class TrieNode {
+  constructor() {
+    this.children = {};
+    this.isEnd = false;
+  }
+}
+
+class Trie {
+  constructor() {
+    this.root = new TrieNode();
+  }
+
+  insert(word) {
+    let node = this.root;
+    for (let ch of word) {
+      if (!node.children[ch]) node.children[ch] = new TrieNode();
+      node = node.children[ch];
+    }
+    node.isEnd = true;
+  }
+
+  search(word) {
+    let node = this.root;
+    for (let ch of word) {
+      if (!node.children[ch]) return false;
+      node = node.children[ch];
+    }
+    return node.isEnd;
+  }
+
+  startsWith(prefix) {
+    let node = this.root;
+    for (let ch of prefix) {
+      if (!node.children[ch]) return false;
+      node = node.children[ch];
+    }
+    return true;
+  }
+}
+
+// Example
+const trie = new Trie();
+trie.insert("apple");
+console.log(trie.search("apple"));   // true
+console.log(trie.startsWith("app")); // true
+console.log(trie.search("app"));     // false `,
+  },
 ];
+
 
 
