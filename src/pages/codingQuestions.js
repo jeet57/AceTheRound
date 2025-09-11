@@ -926,7 +926,7 @@ function Articles({ articles = [] }) {
 }
   `,
   },
-   {
+  {
     qID: 36,
     question: "Sliding Window",
     answer: "",
@@ -1010,7 +1010,8 @@ console.log(searchInsert(nums1,target1)) `,
   },
   {
     qID: 39,
-    question: "Create a counter that start on button click and stop on same button click",
+    question:
+      "Create a counter that start on button click and stop on same button click",
     answer: "",
     code: `//app.js
     import React, { useState, useCallback, useEffect } from 'react';
@@ -1099,7 +1100,7 @@ Alternative: Use arr.flat(Infinity) in modern JS`,
 // Example
 console.log(flatten([1, [2, [3, 4]], 5])); // [1,2,3,4,5] `,
   },
-   {
+  {
     qID: 42,
     question: `Deep Clone an Object
 Problem: Create a true copy of object including nested objects/arrays (without reference sharing). `,
@@ -1127,7 +1128,7 @@ const b = deepClone(a);
 b.y.z = 10;
 console.log(a.y.z); // 2 (not affected) `,
   },
-   {
+  {
     qID: 43,
     question: `once(fn) Function
 Problem: A function should run only the first time, later calls should do nothing. `,
@@ -1152,11 +1153,11 @@ logOnce(); // Run!
 logOnce(); // ignored
  `,
   },
-   {
+  {
     qID: 44,
     question: `Polyfill for Promise.all
 Problem: Implement Promise.all manually. `,
-    answer:`Key Points:
+    answer: `Key Points:
 Preserve order using index.
 Reject immediately on first failure.`,
     code: `function promiseAll(promises) {
@@ -1181,7 +1182,7 @@ Reject immediately on first failure.`,
 promiseAll([Promise.resolve(1), Promise.resolve(2)])
   .then(console.log); // [1, 2] `,
   },
-   {
+  {
     qID: 45,
     question: `Polyfill for bind
 Problem: Implement Function.prototype.bind. `,
@@ -1200,7 +1201,7 @@ function greet(g, n) { return g + " " + n; }
 const hiJohn = greet.myBind(null, "Hi", "John");
 console.log(hiJohn()); // "Hi John" `,
   },
-   {
+  {
     qID: 46,
     question: `Memoize a Function
 Problem: Cache results of expensive function for same inputs. `,
@@ -1223,7 +1224,7 @@ const fib = memoize(function(n) {
 });
 console.log(fib(40)); // Fast due to memoization `,
   },
-   {
+  {
     qID: 47,
     question: `Promisify (Convert callback → Promise)
 Problem: Convert a Node-style callback ((err, result)) into a promise. `,
@@ -1244,7 +1245,7 @@ const fs = require("fs");
 const readFileAsync = promisify(fs.readFile);
 readFileAsync("test.txt", "utf8").then(console.log); `,
   },
-   {
+  {
     qID: 48,
     question: `Implement LRU Cache
 Problem: Least Recently Used cache with get and put.`,
@@ -1281,7 +1282,7 @@ cache.get(1);   // "A"
 cache.put(3, "C"); // evicts key 2
 console.log(cache.get(2)); // -1`,
   },
-   {
+  {
     qID: 49,
     question: `First Non-Repeating Character in a String
 Problem: "swiss" → "w" `,
@@ -1295,7 +1296,7 @@ Problem: "swiss" → "w" `,
 
 console.log(firstNonRepeating("swiss")); // "w" `,
   },
-   {
+  {
     qID: 50,
     question: `Pub-Sub (Event Emitter)
 Problem: Implement on, emit, off. `,
@@ -1331,7 +1332,7 @@ bus.off("hi", greet);
 bus.emit("hi", "John"); // nothing
  `,
   },
-   {
+  {
     qID: 51,
     question: `Implement debounce Function
 Problem: Ensure a function is executed only after a delay since the last call. `,
@@ -1349,7 +1350,7 @@ Complexity: O(1) per call.`,
 const log = debounce(() => console.log("API call"), 500);
 window.addEventListener("resize", log); `,
   },
-   {
+  {
     qID: 52,
     question: `Implement throttle Function
 Problem: Execute a function at most once in a given time window. `,
@@ -1371,7 +1372,7 @@ function throttle(fn, delay) {
 const logScroll = throttle(() => console.log("Scroll event"), 1000);
 window.addEventListener("scroll", logScroll); `,
   },
-   {
+  {
     qID: 53,
     question: `Infinite Scroll Component
 Problem: Load more data when reaching bottom of page. `,
@@ -1394,36 +1395,59 @@ function InfiniteScroll({ loadMore }) {
   return <div>Content...</div>;
 } `,
   },
-   {
+  {
     qID: 54,
     question: `Autocomplete Search Box (with Debounce)
-Problem: Call API only after user stops typing. `,
+  Problem: Call API only after user stops typing.`,
     answer: "",
-    code: `import { useState } from "react";
-
-function Autocomplete() {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
-
-  const fetchData = debounce(async (text) => {
-    const res = await fetch(`/api/search?q=${text}`);
-    setResults(await res.json());
-  }, 500);
-
-  return (
-    <div>
-      <input value={query} onChange={e => {
-        setQuery(e.target.value);
-        fetchData(e.target.value);
-      }} />
-      <ul>
-        {results.map(r => <li key={r}>{r}</li>)}
-      </ul>
-    </div>
-  );
-} `,
+    code: `import { useState, useCallback } from "react";
+  
+  function debounce(fn, delay) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+  }
+  
+  export default function Autocomplete() {
+    const [query, setQuery] = useState("");
+    const [results, setResults] = useState([]);
+  
+    const fetchData = useCallback(
+      debounce(async (text) => {
+        if (!text) {
+          setResults([]);
+          return;
+        }
+        const res = await fetch(\`/api/search?q=\${encodeURIComponent(text)}\`);
+        if (res.ok) {
+          setResults(await res.json());
+        }
+      }, 500),
+      []
+    );
+  
+    return (
+      <div>
+        <input
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            fetchData(e.target.value);
+          }}
+          placeholder="Search..."
+        />
+        <ul>
+          {results.map((r, i) => (
+            <li key={i}>{r}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  }`,
   },
-   {
+  {
     qID: 55,
     question: `Virtualized List (Render 10,000 items efficiently)
 Problem: Avoid DOM overload. `,
@@ -1781,7 +1805,7 @@ Problem: Find maximum sum subarray. `,
 // Example
 console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4])); // 6 `,
   },
-    {
+  {
     qID: 68,
     question: `Binary Search
 Problem: Implement binary search. `,
@@ -1800,7 +1824,7 @@ Problem: Implement binary search. `,
 // Example
 console.log(binarySearch([1,2,3,4,5,6], 4)); // 3 `,
   },
-   {
+  {
     qID: 69,
     question: `Top K Frequent Elements
 Problem: Find k most frequent elements. `,
@@ -1816,7 +1840,7 @@ Problem: Find k most frequent elements. `,
 // Example
 console.log(topKFrequent([1,1,1,2,2,3], 2)); // [1,2] `,
   },
-   {
+  {
     qID: 70,
     question: `Trie (Prefix Tree)
 Problem: Implement Trie with insert, search, startsWith.
@@ -1870,6 +1894,3 @@ console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
 ];
-
-
-
