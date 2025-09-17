@@ -195,12 +195,13 @@ function isPrime(num) {
 console.log(isPrime(7)); // true
     `,
   },
-  {
-    qID: 10,
-    question: "Fibonacci sequence up to n terms",
-    answer: "",
-    code: `
-function fibonacci(n) {
+{
+  qID: 10,
+  question: "Fibonacci sequence up to n terms",
+  answer: "There are multiple ways to generate a Fibonacci sequence in JavaScript. Below are two methods.",
+  code: `
+// ---------- Method 1: Using Destructuring ----------
+function fibonacciLoop(n) {
   let [num1, num2] = [0, 1]; // Initialize first two Fibonacci numbers
   const result = [];          // Array to store the sequence
 
@@ -216,10 +217,10 @@ function fibonacci(n) {
   return result;              // Return the full Fibonacci sequence
 }
 
-console.log(fibonacci(7)); // prints 0 1 1 2 3 5 8
+console.log(fibonacciLoop(7)); // [0, 1, 1, 2, 3, 5, 8]
 
-//Second method
-const fibonacci = (num) => {
+// ---------- Method 2: Using Array ----------
+const fibonacciArray = (num) => {
   // Handle the case where num is 0 or less → return empty array
   if (num <= 0) return [];
 
@@ -235,11 +236,12 @@ const fibonacci = (num) => {
     result.push(result[i - 1] + result[i - 2]);
   }
 
-  // Return the full Fibonacci sequence of length `num`
-  return result;
+  return result;              // Return the full Fibonacci sequence
 };
-    `,
-  },
+
+console.log(fibonacciArray(7)); // [0, 1, 1, 2, 3, 5, 8]
+  `,
+},
   {
     qID: 11,
     question: "print the frequency of elements",
@@ -2436,4 +2438,5 @@ console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
 ];
+
 
