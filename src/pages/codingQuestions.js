@@ -217,6 +217,27 @@ function fibonacci(n) {
 }
 
 console.log(fibonacci(7)); // prints 0 1 1 2 3 5 8
+
+//Second method
+const fibonacci = (num) => {
+  // Handle the case where num is 0 or less → return empty array
+  if (num <= 0) return [];
+
+  // Handle the case where num = 1 → return only the first Fibonacci number
+  if (num === 1) return [0];
+
+  // Start with the first two Fibonacci numbers
+  const result = [0, 1];
+
+  // Loop from index 2 up to (num - 1)
+  // Each new number is the sum of the previous two numbers
+  for (let i = 2; i < num; i++) {
+    result.push(result[i - 1] + result[i - 2]);
+  }
+
+  // Return the full Fibonacci sequence of length `num`
+  return result;
+};
     `,
   },
   {
@@ -1086,6 +1107,41 @@ function Articles({ articles = [] }) {
 
 console.log(bestTotalPrice([2, 1, 5, 1, 3, 2], 3));//9
 console.log(bestTotalPrice([1, 3, 2, 6, -1, 4, 1, 8, 2], 3)); // 13
+
+//sliding window technique to find the subarray of length limit with the maximum sum.
+const getSum = (arr, limit) => {
+  let result = [];
+
+  // If the array is shorter than or equal to the limit, return empty result
+  if (arr.length <= limit) return { subarray: [], maxSum: 0 };
+
+  // Calculate the sum of the first 'limit' elements
+  let sum = 0;
+  for (let i = 0; i < limit; i++) {
+    sum += arr[i];
+  }
+
+  // Initialize maxSum and result with the first window
+  let maxSum = sum;
+  result = arr.slice(0, limit);
+
+  // Slide the window across the array
+  for (let j = limit; j < arr.length; j++) {
+    sum += arr[j] - arr[j - limit];
+
+    if (sum > maxSum) {
+      maxSum = sum;
+      result = arr.slice(j - limit + 1, j + 1);
+    }
+  }
+
+  return { subarray: result, maxSum };
+};
+
+const arr1 = [1, 2, 3, 4, 5, 6, 7];
+console.log(getSum(arr1, 3));
+
+
 `,
   },
   {
@@ -2380,3 +2436,4 @@ console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
 ];
+
