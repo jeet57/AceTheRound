@@ -3107,8 +3107,9 @@ console.log(extractNumbers("")); // Expected output: null`,
   },
   {
     qID: 96,
-    question: "get sum of amount",
+    question: "",
     answer: "",
     code: ``,
   },
 ];
+
