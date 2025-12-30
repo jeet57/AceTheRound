@@ -199,11 +199,12 @@ function isPrime(num) {
 console.log(isPrime(7)); // true
     `,
   },
-{
-  qID: 10,
-  question: "Fibonacci sequence up to n terms",
-  answer: "There are multiple ways to generate a Fibonacci sequence in JavaScript. Below are two methods.",
-  code: `
+  {
+    qID: 10,
+    question: "Fibonacci sequence up to n terms",
+    answer:
+      "There are multiple ways to generate a Fibonacci sequence in JavaScript. Below are two methods.",
+    code: `
 // ---------- Method 1: Using Destructuring ----------
 function fibonacciLoop(n) {
   let [num1, num2] = [0, 1]; // Initialize first two Fibonacci numbers
@@ -245,7 +246,7 @@ const fibonacciArray = (num) => {
 
 console.log(fibonacciArray(7)); // [0, 1, 1, 2, 3, 5, 8]
   `,
-},
+  },
   {
     qID: 11,
     question: "print the frequency of elements",
@@ -2441,10 +2442,10 @@ console.log(trie.search("apple"));   // true
 console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
-   {
+  {
     qID: 71,
-    question: "Write a function findLongestWord that takes a string as input and returns the longest word in the string. If there are multiple longest words, return the first one encountered.
-",
+    question:
+      "Write a function findLongestWord that takes a string as input and returns the longest word in the string. If there are multiple longest words, return the first one encountered.",
     answer: "",
     code: `//* Constraints:
 //? The input string may contain alphabetic characters, digits, spaces, and punctuation.
@@ -2478,8 +2479,8 @@ function findLongestWord(str) {
 }
 
 )
-`
-  }, 
+`,
+  },
   {
     qID: 72,
     question: "Hash Tag Generator",
@@ -2489,24 +2490,23 @@ function findLongestWord(str) {
     return false;
   }
 
-  str = str.split(" ");
-  str = str.map(
+ let newStr = str.split(" ");
+ newStr = newStr.map(
     (curElem) =>
       // curElem.replace(curElem[0], curElem[0].toUpperCase())
       curElem.charAt(0).toUpperCase() + curElem.slice(1)
   );
-  str = `#${str.join("")}`;
-  console.log(str);
-  return str;
+  newStr = "#" + newStr.join("");
+  console.log(newStr);
+  return newStr;
 };
 
 console.log(generateHash("my name is jitendra"));`,
-  }, 
+  },
   {
     qID: 73,
-    question: "Write a function to calculate the sum of squares of all elements in an array. For example, given the array [1, 2, 3], the function should return 14 because 1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14.
-
-",
+    question:
+      "Write a function to calculate the sum of squares of all elements in an array. For example, given the array [1, 2, 3], the function should return 14 because 1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14.",
     answer: "",
     code: `const sumOfSquares = (arr) => {
   //   return arr.reduce((accum, curElem) => (accum = accum + curElem * curElem), 0);
@@ -2520,11 +2520,11 @@ console.log(generateHash("my name is jitendra"));`,
 
 // Example usage:
 console.log(sumOfSquares([1, 2, 3])); // Output: 14`,
-  }, 
+  },
   {
     qID: 74,
-    question: "Write a function findMin that takes an array of numbers as input and returns the minimum value found in the array.
-",
+    question:
+      "Write a function findMin that takes an array of numbers as input and returns the minimum value found in the array",
     answer: "",
     code: `const findMin = (arr) => {
   //   arr = arr.sort((a, b) => {
@@ -2540,11 +2540,10 @@ console.log(sumOfSquares([1, 2, 3])); // Output: 14`,
 console.log(findMin([5, 10, 2, 8])); // Output: 2
 console.log(findMin([5, -3, 0, 12, -7])); // Output: -7
 console.log(findMin([])); // Output: undefined (or any suitable message for empty array)`,
-  }, 
+  },
   {
     qID: 75,
-    question: "Write a function to convert a string to camelCase.
-",
+    question: "Write a function to convert a string to camelCase.",
     answer: "",
     code: `const toCamelCase = (str) => {
   return str
@@ -2565,7 +2564,8 @@ console.log(toCamelCase("hello world thApa")); // Output: helloWorld`,
   },
   {
     qID: 76,
-    question: "Write a function to check if a given string starts with a specific substrin",
+    question:
+      "Write a function to check if a given string starts with a specific substrin",
     answer: "",
     code: `const startsWith = (str, substr) => {
   //   return str.toLowerCase().startsWith(substr.toLowerCase());
@@ -2578,8 +2578,8 @@ console.log(startsWith("Hello world", "World")); // Output: false`,
   },
   {
     qID: 77,
-    question: "Write a function called calculateMean that takes an array of numbers as input and returns the mean (average) of those numbers.
-",
+    question:
+      "Write a function called calculateMean that takes an array of numbers as input and returns the mean (average) of those numbers.",
     answer: "",
     code: `const calculateMean = (arr) => {
   if (arr.length === 0) {
@@ -2597,8 +2597,8 @@ console.log(calculateMean([])); // Output: 0`,
   },
   {
     qID: 78,
-    question: "Write a JavaScript function findMedian(arr) that takes an array of numbers as input and returns the median value. If the array has an even number of elements, return the average of the two middle values.
-",
+    question:
+      "Write a JavaScript function findMedian(arr) that takes an array of numbers as input and returns the median value. If the array has an even number of elements, return the average of the two middle values.",
     answer: "",
     code: `const findMedian = (arr) => {
   // Step 1: Sort the array
@@ -2622,8 +2622,8 @@ console.log(findMedian([1, 3, 5, 7, 9, 11])); // Output: 6`,
   },
   {
     qID: 79,
-    question: "Write a function called findMode that takes an array of numbers as input and returns the mode of the array (the number that appears most frequently).
-",
+    question:
+      "Write a function called findMode that takes an array of numbers as input and returns the mode of the array (the number that appears most frequently).",
     answer: "",
     code: `function findMode(arr) {
   // Your code here
@@ -2655,7 +2655,7 @@ console.log(findMode([1, 2, 2, 3, 1, 4, 2])); // Output: 2`,
 // Example usage:
 console.log(repeatString("abc", 3)); // Output: "abcabcabcabcabc"`,
   },
-   {
+  {
     qID: 81,
     question: "Truncate a String",
     answer: "",
@@ -2673,7 +2673,7 @@ console.log(repeatString("abc", 3)); // Output: "abcabcabcabcabc"`,
 console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));
 // Output: "A-tisket..."`,
   },
-   {
+  {
     qID: 82,
     question: "Simple Password Validator",
     answer: "",
@@ -2722,7 +2722,7 @@ console.log(simplePasswordValidator("afkdsfadsf1")); // Output: false
 console.log(simplePasswordValidator("afkdsfadsf1A")); // Output: true
 console.log(simplePasswordValidator("afkdsfadsf1Aa")); // Output: true`,
   },
-   {
+  {
     qID: 83,
     question: "Recursive Number Range Generator",
     answer: "",
@@ -2752,19 +2752,19 @@ console.log(numberRangeRecursive(0, 5)); // Output: [0, 1, 2, 3, 4, 5]
 console.log(numberRangeRecursive(3, 7)); // Output: [3, 4, 5, 6, 7]
 console.log(numberRangeRecursive(-2, 2)); // Output: [-2, -1, 0, 1, 2]`,
   },
-   {
+  {
     qID: 84,
     question: "Check Object Emptiness",
     answer: "",
     code: `const isEmptyObject = (obj) => {
-  // return obj.length === 0 ? `it's empty` : `it's not empty`;
+  // return obj.length === 0 ? 'it's empty' : 'it's not empty';
 
   // for (let key in obj) {
   //   if (obj.hasOwnProperty(key)) {
-  //     return `it's not empty`;
+  //     return 'it's not empty';
   //   }
   // }
-  // return `it's empty`;
+  // return 'it's empty';
 
   return Object.keys(obj).length === 0;
 };
@@ -2774,7 +2774,7 @@ console.log(isEmptyObject({})); // Output: "it's empty"
 console.log(isEmptyObject({ keyWithNull: null })); // Output: "it's empty"
 console.log(isEmptyObject({ keyWithUndefined: undefined })); // Output: "it's empty"`,
   },
-   {
+  {
     qID: 85,
     question: "Convert Object to Array and Vice Versa",
     answer: "",
@@ -2794,7 +2794,7 @@ console.log(entries.flat());
 let newObj = Object.fromEntries(entries);
 console.log(newObj);`,
   },
-   {
+  {
     qID: 86,
     question: "Number of Days Between Two Dates",
     answer: "",
@@ -2809,7 +2809,7 @@ console.log(newObj);`,
 
 console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 30`,
   },
-   {
+  {
     qID: 87,
     question: "Calculate Age from birthDate",
     answer: "",
@@ -2836,7 +2836,7 @@ console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 3
 
 console.log(calculateAge("1990-05-15")); // Output will vary depending on the current date`,
   },
-   {
+  {
     qID: 88,
     question: "Simple Bar Chart from Array Data",
     answer: "",
@@ -2848,7 +2848,7 @@ console.log(calculateAge("1990-05-15")); // Output will vary depending on the cu
 //       star = star + "*";
 //       number++;
 //     }
-//     return ` ${index + 1}: ${star}`;
+//     return index + 1: star;
 //   });
 //   return newArr.join("\n");
 // };
@@ -2857,14 +2857,14 @@ console.log(calculateAge("1990-05-15")); // Output will vary depending on the cu
 const generateBarChart = (arr) => {
   return arr
     .map((curElem, index) => {
-      return ` ${index + 1}: ${"*".repeat(curElem)}`;
+      return index + 1: "*"+repeat(curElem);
     })
     .join("\n");
 };
 
 console.log(generateBarChart([5, 3, 9, 2]));`,
   },
-   {
+  {
     qID: 89,
     question: "Simple Currency Converter",
     answer: "",
@@ -2899,7 +2899,7 @@ const convertCurrency = (amount, fC, tC) => {
 // Example usage:
 console.log(convertCurrency(100, "INR", "EUR")); // Output will depend on the rates provided`,
   },
-   {
+  {
     qID: 90,
     question: "Validate a Credit Card Number (Luhn Algorithm)",
     answer: "",
@@ -2971,7 +2971,7 @@ const validateCreditCard = (str) => {
 console.log(validateCreditCard("4539 1488 0343 6467")); // Output: true
 console.log(validateCreditCard("8273 1232 7352 0569")); // Output: false`,
   },
-       {
+  {
     qID: 91,
     question: "FizzBuzz Challenge",
     answer: "",
@@ -3005,7 +3005,7 @@ console.log(fizzbuzz(1, 15));
 console.log(fizzbuzz(33, 43));
 // Output: ["Fizz", 13, 14, "FizzBuzz", 16, 17, "Fizz", 19, "Buzz"]`,
   },
-     {
+  {
     qID: 92,
     question: "mail Address Validation",
     answer: "",
@@ -3033,7 +3033,7 @@ console.log(validateEmail("invalid..dot@domain.com")); // false
 console.log(validateEmail("missing@dotcom")); // false
 console.log(validateEmail("no@domain")); // false`,
   },
-       {
+  {
     qID: 93,
     question: "Password Validation Coding Problem",
     answer: "",
@@ -3063,7 +3063,7 @@ console.log(validatePassword("12345678")); // Output: false (fails due to lack o
 // Example 4
 console.log(validatePassword("P@ssw0rd")); // Output: true`,
   },
-       {
+  {
     qID: 94,
     question: " Mobile Number Validation",
     answer: "",
@@ -3081,7 +3081,7 @@ console.log(validateIndianMobileNumber("0123456789")); // Expected output: false
 console.log(validateIndianMobileNumber("897654321")); // Expected output: false
 console.log(validateIndianMobileNumber("78965432107")); // Expected output: false`,
   },
-       {
+  {
     qID: 95,
     question: "Extract Numbers from a String",
     answer: "",
@@ -3105,14 +3105,10 @@ console.log(extractNumbers("1a2b3c4d")); // Expected output: ["1", "2", "3", "4"
 console.log(extractNumbers("100, 200 and 300")); // Expected output: ["100", "200", "300"]
 console.log(extractNumbers("")); // Expected output: null`,
   },
-      {
+  {
     qID: 96,
     question: "get sum of amount",
     answer: "",
     code: ``,
-  }
-     
+  },
 ];
-
-
-
