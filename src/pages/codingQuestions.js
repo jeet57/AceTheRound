@@ -35,6 +35,10 @@ const swap = (arr, i, j) => {
 const arr1 = [1, 5, 0, 11, 8, 3, 9];
 const sortedArr = sortArray(arr1);
 console.log(sortedArr);
+
+const sortAscending = (arr) => {
+  return arr.sort((a, b) => b - a);
+};
     `,
   },
   {
@@ -2437,6 +2441,678 @@ console.log(trie.search("apple"));   // true
 console.log(trie.startsWith("app")); // true
 console.log(trie.search("app"));     // false `,
   },
+   {
+    qID: 71,
+    question: "Write a function findLongestWord that takes a string as input and returns the longest word in the string. If there are multiple longest words, return the first one encountered.
+",
+    answer: "",
+    code: `//* Constraints:
+//? The input string may contain alphabetic characters, digits, spaces, and punctuation.
+//? The input string is non-empty.
+//? The input string may contain multiple words separated by spaces.
+
+//* Note:
+//? If the input string is empty or contains only whitespace, the function should return an false.
+//? The function should ignore leading and trailing whitespace when determining the longest word.
+function findLongestWord(str) {
+  const words = str.split(" ");
+  let longest = "";
+
+  for (const word of words) {
+    if (word.length > longest.length) {
+      longest = word;
+    }
+  }
+  return longest;
+}
+console.log(findLongestWord("The quick brown fox jumped over the lazy dog");
+// "jumped"
+
+//🔹 Clean & Functional (reduce)
+function findLongestWord(str) {
+  return str
+    .split(" ")
+    .reduce((longest, word) =>
+      word.length > longest.length ? word : longest
+    , "");
+}
+
+)
+`
+  }, 
+  {
+    qID: 72,
+    question: "Hash Tag Generator",
+    answer: "",
+    code: `const generateHash = (str) => {
+  if (str.length > 280 || str.trim().length === 0) {
+    return false;
+  }
+
+  str = str.split(" ");
+  str = str.map(
+    (curElem) =>
+      // curElem.replace(curElem[0], curElem[0].toUpperCase())
+      curElem.charAt(0).toUpperCase() + curElem.slice(1)
+  );
+  str = `#${str.join("")}`;
+  console.log(str);
+  return str;
+};
+
+console.log(generateHash("my name is jitendra"));`,
+  }, 
+  {
+    qID: 73,
+    question: "Write a function to calculate the sum of squares of all elements in an array. For example, given the array [1, 2, 3], the function should return 14 because 1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14.
+
+",
+    answer: "",
+    code: `const sumOfSquares = (arr) => {
+  //   return arr.reduce((accum, curElem) => (accum = accum + curElem * curElem), 0);
+
+  let sum = 0;
+  for (let elem of arr) {
+    sum = sum + elem * elem;
+  }
+  return sum;
+};
+
+// Example usage:
+console.log(sumOfSquares([1, 2, 3])); // Output: 14`,
+  }, 
+  {
+    qID: 74,
+    question: "Write a function findMin that takes an array of numbers as input and returns the minimum value found in the array.
+",
+    answer: "",
+    code: `const findMin = (arr) => {
+  //   arr = arr.sort((a, b) => {
+  //     if (b > a) return -1;
+  //   });
+
+  //   return arr[0];
+  if (arr.length === 0) return "Array is empty";
+  return Math.min(...arr);
+};
+
+// // Example usage:
+console.log(findMin([5, 10, 2, 8])); // Output: 2
+console.log(findMin([5, -3, 0, 12, -7])); // Output: -7
+console.log(findMin([])); // Output: undefined (or any suitable message for empty array)`,
+  }, 
+  {
+    qID: 75,
+    question: "Write a function to convert a string to camelCase.
+",
+    answer: "",
+    code: `const toCamelCase = (str) => {
+  return str
+    .trim()
+    .split(" ")
+    .map((curElem, index) => {
+      if (index === 0) {
+        return curElem.toLowerCase();
+      } else {
+        return curElem.charAt(0).toUpperCase() + curElem.slice(1).toLowerCase();
+      }
+    })
+    .join("");
+};
+
+// Example usage:
+console.log(toCamelCase("hello world thApa")); // Output: helloWorld`,
+  },
+  {
+    qID: 76,
+    question: "Write a function to check if a given string starts with a specific substrin",
+    answer: "",
+    code: `const startsWith = (str, substr) => {
+  //   return str.toLowerCase().startsWith(substr.toLowerCase());
+  return str.toLowerCase().slice(0, substr.length) === substr.toLowerCase();
+};
+
+// Example usage:
+console.log(startsWith("Hello world", "hello")); // Output: true
+console.log(startsWith("Hello world", "World")); // Output: false`,
+  },
+  {
+    qID: 77,
+    question: "Write a function called calculateMean that takes an array of numbers as input and returns the mean (average) of those numbers.
+",
+    answer: "",
+    code: `const calculateMean = (arr) => {
+  if (arr.length === 0) {
+    return 0;
+  }
+  let sum = arr.reduce((accum, curElem) => accum + curElem, 0);
+  //   console.log(sum);
+  return sum / arr.length;
+};
+
+console.log(calculateMean([1, 2, 3, 4, 5])); // Output: 3
+console.log(calculateMean([10, 20, 30])); // Output: 20
+console.log(calculateMean([-1, 0, 1])); // Output: 0
+console.log(calculateMean([])); // Output: 0`,
+  },
+  {
+    qID: 78,
+    question: "Write a JavaScript function findMedian(arr) that takes an array of numbers as input and returns the median value. If the array has an even number of elements, return the average of the two middle values.
+",
+    answer: "",
+    code: `const findMedian = (arr) => {
+  // Step 1: Sort the array
+  arr.sort((a, b) => a - b);
+  // Step 2: Check if the array length is odd or even
+  let length = arr.length;
+  let mid = Math.floor(length / 2);
+  //   console.log(mid);
+  if (length % 2 === 0) {
+    // Step 3 for even length array
+    return (arr[mid] + arr[mid - 1]) / 2;
+  } else {
+    // Step 4 for odd length array
+    return arr[mid];
+  }
+};
+
+console.log(findMedian([5, 3, 9, 1, 7])); // Output: 5
+console.log(findMedian([2, 4, 6, 8])); // Output: 5
+console.log(findMedian([1, 3, 5, 7, 9, 11])); // Output: 6`,
+  },
+  {
+    qID: 79,
+    question: "Write a function called findMode that takes an array of numbers as input and returns the mode of the array (the number that appears most frequently).
+",
+    answer: "",
+    code: `function findMode(arr) {
+  // Your code here
+  let counts = {};
+  let maxNum = 0;
+  let mode;
+
+  for (let element of arr) {
+    counts[element] = (counts[element] || 0) + 1;
+    if (counts[element] > maxNum) {
+      maxNum = counts[element];
+      mode = element;
+    }
+  }
+  console.log(counts);
+  return mode;
+}
+
+// Example usage:
+console.log(findMode([1, 2, 2, 3, 1, 4, 2])); // Output: 2`,
+  },
+  {
+    qID: 80,
+    question: "Repeat a String",
+    answer: "",
+    code: `const repeatString = (str, num) => {
+  return num > 0 ? str.repeat(num) : str;
+};
+// Example usage:
+console.log(repeatString("abc", 3)); // Output: "abcabcabcabcabc"`,
+  },
+   {
+    qID: 81,
+    question: "Truncate a String",
+    answer: "",
+    code: `const truncateString = (str, count) => {
+  // if (count <= 0) {
+  //   return str;
+  // } else if (str.length > count) {
+  //   return str.slice(0, count).concat("...");
+  // }
+
+  return count <= 0 ? str : str.slice(0, count).concat("...");
+};
+
+// Example usage:
+console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));
+// Output: "A-tisket..."`,
+  },
+   {
+    qID: 82,
+    question: "Simple Password Validator",
+    answer: "",
+    code: `//? password: A string representing the password to be validated.
+//? The function should validate the password based on the following criteria:
+
+//? The password must contain at least one lowercase letter, one uppercase letter, and one digit.
+//? The length of the password must be at least 8 characters.
+//? The function should return true if the password meets all the criteria, otherwise, it should return false.
+
+//* Input:
+//? password: A non-empty string representing the password to be validated.
+
+//* Output:
+//? true if the password meets all the criteria.
+//? false otherwise.
+
+//* Constraints:
+//? The input string password will contain only alphanumeric characters and punctuation marks.
+
+const simplePasswordValidator = (password) => {
+  let hasLowerCase = false;
+  let hasUpperCase = false;
+  let hasNumber = false;
+  for (let char of password) {
+    if (char.charCodeAt(0) >= 65 && char.charCodeAt(0) <= 90) {
+      hasUpperCase = true;
+    } else if (char.charCodeAt(0) >= 97 && char.charCodeAt(0) <= 122) {
+      hasLowerCase = true;
+    } else if (!isNaN(Number(char))) {
+      hasNumber = true;
+    }
+  }
+
+  if (!hasLowerCase || !hasUpperCase || !hasNumber || password.length < 8) {
+    return false;
+  }
+
+  return true;
+};
+
+// console.log(!isNaN(5));
+
+console.log(simplePasswordValidator("afkdsfadsf")); // Output: false
+console.log(simplePasswordValidator("afkdsfadsf1")); // Output: false
+console.log(simplePasswordValidator("afkdsfadsf1A")); // Output: true
+console.log(simplePasswordValidator("afkdsfadsf1Aa")); // Output: true`,
+  },
+   {
+    qID: 83,
+    question: "Recursive Number Range Generator",
+    answer: "",
+    code: `//* Input:
+//? a: An integer representing the starting number of the range.
+//? b: An integer representing the ending number of the range.
+//? arr: An optional parameter representing the array to store the numbers in the range. It defaults to an empty array.
+
+//* Output:
+//? An array containing consecutive numbers from a to b (inclusive).
+
+//* Constraints:
+//? a and b will be integers.
+//? a will be less than or equal to b.
+
+const numberRangeRecursive = (a, b, arr = []) => {
+  if (a <= b) {
+    arr.push(a);
+    return numberRangeRecursive(a + 1, b, arr);
+  }
+  return arr;
+};
+
+// [0,1,2,3,4,5]
+
+console.log(numberRangeRecursive(0, 5)); // Output: [0, 1, 2, 3, 4, 5]
+console.log(numberRangeRecursive(3, 7)); // Output: [3, 4, 5, 6, 7]
+console.log(numberRangeRecursive(-2, 2)); // Output: [-2, -1, 0, 1, 2]`,
+  },
+   {
+    qID: 84,
+    question: "Check Object Emptiness",
+    answer: "",
+    code: `const isEmptyObject = (obj) => {
+  // return obj.length === 0 ? `it's empty` : `it's not empty`;
+
+  // for (let key in obj) {
+  //   if (obj.hasOwnProperty(key)) {
+  //     return `it's not empty`;
+  //   }
+  // }
+  // return `it's empty`;
+
+  return Object.keys(obj).length === 0;
+};
+
+console.log(isEmptyObject({ name: "vinod" })); // Output: "it's not empty"
+console.log(isEmptyObject({})); // Output: "it's empty"
+console.log(isEmptyObject({ keyWithNull: null })); // Output: "it's empty"
+console.log(isEmptyObject({ keyWithUndefined: undefined })); // Output: "it's empty"`,
+  },
+   {
+    qID: 85,
+    question: "Convert Object to Array and Vice Versa",
+    answer: "",
+    code: `const obj = {
+  name: "Kodyfier Thapa",
+  age: 30,
+  city: "Pune",
+};
+
+// Convert the object to an array of key-value pairs.
+let entries = Object.entries(obj);
+console.log(entries);
+console.log(entries.flat());
+
+// Convert the array of key-value pairs back to an object.
+
+let newObj = Object.fromEntries(entries);
+console.log(newObj);`,
+  },
+   {
+    qID: 86,
+    question: "Number of Days Between Two Dates",
+    answer: "",
+    code: `const calculateDaysBetweenDates = (d1, d2) => {
+  let date1 = new Date(d1);
+  let date2 = new Date(d2);
+
+  let diff = Math.abs(date2 - date1);
+  //   console.log(diff);
+  return diff / (24 * 60 * 60 * 1000);
+};
+
+console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 30`,
+  },
+   {
+    qID: 87,
+    question: "Calculate Age from birthDate",
+    answer: "",
+    code: `const calculateAge = (birthDate) => {
+  let todayDate = new Date();
+  birthDate = new Date(birthDate);
+
+  // step 2
+  let age = todayDate.getFullYear() - birthDate.getFullYear();
+  //   console.log(age);
+
+  // step 3
+  let monthDiff = todayDate.getMonth() - birthDate.getMonth();
+
+  if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && todayDate.getDate() < birthDate.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+};
+
+console.log(calculateAge("1990-05-15")); // Output will vary depending on the current date`,
+  },
+   {
+    qID: 88,
+    question: "Simple Bar Chart from Array Data",
+    answer: "",
+    code: `// const generateBarChart = (arr) => {
+//   const newArr = arr.map((curElem, index) => {
+//     let star = "";
+//     let number = 0;
+//     while (number < curElem) {
+//       star = star + "*";
+//       number++;
+//     }
+//     return ` ${index + 1}: ${star}`;
+//   });
+//   return newArr.join("\n");
+// };
+
+// 2nd alternate solution
+const generateBarChart = (arr) => {
+  return arr
+    .map((curElem, index) => {
+      return ` ${index + 1}: ${"*".repeat(curElem)}`;
+    })
+    .join("\n");
+};
+
+console.log(generateBarChart([5, 3, 9, 2]));`,
+  },
+   {
+    qID: 89,
+    question: "Simple Currency Converter",
+    answer: "",
+    code: `const rates = {
+  USD: 1, // Base currency
+  EUR: 0.9, // 1 USD = 0.9 EUR
+  GBP: 0.8, // 1 USD = 0.8 GBP
+  INR: 82, // 1 USD = 82 INR
+};
+
+// usd = 1   = 0.9
+//       100 = ?
+
+const convertCurrency = (amount, fC, tC) => {
+  let amountInUSD = 0;
+  if (fC !== "USD") {
+    amountInUSD = amount / rates[fC];
+  } else {
+    amountInUSD = amount;
+  }
+
+  let convertedAmount = 0;
+  if (tC !== "USD") {
+    convertedAmount = amountInUSD * rates[tC];
+  } else {
+    convertedAmount = amountInUSD;
+  }
+
+  return convertedAmount;
+};
+
+// Example usage:
+console.log(convertCurrency(100, "INR", "EUR")); // Output will depend on the rates provided`,
+  },
+   {
+    qID: 90,
+    question: "Validate a Credit Card Number (Luhn Algorithm)",
+    answer: "",
+    code: `//* Requirements:
+//? Write a function named validateCreditCard that takes a credit card number as a string.
+//? The function should return true if the number is valid according to the Luhn algorithm, and false otherwise.
+//? Ensure the function can handle numbers as strings, which may include spaces and dashes.
+
+//* Luhn Algorithm Steps:
+// Steps of the Luhn Algorithm
+// Prepare the Number:
+//? Start with the digits of the number. For example, if validating the number 79927398713.
+//? Reverse the Digits:
+//? Reverse the digits of the number. For the example, it becomes 31789379297.
+//todo Double Every Second Digit:
+// Starting from the first digit, double every second digit.
+//todo For our example: 3, 1*2, 7, 8*2, 9, 3*2, 7, 9*2, 2, 7*2, 9.
+//? Which translates to: 3, 2, 7, 16, 9, 6, 7, 18, 2, 14, 9.
+//? Subtract 9 from Numbers Higher Than 9:
+
+// 16 = 16 - 9 = 7
+// 16 = 1 + 6 =7
+
+// 14 = 14-9= 5
+// 14= 1+4=5
+
+// If doubling the number results in a number greater than 9, subtract 9 from it.
+//? Now our series is: 3, 2, 7, 7, 9, 6, 7, 9, 2, 5, 9.
+//todo Sum All Digits:
+//? Add all the digits together.
+//* 3 + 2 + 7 + 7 + 9 + 6 + 7 + 9 + 2 + 5 + 9 = 66.
+//todo Check Modulo 10:
+//? If the sum modulo 10 is 0, then the number is valid according to the Luhn formula.
+// 66 % 10 = 6, which is not 0, so 79927398713 is not a valid number according to Luhn.
+
+const validateCreditCard = (str) => {
+  // initial step
+  str = str.replace(/\D/g, "");
+
+  // step 1: Reverse the Digits:
+  let revNum = "";
+  for (let i = str.length - 1; i >= 0; i--) {
+    revNum = revNum + str[i];
+  }
+  // console.log(revNum);
+
+  // step 2: Double Every Second Digit
+  let doubleNum = revNum
+    .split("")
+    .map((curDigit, index) => {
+      if (index % 2 !== 0) {
+        curDigit = curDigit * 2;
+
+        if (curDigit > 9) {
+          curDigit = curDigit - 9;
+        } else {
+          curDigit = curDigit;
+        }
+      }
+      return curDigit;
+    })
+    .reduce((accum, curElem) => accum + Number(curElem), 0);
+  console.log(doubleNum);
+
+  return doubleNum % 10 === 0;
+};
+
+// Example usage:               0123 4567 891011
+console.log(validateCreditCard("4539 1488 0343 6467")); // Output: true
+console.log(validateCreditCard("8273 1232 7352 0569")); // Output: false`,
+  },
+       {
+    qID: 91,
+    question: "FizzBuzz Challenge",
+    answer: "",
+    code: `//? For each number i in the range from startNum to endNum (both inclusive):
+//? If i is divisible by both 3 and 5, include "FizzBuzz" in the result.
+//? If i is divisible by only 3, include "Fizz" in the result.
+//? If i is divisible by only 5, include "Buzz" in the result.
+//? Otherwise, include the number i itself.
+
+const fizzbuzz = (sNum, eNum) => {
+  let arr = [];
+  for (let i = sNum; i <= eNum; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      arr.push("fizzbuzz");
+    } else if (i % 3 === 0) {
+      arr.push("fizz");
+    } else if (i % 5 === 0) {
+      arr.push("buzz");
+    } else {
+      arr.push(i);
+    }
+  }
+  return arr;
+};
+
+// Example 1
+console.log(fizzbuzz(1, 15));
+//* Output: [1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz"]
+
+// Example 2
+console.log(fizzbuzz(33, 43));
+// Output: ["Fizz", 13, 14, "FizzBuzz", 16, 17, "Fizz", 19, "Buzz"]`,
+  },
+     {
+    qID: 92,
+    question: "mail Address Validation",
+    answer: "",
+    code: `//todo 1: The local part of the email address (before the "@") can contain:
+//? Alphanumeric characters (A-Z, a-z, 0-9)
+//? Special characters: period ".", underscore "_", percent "%", plus "+", or hyphen "-"
+//? Consecutive periods are not allowed
+//? Special characters cannot appear at the beginning or end of the local part
+
+//todo 2: The domain part of the email address (after the "@") can contain:
+//? Alphanumeric characters (A-Z, a-z, 0-9)
+//? Hyphen "-"
+//? Period "."
+//? Must contain at least one period
+//? The top-level domain (TLD) must consist of at least two alphabetic characters (e.g., "com", "org", "net", etc.)
+
+const validateEmail = (email) => {
+  return /^[A-Za-z0-9]+(?:[.%_+][A-Za-z0-9]+)*@[A-Za-z0-9]+\.[A-Za-z]{2,}$/.test(
+    email
+  );
+};
+
+console.log(validateEmail("john.doe@example.com")); // true
+console.log(validateEmail("invalid..dot@domain.com")); // false
+console.log(validateEmail("missing@dotcom")); // false
+console.log(validateEmail("no@domain")); // false`,
+  },
+       {
+    qID: 93,
+    question: "Password Validation Coding Problem",
+    answer: "",
+    code: `//?todo  Minimum Length: The password must be at least 8 characters long.
+//?todo Case Requirements: The password must include at least one uppercase letter and at least one lowercase letter.
+//?todo Numerical Requirement: The password must contain at least one digit.
+//?todo Special Character Requirement: The password must have at least one special character from the set !@#$%^&*()-_+=.
+
+//* Requirements
+//? The function should return true if the password meets all the criteria, and false otherwise.
+//? You are to implement this function using JavaScript.
+
+function validatePassword(password) {
+  const regex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[\d])(?=.*[\W_]).{8,}$/;
+  return regex.test(password);
+}
+
+// Example 1
+console.log(validatePassword("Pass123!")); // Output: true
+
+// Example 2
+console.log(validatePassword("password")); // Output: false (fails due to lack of uppercase, digits, and special characters)
+
+// Example 3
+console.log(validatePassword("12345678")); // Output: false (fails due to lack of uppercase, lowercase, and special characters)
+
+// Example 4
+console.log(validatePassword("P@ssw0rd")); // Output: true`,
+  },
+       {
+    qID: 94,
+    question: " Mobile Number Validation",
+    answer: "",
+    code: `//* Validation Requirements:
+//? Length: An Indian mobile number should have exactly 10 digits.
+//? Starting Digit: The number must start with 6, 7, 8, or 9, which are valid starting digits for Indian mobile numbers.
+
+const validateIndianMobileNumber = (number) => {
+  return /^[6-9][\d]{9}$/.test(number);
+};
+
+// Test Cases
+console.log(validateIndianMobileNumber("9876543210")); // Expected output: true
+console.log(validateIndianMobileNumber("0123456789")); // Expected output: false
+console.log(validateIndianMobileNumber("897654321")); // Expected output: false
+console.log(validateIndianMobileNumber("78965432107")); // Expected output: false`,
+  },
+       {
+    qID: 95,
+    question: "Extract Numbers from a String",
+    answer: "",
+    code: `//* Requirements
+//? Extract all numbers from a string.
+//? Return the numbers as an array.
+
+//* Use Cases
+//? Parsing numerical data from text.
+//? Extracting numeric values for calculations.
+//? Filtering numbers from mixed content.
+
+const extractNumbers = (str) => {
+  let regex = /\d+/g;
+  return str.match(regex);
+};
+
+console.log(extractNumbers("abc123def456")); // Expected output: ["123", "456"]
+console.log(extractNumbers("no numbers here")); // Expected output: null
+console.log(extractNumbers("1a2b3c4d")); // Expected output: ["1", "2", "3", "4"]
+console.log(extractNumbers("100, 200 and 300")); // Expected output: ["100", "200", "300"]
+console.log(extractNumbers("")); // Expected output: null`,
+  },
+      {
+    qID: 96,
+    question: "get sum of amount",
+    answer: "",
+    code: ``,
+  }
+     
 ];
+
 
 
