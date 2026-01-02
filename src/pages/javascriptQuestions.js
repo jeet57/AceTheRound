@@ -1140,7 +1140,132 @@ console.log(add(2, 3)); // 5
 If you're working in a Node.js environment, it's becoming increasingly common to use ES Modules (import) for better compatibility with modern JS tools and syntax.
 `,
   },
+    {
+    qID: 26,
+    question: "JavaScript array methods",
+    answer: `🔍 Access & Inspection
+
+length – number of elements
+indexOf(item) – first index of item
+lastIndexOf(item) – last index
+includes(item) – true / false
+find(fn) – first element that matches
+findIndex(fn) – index of first match
+
+🔁 Iteration (looping)
+forEach(fn) – run function on each item
+map(fn) – transform each item → new array
+filter(fn) – keep matching items → new array
+reduce(fn, initial) – reduce to single value
+some(fn) – at least one match?
+every(fn) – all match?
+
+✂️ Add / Remove Items (mutates array)
+
+push(item) – add to end
+pop() – remove from end
+shift() – remove from start
+unshift(item) – add to start
+splice(start, deleteCount, ...items) – add/remove anywhere
+
+🧩 Non-Mutating Modifications
+
+slice(start, end) – copy portion
+concat(arr) – merge arrays
+flat(depth) – flatten nested arrays
+flatMap(fn) – map + flatten
+
+🔄 Ordering
+
+sort(fn) – sort elements
+reverse() – reverse order
+
+🔤 Conversion
+
+join(separator) – array → string
+toString() – array → string
+
+🧪 Utility / Creation
+
+Array.isArray(value) – check if array
+Array.from(iterable) – create from iterable
+Array.of(a, b, c) – create array from values
+
+⚠️ Mutating vs Non-Mutating (important!)
+
+Mutates original array:
+push, pop, shift, unshift, splice, sort, reverse
+
+Returns new array:
+map, filter, slice, concat, flat`,
+  },
+    {
+    qID: 27,
+    question: "JavaScript string methods",
+    answer: `🔍 Inspection & Search
+
+length – number of characters
+charAt(index) – character at index
+includes(substr) – contains substring?
+startsWith(substr) – starts with?
+endsWith(substr) – ends with?
+indexOf(substr) – first index
+lastIndexOf(substr) – last index
+search(regex) – search using regex
+match(regex) – returns matches
+matchAll(regex) – iterator of matches
+
+✂️ Extracting Parts
+
+slice(start, end) – extract part
+substring(start, end) – similar to slice
+substr(start, length) ⚠️ deprecated
+
+🔁 Modify Strings (returns new string)
+
+toUpperCase()
+toLowerCase()
+replace(old, new)
+replaceAll(old, new)
+trim() – remove spaces
+trimStart() / trimEnd()
+padStart(len, char)
+padEnd(len, char)
+repeat(n)
+
+🔄 Splitting & Joining
+
+split(separator) – string → array
+concat(str) – combine strings
+
+🔤 Unicode & Characters
+
+charCodeAt(index) – UTF-16 code
+codePointAt(index) – full Unicode
+fromCharCode() – static
+normalize() – Unicode normalization
+
+🧪 Comparison
+
+localeCompare(str) – compare strings with locale rules
+
+⚠️ Important Notes
+
+Strings are immutable → methods return new strings
+
+Use slice() over substr() (deprecated)
+
+🔑 Most Commonly Used (Must-Know)
+str.length
+str.includes()
+str.split()
+str.replace()
+str.toUpperCase()
+str.trim()
+ `,
+  }
 ];
+
 
 
 
