@@ -46,8 +46,8 @@ const InterviewPrepPage = () => {
   const currentContent = topic.content.slice(startIndex, endIndex);
 
 const handleOpenPDF = () => {
-  if (topic?.pdf) {
-    window.open(topic.pdf, "_blank", "noopener,noreferrer");
+  if (topicKey==="javascript") {
+    window.open("../../best_jscourse_p1.pdf, "_blank", "noopener,noreferrer");
   }
 };
 
@@ -121,4 +121,5 @@ const handleOpenPDF = () => {
 };
 
 export default InterviewPrepPage;
+
 
