@@ -1,7 +1,7 @@
 // src/pages/InterviewPrepPage.js
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Box, Typography, Paper, Divider, Pagination } from "@mui/material";
+import { Box, Typography, Paper, Divider, Pagination, Button } from "@mui/material";
 import CodeBlock from "../CodeBlock";
 import { contentMap } from "../contentData";
 
@@ -45,6 +45,13 @@ const InterviewPrepPage = () => {
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentContent = topic.content.slice(startIndex, endIndex);
 
+const handleOpenPDF = () => {
+  if (topic?.pdf) {
+    window.open(topic.pdf, "_blank", "noopener,noreferrer");
+  }
+};
+
+
   return (
     <Box sx={{ p: 4 }}>
       <Typography variant="h4" gutterBottom>
@@ -55,6 +62,18 @@ const InterviewPrepPage = () => {
           {topic.description}
         </Typography>
       )}
+{topic?.pdf && (
+  <Box sx={{ mb: 3 }}>
+    <Button
+      variant="contained"
+      color="primary"
+      onClick={handleOpenPDF}
+    >
+      View PDF
+    </Button>
+  </Box>
+)}
+
 
       <Paper sx={{ p: 3 }}>
         {currentContent.map((qa, index) => (
@@ -102,3 +121,4 @@ const InterviewPrepPage = () => {
 };
 
 export default InterviewPrepPage;
+
