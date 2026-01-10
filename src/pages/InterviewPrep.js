@@ -47,7 +47,7 @@ const InterviewPrepPage = () => {
 
 const handleOpenPDF = () => {
   if (topicKey==="javascript") {
-    window.open("../../best_jscourse_p1.pdf, "_blank", "noopener,noreferrer");
+    window.open("../../best_jscourse_p1.pdf", "_blank", "noopener,noreferrer");
   }
 };
 
@@ -121,5 +121,6 @@ const handleOpenPDF = () => {
 };
 
 export default InterviewPrepPage;
+
 
 
