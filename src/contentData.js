@@ -6,6 +6,7 @@ import { githubQuestions } from "./pages/githubQuestions";
 import { htmlQuestions } from "./pages/htmlQuestions";
 import { cssQuestions } from "./pages/cssQuestions";
 import { codingQuestions } from "./pages/codingQuestions";
+import { miscellaneousQuestions } from "./pages/miscellaneousQuestions";
 
 export const contentMap = {
   react: {
@@ -49,4 +50,10 @@ export const contentMap = {
     description: "General coding questions for interview preparation.",
     content: codingQuestions,
   },
+  miscellaneous: {
+    title: "Miscellaneous",
+    description: "General Question Answers",
+    content: miscellaneousQuestions,
+  }
 };
+
