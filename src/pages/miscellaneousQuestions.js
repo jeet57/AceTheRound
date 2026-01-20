@@ -246,4 +246,12 @@ I balance the need by making technical debt visible and quantifiable to stakehol
 `,
     code: ``,
   },
+  {
+    qID:21,
+    question:`project`,
+    answer:`Our current project is a Configurable Form Engine used to build complex enterprise forms without rewriting UI code every time. 
+The earlier version was built in Angular, and we migrated it to React using a metadata-driven approach. 
+Forms are driven by configuration, which controls validations, field visibility, and workflows. 
+This significantly improved maintainability and reduced development time while allowing teams to focus on core business features instead of repetitive UI work.`
+  }
 ];
