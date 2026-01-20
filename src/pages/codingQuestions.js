@@ -67,7 +67,7 @@ console.log(rslt); // 100
     question: "Manual String Reverse",
     answer: "",
     code: `
-function manualReverse(str) {
+const manualReverse=(str)=> {
   let result = '';                 // Initialize an empty string to store reversed characters
 
   // Loop from the last character to the first
@@ -80,7 +80,7 @@ function manualReverse(str) {
 
 console.log(manualReverse("world")); // "dlrow"
 
-function reverseStr(str) {
+const reverseStr=(str)=> {
   return str.split('')    // Convert string to array of characters
             .reverse()    // Reverse the array
             .join('');    // Join back into a string
@@ -94,7 +94,7 @@ console.log(reverseStr("hello")); // "olleh"
     question: "Reverse Array Without Built-In reverse()",
     answer: "",
     code: `
-function reverseArray(arr) {
+const reverseArray=(arr)=> {
   const newArr = [];                  // Initialize a new array to store reversed elements
 
   // Loop from the last element to the first
@@ -113,7 +113,7 @@ console.log(reverseArray([10, 20, 30]));
     question: "string is a palindrome",
     answer: "",
     code: `
-function isPalindrome(str) {
+const isPalindrome=(str)=> {
   // Step 1: Reverse the string
   const reversed = str.split('')   // Convert string to array of characters
                       .reverse()   // Reverse the array
@@ -131,23 +131,23 @@ console.log(isPalindrome("GFG")); // true
     question: "Find the largest number",
     answer: "",
     code: `
-function findLargest(arr) {
-  // Initialize 'largest' with the first element of the array
-  let largest = arr[0];
-
-  // Loop through the array starting from the second element
-  for (let i = 1; i < arr.length; i++) {
-    // If current element is greater than 'largest', update 'largest'
-    if (arr[i] > largest) {
-      largest = arr[i];
+    const findLargest=(arr)=> {
+      // Initialize 'largest' with the first element of the array
+      let largest = arr[0];
+    
+      // Loop through the array starting from the second element
+      for (let num of arr) {
+        // If current element is greater than 'largest', update 'largest'
+        if (num > largest) {
+          largest = num;
+        }
+      }
+    
+      // Return the largest element found
+      return largest;
     }
-  }
-
-  // Return the largest element found
-  return largest;
-}
-
-console.log(findLargest([99, 5, 3, 100, 1])); // 100
+    
+    console.log(findLargest([99, 5, 3, 100, 1])); // 100
     `,
   },
   {
@@ -164,18 +164,18 @@ console.log(1 === '1'); // false
     question: "sum of an array",
     answer: "",
     code: `
-function sumArray(arr) {
-  let sum = 0;                  // Initialize sum to 0
-
-  // Loop through each element in the array
-  for (let i = 0; i < arr.length; i++) {
-    sum += arr[i];              // Add current element to sum
-  }
-
-  return sum;                   // Return the total sum
-}
-
-console.log(sumArray([15, 6, 10, 2])); // 33
+    const sumArray=(arr)=> {
+      let sum = 0;                  // Initialize sum to 0
+    
+      // Loop through each element in the array
+      for (let num of arr) {
+        sum += num;              // Add current element to sum
+      }
+    
+      return sum;                   // Return the total sum
+    }
+    
+    console.log(sumArray([15, 6, 10, 2])); // 33
     `,
   },
   {
@@ -183,7 +183,7 @@ console.log(sumArray([15, 6, 10, 2])); // 33
     question: "check if a number is prime or not?",
     answer: "",
     code: `
-function isPrime(num) {
+const isPrime=(num)=> {
   // Numbers less than or equal to 1 are not prime
   if (num <= 1) return false;
 
@@ -205,25 +205,6 @@ console.log(isPrime(7)); // true
     answer:
       "There are multiple ways to generate a Fibonacci sequence in JavaScript. Below are two methods.",
     code: `
-// ---------- Method 1: Using Destructuring ----------
-function fibonacciLoop(n) {
-  let [num1, num2] = [0, 1]; // Initialize first two Fibonacci numbers
-  const result = [];          // Array to store the sequence
-
-  // Loop n times to generate Fibonacci numbers
-  for (let i = 1; i <= n; i++) {
-    console.log(num1);        // Print current Fibonacci number
-    result.push(num1);        // Add current number to result array
-
-    // Update numbers for next iteration
-    [num1, num2] = [num2, num1 + num2];
-  }
-
-  return result;              // Return the full Fibonacci sequence
-}
-
-console.log(fibonacciLoop(7)); // [0, 1, 1, 2, 3, 5, 8]
-
 // ---------- Method 2: Using Array ----------
 const fibonacciArray = (num) => {
   // Handle the case where num is 0 or less → return empty array
@@ -238,7 +219,7 @@ const fibonacciArray = (num) => {
   // Loop from index 2 up to (num - 1)
   // Each new number is the sum of the previous two numbers
   for (let i = 2; i < num; i++) {
-    result.push(result[i - 1] + result[i - 2]);
+    result.push(result[i - 2] + result[i - 1]);
   }
 
   return result;              // Return the full Fibonacci sequence
@@ -252,7 +233,7 @@ console.log(fibonacciArray(7)); // [0, 1, 1, 2, 3, 5, 8]
     question: "print the frequency of elements",
     answer: "",
     code: `
-function frequency(arr) {
+const frequency=(arr)=> {
   const freq = {};               // Initialize an empty object to store frequencies
 
   // Loop through each element in the array
@@ -3112,4 +3093,3 @@ console.log(extractNumbers("")); // Expected output: null`,
     code: ``,
   },
 ];
-
