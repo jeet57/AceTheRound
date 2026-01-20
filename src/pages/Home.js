@@ -1,14 +1,19 @@
-import React from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Box, Paper, Typography } from "@mui/material";
-import CodeIcon from "@mui/icons-material/Code";
-import HtmlIcon from "@mui/icons-material/Html";
-import CssIcon from "@mui/icons-material/Palette";
-import JavascriptIcon from "@mui/icons-material/Javascript";
-import StorageIcon from "@mui/icons-material/Storage";
-import GitHubIcon from "@mui/icons-material/GitHub";
 import menuData from "../menuData";
 
+// Lazy MUI icons
+const CodeIcon = React.lazy(() => import("@mui/icons-material/Code"));
+const StorageIcon = React.lazy(() => import("@mui/icons-material/Storage"));
+const JavascriptIcon = React.lazy(() =>
+  import("@mui/icons-material/Javascript")
+);
+const CssIcon = React.lazy(() => import("@mui/icons-material/Palette"));
+const HtmlIcon = React.lazy(() => import("@mui/icons-material/Html"));
+const GitHubIcon = React.lazy(() => import("@mui/icons-material/GitHub"));
+
+// Custom React icon (fast, no need to lazy load)
 export const ReactIcon = ({ size = 40, color = "#61DAFB" }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -25,28 +30,32 @@ export const ReactIcon = ({ size = 40, color = "#61DAFB" }) => (
   </svg>
 );
 
+// Map title → COMPONENT (not JSX)
 const iconMap = {
-  "Web Development": <CodeIcon fontSize="large" />,
-  SEO: <StorageIcon fontSize="large" />,
-  "React JS": <ReactIcon size={36} />,
-  JavaScript: <JavascriptIcon fontSize="large" />,
-  Redux: <CodeIcon fontSize="large" />,
-  TypeScript: <CodeIcon fontSize="large" />,
-  Github: <GitHubIcon fontSize="large" />,
-  CSS: <CssIcon fontSize="large" />,
-  HTML: <HtmlIcon fontSize="large" />,
-  Coding: <CodeIcon fontSize="large" />,
+  "Web Development": CodeIcon,
+  SEO: StorageIcon,
+  JavaScript: JavascriptIcon,
+  Redux: CodeIcon,
+  TypeScript: CodeIcon,
+  Github: GitHubIcon,
+  CSS: CssIcon,
+  HTML: HtmlIcon,
+  Coding: CodeIcon,
+  "React JS": ReactIcon,
 };
 
 export default function Home() {
-  // CodeBlock-inspired color palette
-  const colors = [
-    "#f6f8fa", // light code background
-    "#eaecef", // output background
-    "#e1e4e8", // header bg in CodeBlock
-    "#d1d5da", // subtle darker gray
-    "#c6cbd1", // even darker for variety
-  ];
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
+
+  if (!ready) {
+    return <Box sx={{ p: 3 }} />;
+  }
+
+  const colors = ["#f6f8fa", "#eaecef", "#e1e4e8", "#d1d5da", "#c6cbd1"];
 
   return (
     <Box sx={{ p: 3, minHeight: "100vh" }}>
@@ -70,38 +79,44 @@ export default function Home() {
                 gap: 2,
               }}
             >
-              {(main.subItems || [main]).map((item, subIndex) => (
-                <Link
-                  key={item.title}
-                  to={item.path}
-                  style={{ textDecoration: "none" }}
-                >
-                  <Paper
-                    elevation={2}
-                    sx={{
-                      height: 150,
-                      bgcolor: colors[subIndex % colors.length],
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: 2,
-                      fontWeight: "bold",
-                      fontSize: "1.25rem",
-                      color: "#000",
-                      textAlign: "center",
-                      transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                      "&:hover": {
-                        transform: "translateY(-4px)",
-                        boxShadow: 4,
-                      },
-                    }}
+              {(main.subItems || [main]).map((item, subIndex) => {
+                const IconComponent =
+                  iconMap[item.title] || CodeIcon;
+
+                return (
+                  <Link
+                    key={item.title}
+                    to={item.path}
+                    style={{ textDecoration: "none" }}
                   >
-                    {iconMap[item.title] || <CodeIcon fontSize="large" />}
-                    {item.title}
-                  </Paper>
-                </Link>
-              ))}
+                    <Paper
+                      elevation={2}
+                      sx={{
+                        height: 150,
+                        bgcolor: colors[subIndex % colors.length],
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 2,
+                        fontWeight: "bold",
+                        fontSize: "1.25rem",
+                        color: "#000",
+                        textAlign: "center",
+                      }}
+                    >
+                      {IconComponent === ReactIcon ? (
+                        <ReactIcon size={36} />
+                      ) : (
+                        <Suspense fallback={null}>
+                          <IconComponent fontSize="large" />
+                        </Suspense>
+                      )}
+                      {item.title}
+                    </Paper>
+                  </Link>
+                );
+              })}
             </Box>
           </Box>
         ))}
