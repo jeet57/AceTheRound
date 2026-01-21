@@ -627,12 +627,12 @@ function common(arr1, arr2) {
   const commonArr = [];  // Initialize array to store common elements
 
   // Loop through each element in arr1
-  for (let i = 0; i < arr1.length; i++) {
+  for (let num1 of arr1) {
     // Loop through each element in arr2
-    for (let j = 0; j < arr2.length; j++) {
+    for (let num2 of arr2) {
       // If element exists in both arrays and not already in commonArr
-      if (arr1[i] === arr2[j] && !commonArr.includes(arr1[i])) {
-        commonArr.push(arr1[i]);  // Add element to result
+      if (num1 === num2 && !commonArr.includes(num1)) {
+        commonArr.push(num1);  // Add element to result
       }
     }
   }
@@ -980,30 +980,25 @@ console.log("8");
       "Flatten a multi-dimensional array up to a given depth without Array.flat",
     answer: "",
     code: `
-function flattenToDepth(arr, depth, maxDepth) {
-  const result = []; // Initialize the array to store flattened elements
-
-  for (const item of arr) {
+const flatten=(arr, depth=0, maxDepth=Infinity,result=[])=> {
+  for (const val of arr) {
     // If the item is an array and current depth is less than maxDepth
-    if (Array.isArray(item) && depth < maxDepth) {
+    if (Array.isArray(val) && depth < maxDepth) {
       // Recursively flatten the item, increasing depth by 1
-      result.push(...flattenToDepth(item, depth + 1, maxDepth));
+      flatten(val, depth + 1, maxDepth,result);
     } else {
       // Otherwise, just add the item to the result
-      result.push(item);
+      result.push(val);
     }
   }
 
   return result; // Return the partially flattened array
 }
 
-
-function flatten(arr, n) {
-  return flattenToDepth(arr, 0, n);
-}
-
-const arr1 = [1, 2, 3, [4, 5, 6], [7, 8, [9,10,11], 12], [13,14,15]];
-console.log(flatten(arr1, 1)); // [1,2,3,4,5,6,7,8,[9,10,11],12,13,14,15]
+const arr1 = [1, 2, 3, [4, 5, 6], [7, 8, [9,10,11,[99,22,[33,55]]],12],[13,14,15]];
+console.log(flatten(arr1, 0,1))
+console.log(flatten(arr1, 0,2)); // [1,2,3,4,5,6,7,8,[9,10,11],12,13,14,15]
+console.log(flatten(arr1)); // [1,2,3,4,5,6,7,8,[9,10,11],12,13,14,15]
   `,
   },
 
@@ -3093,3 +3088,4 @@ console.log(extractNumbers("")); // Expected output: null`,
     code: ``,
   },
 ];
+
