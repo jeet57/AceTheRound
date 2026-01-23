@@ -1279,31 +1279,6 @@ console.log(getSum(arr1));//[3,7,11] `,
   },
   {
     qID: 41,
-    question: `Flatten a Deeply Nested Array
-      Problem: Convert [1, [2, [3, 4]], 5] → [1, 2, 3, 4, 5]. `,
-    answer: `Explanation:
-Recursively check if element is array → flatten deeper.
-Otherwise, push directly.
-Complexity: O(n) (n = total number of elements).
-Alternative: Use arr.flat(Infinity) in modern JS`,
-    code: `const flatten = (arr) => {
-    let result = []              // final flattened array
-    for (let item of arr) {      // loop through each element
-        if (Array.isArray(item)) {
-            // If element is an array, flatten it recursively
-            result.push(...flatten(item))
-        } else {
-            // If element is not an array, just add it
-            result.push(item)
-        }
-    }
-    return result
-}
-// Example
-console.log(flatten([1, [2, [3, 4]], 5])); // [1,2,3,4,5] `,
-  },
-  {
-    qID: 42,
     question: `Deep Clone an Object
 Problem: Create a true copy of object including nested objects/arrays (without reference sharing). `,
     answer: `Handles nested arrays/objects.
@@ -1340,233 +1315,7 @@ b.y.z = 10;
 console.log(a.y.z); // 2 (not affected) `,
   },
   {
-    qID: 43,
-    question: `once(fn) Function
-Problem: A function should run only the first time, later calls should do nothing. `,
-    answer: `Explanation:
-Keeps called flag in closure.
-Returns cached result for subsequent calls.`,
-    code: `function once(fn) {
-    // A flag to track whether the function has already been called
-  let called = false;
-
-   // A variable to store the result of the first function call
-  let result;
-
-  // Return a new function (closure) that wraps the original function
-  return function(...args) {
-  // If the function has not been called yet
-    if (!called) {
-    // Call the original function with the current 'this' context and arguments
-      result = fn.apply(this, args);
-
-      // Mark as called, so future calls won't execute 'fn' again
-      called = true;
-    }
-     // Always return the stored result (first execution’s result)
-    return result;
-  };
-}
-
-// Example
-const logOnce = once(() => console.log("Run!"));
-logOnce(); // Run!
-logOnce(); // ignored
-
-const sayHi = once((name) => {
-  console.log("Hello " + name);
-  return "done";
-});
-
-console.log(sayHi("Alice")); // Prints "Hello Alice", returns "done"
-console.log(sayHi("Bob"));   // Does NOT print, returns "done" from first call
-
- `,
-  },
-  {
-    qID: 44,
-    question: `Polyfill for Promise.all
-Problem: Implement Promise.all manually. `,
-    answer: `Key Points:
-Preserve order using index.
-Reject immediately on first failure.`,
-    code: `function promiseAll(promises) {
-    // Return a new promise that resolves when all input promises resolve
-  return new Promise((resolve, reject) => {
-  // Array to store results of resolved promises (in correct order)
-    let results = [];
-    
-     // Counter to track how many promises have completed successfully
-    let completed = 0;
-    
- // Loop through each promise in the input array
-    promises.forEach((p, index) => {
-    // Ensure each item is treated as a Promise (in case it’s a value)
-      Promise.resolve(p).then(
-        value => {
-         // Store the resolved value at the correct index
-          results[index] = value;
-
-          // Increment the completed counter
-          completed++;
-
-           // If all promises are resolved, resolve the final result array
-          if (completed === promises.length) resolve(results);
-        },
-        / If any promise rejects, reject the whole promiseAll immediately
-        err => reject(err)
-      );
-    });
-  });
-}
-
-// Example
-promiseAll([Promise.resolve(1), Promise.resolve(2)])
-  .then(console.log); // [1, 2] `,
-  },
-  {
-    qID: 45,
-    question: `Polyfill for bind
-Problem: Implement Function.prototype.bind. `,
-    answer: `Notes:
-Needs handling of new operator for full polyfill.
-`,
-    code: `// Add a custom 'myBind' method to Function's prototype
-Function.prototype.myBind = function(context, ...args) {
-  // 'this' refers to the function on which 'myBind' is called
-  const fn = this;
-
-  // Return a new function (closure) that remembers 'context' and 'args'
-  return function(...rest) {
-    // Call the original function 'fn' with:
-    // - 'context' as the 'this' binding
-    // - merged arguments: pre-specified (...args) + new (...rest)
-    return fn.apply(context, [...args, ...rest]);
-  };
-};
-
-
-// Example
-function greet(g, n) { return g + " " + n; }
-const hiJohn = greet.myBind(null, "Hi", "John");
-console.log(hiJohn()); // "Hi John" `,
-  },
-  {
-    qID: 46,
-    question: `Memoize a Function
-Problem: Cache results of expensive function for same inputs. `,
-    answer: "",
-    code: `function memoize(fn) {
-  // Create a cache (Map) to store previous results
-  const cache = new Map();
-
-  // Return a new function that wraps the original function
-  return function(...args) {
-    // Convert arguments to a string key (so we can store/retrieve in Map)
-    const key = JSON.stringify(args);
-
-    // If result for these arguments is already cached, return it
-    if (cache.has(key)) return cache.get(key);
-
-    // Otherwise, call the original function with current 'this' and arguments
-    const result = fn.apply(this, args);
-
-    // Store the result in cache for future calls
-    cache.set(key, result);
-
-    // Return the computed result
-    return result;
-  };
-}
-
-// Example
-const fib = memoize(function(n) {
-  if (n <= 1) return n;
-  return fib(n - 1) + fib(n - 2);
-});
-console.log(fib(40)); // Fast due to memoization `,
-  },
-  {
-    qID: 47,
-    question: `Promisify (Convert callback → Promise)
-Problem: Convert a Node-style callback ((err, result)) into a promise. `,
-    answer: "",
-    code: `function promisify(fn) {
-  // Return a new function that wraps the original callback-based function
-  return function(...args) {
-    // Return a new Promise
-    return new Promise((resolve, reject) => {
-      // Call the original function with all arguments
-      // Append a callback function to handle (err, result)
-      fn(...args, (err, result) => {
-        if (err) reject(err);      // If error occurs, reject the promise
-        else resolve(result);      // Otherwise, resolve the promise with result
-      });
-    });
-  };
-}
-// Example
-const fs = require("fs");
-const readFileAsync = promisify(fs.readFile);
-readFileAsync("test.txt", "utf8").then(console.log); `,
-  },
-  {
-    qID: 48,
-    question: `Implement LRU Cache
-Problem: Least Recently Used cache with get and put.`,
-    answer: "",
-    code: `class LRUCache {
-  constructor(capacity) {
-    // Maximum number of items the cache can hold
-    this.capacity = capacity;
-
-    // Use a Map to store key-value pairs
-    // Map preserves insertion order, which helps track usage
-    this.map = new Map();
-  }
-
-  get(key) {
-    // If key doesn't exist, return -1
-    if (!this.map.has(key)) return -1;
-
-    // Retrieve the value
-    const value = this.map.get(key);
-
-    // Remove the key and re-insert it to mark it as most recently used
-    this.map.delete(key);
-    this.map.set(key, value);
-
-    // Return the value
-    return value;
-  }
-
-  put(key, value) {
-    // If key already exists, remove it first to update its order later
-    if (this.map.has(key)) this.map.delete(key);
-
-    // Insert the key-value pair (now it's the most recently used)
-    this.map.set(key, value);
-
-    // If the cache exceeds capacity, remove the least recently used item
-    if (this.map.size > this.capacity) {
-      // The first item in the Map is the oldest (least recently used)
-      const oldest = this.map.keys().next().value;
-      this.map.delete(oldest);
-    }
-  }
-}
-
-
-// Example
-const cache = new LRUCache(2);
-cache.put(1, "A");
-cache.put(2, "B");
-cache.get(1);   // "A"
-cache.put(3, "C"); // evicts key 2
-console.log(cache.get(2)); // -1`,
-  },
-  {
-    qID: 49,
+    qID: 42,
     question: `First Non-Repeating Character in a String
 Problem: "swiss" → "w" `,
     answer: "",
@@ -1593,159 +1342,7 @@ Problem: "swiss" → "w" `,
 console.log(firstNonRepeating("swiss")); // "w" `,
   },
   {
-    qID: 50,
-    question: `Pub-Sub (Event Emitter)
-Problem: Implement on, emit, off. `,
-    answer: "",
-    code: `class EventEmitter {
-  constructor() {
-    // Object to store event names as keys and arrays of listeners as values
-    this.events = {};
-  }
-
-  // Subscribe to an event
-  on(event, listener) {
-    // If event doesn't exist yet, create an empty array
-    if (!this.events[event]) this.events[event] = [];
-
-    // Add the listener function to the event's array
-    this.events[event].push(listener);
-  }
-
-  // Unsubscribe from an event
-  off(event, listener) {
-    // If event doesn't exist, do nothing
-    if (!this.events[event]) return;
-
-    // Filter out the specific listener from the array
-    this.events[event] = this.events[event].filter(l => l !== listener);
-  }
-
-  // Trigger an event
-  emit(event, ...args) {
-    // If no listeners exist for this event, do nothing
-    if (!this.events[event]) return;
-
-    // Call each listener with the provided arguments
-    for (const listener of this.events[event]) {
-      listener(...args);
-    }
-  }
-}
-
-// Example
-const bus = new EventEmitter();
-const greet = (name) => console.log("Hello " + name);
-bus.on("hi", greet);
-bus.emit("hi", "John"); // Hello John
-bus.off("hi", greet);
-bus.emit("hi", "John"); // nothing
- `,
-  },
-  {
-    qID: 51,
-    question: `Implement debounce Function
-Problem: Ensure a function is executed only after a delay since the last call. `,
-    answer: `Use Case: Search box, resize events.
-Complexity: O(1) per call.`,
-    code: `function debounce(fn, delay) {
-  // Timer variable to keep track of the timeout
-  let timer;
-
-  // Return a new debounced function
-  return function (...args) {
-    // Clear any existing timer to prevent the previous call
-    clearTimeout(timer);
-
-    // Set a new timer to call the function after the delay
-    timer = setTimeout(() => {
-      // Call the original function with the correct 'this' context and arguments
-      fn.apply(this, args);
-    }, delay);
-  };
-}
-
-
-// Example
-const log = debounce(() => console.log("API call"), 500);
-window.addEventListener("resize", log); `,
-  },
-  {
-    qID: 52,
-    question: `Implement throttle Function
-Problem: Execute a function at most once in a given time window. `,
-    answer: `Use Case: Scroll, mousemove, API rate-limiting.
-Complexity: O(1).`,
-    code: `function throttle(fn, delay) {
-  // Variable to store the timestamp of the last function call
-  let last = 0;
-
-  // Return a new throttled function
-  return function (...args) {
-    // Get current timestamp
-    const now = Date.now();
-
-    // Check if enough time has passed since the last call
-    if (now - last >= delay) {
-      // Update last call timestamp
-      last = now;
-
-      // Call the original function with current 'this' context and arguments
-      fn.apply(this, args);
-    }
-    // If not enough time has passed, do nothing (skip the call)
-  };
-}
-
-
-// Example
-const logScroll = throttle(() => console.log("Scroll event"), 1000);
-window.addEventListener("scroll", logScroll); `,
-  },
-  {
-    qID: 53,
-    question: `Infinite Scroll Component
-Problem: Load more data when reaching bottom of page. `,
-    answer: `Use Case: Social feeds, product listings.
-Complexity: O(1) per scroll.
-`,
-    code: `import { useEffect } from "react";
-
-function InfiniteScroll({ loadMore }) {
-  // useEffect runs after the component mounts and whenever 'loadMore' changes
-  useEffect(() => {
-    // Function to handle scroll events
-    const handleScroll = () => {
-      // Check if user has scrolled near the bottom (100px threshold)
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-        // Call the loadMore function to fetch/load more content
-        loadMore();
-      }
-    };
-
-    // Add scroll event listener when component mounts
-    window.addEventListener("scroll", handleScroll);
-
-    // Cleanup function: remove scroll listener when component unmounts or dependencies change
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [loadMore]); // Dependency array ensures effect updates if loadMore changes
-
-  // Render placeholder content
-  return <div>Content...</div>;
-}
-//Example
- function App() {
-  const loadMore = () => {
-    console.log("Load more data...");
-    // Fetch and append more data here
-  };
-
-  return <InfiniteScroll loadMore={loadMore} />;
-}
-`,
-  },
-  {
-    qID: 54,
+    qID: 43,
     question: `Autocomplete Search Box (with Debounce)
   Problem: Call API only after user stops typing.`,
     answer: "",
@@ -1810,7 +1407,7 @@ export default function Autocomplete() {
 `,
   },
   {
-    qID: 55,
+    qID: 44,
     question: `Virtualized List (Render 10,000 items efficiently)
 Problem: Avoid DOM overload. `,
     answer: "",
@@ -1856,7 +1453,7 @@ function VirtualList({ items, rowHeight = 30, height = 300 }) {
 `,
   },
   {
-    qID: 56,
+    qID: 45,
     question: `Drag-and-Drop List Reorder
 Problem: Allow list items to be rearranged. `,
     answer: "",
@@ -1909,7 +1506,7 @@ function DraggableList({ initial }) {
  `,
   },
   {
-    qID: 57,
+    qID: 46,
     question: `Multi-Step Form with Validation
 Problem: Form split across steps, with validation.`,
     answer: "",
@@ -1960,7 +1557,7 @@ function MultiStepForm() {
  `,
   },
   {
-    qID: 58,
+    qID: 47,
     question: `Dark/Light Theme Toggle
 Problem: Persist user theme preference. `,
     answer: "",
@@ -1990,106 +1587,7 @@ function ThemeToggle() {
  `,
   },
   {
-    qID: 59,
-    question: `Custom Hook for API Fetching
-Problem: Reusable API hook with loading & error state. `,
-    answer: "",
-    code: `import { useEffect, useState } from "react";
-
-function useFetch(url) {
-  // State to store fetched data
-  const [data, setData] = useState(null);
-
-  // State to track loading status
-  const [loading, setLoading] = useState(true);
-
-  // State to track any error
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Flag to cancel state updates if component unmounts
-    let cancel = false;
-
-    // Set loading true at the start of fetch
-    setLoading(true);
-
-    // Fetch data from the URL
-    fetch(url)
-      .then(res => res.json())             // Parse response as JSON
-      .then(json => !cancel && setData(json)) // Update data state if not cancelled
-      .catch(e => !cancel && setError(e))     // Update error state if not cancelled
-      .finally(() => !cancel && setLoading(false)); // Set loading false when done
-
-    // Cleanup function runs on unmount to cancel state updates
-    return () => { cancel = true; };
-  }, [url]); // Effect runs whenever 'url' changes
-
-  // Return an object containing data, loading, and error states
-  return { data, loading, error };
-}
-
-// Example usage
-const App = () => {
-  // Use the custom hook
-  const { data, loading } = useFetch("/api/users");
-
-  // Show loading message if fetching
-  if (loading) return <p>Loading...</p>;
-
-  // Display fetched data
-  return <pre>{JSON.stringify(data)}</pre>;
-};
- `,
-  },
-  {
-    qID: 60,
-    question: `File Uploader with Progress Bar
-Problem: Upload file with progress + cancel.
- `,
-    answer: "",
-    code: `import { useState } from "react";
-
-function FileUploader() {
-  // State to track upload progress (0-100)
-  const [progress, setProgress] = useState(0);
-
-  // Function to handle file upload
-  const uploadFile = (file) => {
-    // Create a new XMLHttpRequest
-    const xhr = new XMLHttpRequest();
-
-    // Open a POST request to the /upload endpoint
-    xhr.open("POST", "/upload");
-
-    // Track upload progress
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) {
-        // Calculate percentage and update progress state
-        setProgress((e.loaded / e.total) * 100);
-      }
-    };
-
-    // Send the file
-    xhr.send(file);
-  };
-
-  return (
-    <div>
-      {/* File input */}
-      <input
-        type="file"
-        onChange={(e) => uploadFile(e.target.files[0])} // Upload selected file
-      />
-
-      {/* Progress bar */}
-      <progress value={progress} max="100" />
-    </div>
-  );
-}
- `,
-  },
-  {
-    qID: 61,
+    qID: 48,
     question: `Two Sum
 Problem: Given an array and a target, return indices of two numbers that add up to target. `,
     answer: "",
@@ -2120,7 +1618,7 @@ Problem: Given an array and a target, return indices of two numbers that add up 
 console.log(twoSum([2, 7, 11, 15], 9)); // [0, 1] `,
   },
   {
-    qID: 62,
+    qID: 49,
     question: `Longest Substring Without Repeating Characters
 Problem: Find the length of the longest substring without repeating characters. `,
     answer: "",
@@ -2155,7 +1653,7 @@ Problem: Find the length of the longest substring without repeating characters. 
 console.log(lengthOfLongestSubstring("abcabcbb")); // 3 `,
   },
   {
-    qID: 63,
+    qID: 50,
     question: `Valid Parentheses
 Problem: Check if string has valid parentheses.
  `,
@@ -2187,7 +1685,7 @@ console.log(isValid("()[]{}")); // true
 console.log(isValid("(]"));     // false `,
   },
   {
-    qID: 64,
+    qID: 51,
     question: `Merge Intervals
 Problem: Merge overlapping intervals. `,
     answer: "",
@@ -2224,7 +1722,7 @@ console.log(merge([[1,3],[2,6],[8,10],[15,18]]));
 // [[1,6],[8,10],[15,18]]`,
   },
   {
-    qID: 65,
+    qID: 52,
     question: `Search in Rotated Sorted Array
 Problem: Search for target in rotated sorted array.`,
     answer: "",
@@ -2261,7 +1759,7 @@ Problem: Search for target in rotated sorted array.`,
 console.log(search([4,5,6,7,0,1,2], 0)); // 4 `,
   },
   {
-    qID: 66,
+    qID: 53,
     question: `Longest Increasing Subsequence (LIS)
 Problem: Find length of LIS.`,
     answer: "",
@@ -2294,7 +1792,7 @@ Problem: Find length of LIS.`,
 console.log(lengthOfLIS([10,9,2,5,3,7,101,18])); // 4 `,
   },
   {
-    qID: 67,
+    qID: 54,
     question: `Maximum Subarray (Kadane’s Algorithm)
 Problem: Find maximum sum subarray. `,
     answer: "",
@@ -2320,7 +1818,7 @@ Problem: Find maximum sum subarray. `,
 console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4])); // 6 `,
   },
   {
-    qID: 68,
+    qID: 55,
     question: `Binary Search
 Problem: Implement binary search. `,
     answer: "",
@@ -2351,7 +1849,7 @@ Problem: Implement binary search. `,
 console.log(binarySearch([1,2,3,4,5,6], 4)); // 3 `,
   },
   {
-    qID: 69,
+    qID: 56,
     question: `Top K Frequent Elements
 Problem: Find k most frequent elements. `,
     answer: "",
@@ -2371,67 +1869,7 @@ Problem: Find k most frequent elements. `,
 console.log(topKFrequent([1,1,1,2,2,3], 2)); // [1,2] `,
   },
   {
-    qID: 70,
-    question: `Trie (Prefix Tree)
-Problem: Implement Trie with insert, search, startsWith.
- `,
-    answer: "",
-    code: `// Node of the Trie
-class TrieNode {
-  constructor() {
-    this.children = {};  // Stores child nodes for each character
-    this.isEnd = false;  // Marks if a word ends at this node
-  }
-}
-
-// Trie data structure
-class Trie {
-  constructor() {
-    this.root = new TrieNode();  // Root node does not hold any character
-  }
-
-  // Insert a word into the Trie
-  insert(word) {
-    let node = this.root;
-    for (let ch of word) {
-      // If character path doesn't exist, create a new TrieNode
-      if (!node.children[ch]) node.children[ch] = new TrieNode();
-      node = node.children[ch]; // Move to the next node
-    }
-    node.isEnd = true; // Mark end of the word
-  }
-
-  // Search for a full word in the Trie
-  search(word) {
-    let node = this.root;
-    for (let ch of word) {
-      if (!node.children[ch]) return false; // Word path does not exist
-      node = node.children[ch];
-    }
-    return node.isEnd; // True if exact word exists
-  }
-
-  // Check if there is any word starting with a given prefix
-  startsWith(prefix) {
-    let node = this.root;
-    for (let ch of prefix) {
-      if (!node.children[ch]) return false; // Prefix path does not exist
-      node = node.children[ch];
-    }
-    return true; // Prefix exists in Trie
-  }
-}
-
-
-// Example
-const trie = new Trie();
-trie.insert("apple");
-console.log(trie.search("apple"));   // true
-console.log(trie.startsWith("app")); // true
-console.log(trie.search("app"));     // false `,
-  },
-  {
-    qID: 71,
+    qID: 57,
     question:
       "Write a function findLongestWord that takes a string as input and returns the longest word in the string. If there are multiple longest words, return the first one encountered.",
     answer: "",
@@ -2470,7 +1908,7 @@ function findLongestWord(str) {
 `,
   },
   {
-    qID: 72,
+    qID: 58,
     question: "Hash Tag Generator",
     answer: "",
     code: `const generateHash = (str) => {
@@ -2492,7 +1930,7 @@ function findLongestWord(str) {
 console.log(generateHash("my name is jitendra"));`,
   },
   {
-    qID: 73,
+    qID: 59,
     question:
       "Write a function to calculate the sum of squares of all elements in an array. For example, given the array [1, 2, 3], the function should return 14 because 1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14.",
     answer: "",
@@ -2510,7 +1948,7 @@ console.log(generateHash("my name is jitendra"));`,
 console.log(sumOfSquares([1, 2, 3])); // Output: 14`,
   },
   {
-    qID: 74,
+    qID: 60,
     question:
       "Write a function findMin that takes an array of numbers as input and returns the minimum value found in the array",
     answer: "",
@@ -2551,7 +1989,7 @@ console.log(findMin([])); // Output: undefined (or any suitable message for empt
 console.log(toCamelCase("hello world thApa")); // Output: helloWorld`,
   },
   {
-    qID: 76,
+    qID: 61,
     question:
       "Write a function to check if a given string starts with a specific substrin",
     answer: "",
@@ -2565,7 +2003,7 @@ console.log(startsWith("Hello world", "hello")); // Output: true
 console.log(startsWith("Hello world", "World")); // Output: false`,
   },
   {
-    qID: 77,
+    qID: 62,
     question:
       "Write a function called calculateMean that takes an array of numbers as input and returns the mean (average) of those numbers.",
     answer: "",
@@ -2584,7 +2022,7 @@ console.log(calculateMean([-1, 0, 1])); // Output: 0
 console.log(calculateMean([])); // Output: 0`,
   },
   {
-    qID: 78,
+    qID: 63,
     question:
       "Write a JavaScript function findMedian(arr) that takes an array of numbers as input and returns the median value. If the array has an even number of elements, return the average of the two middle values.",
     answer: "",
@@ -2609,7 +2047,7 @@ console.log(findMedian([2, 4, 6, 8])); // Output: 5
 console.log(findMedian([1, 3, 5, 7, 9, 11])); // Output: 6`,
   },
   {
-    qID: 79,
+    qID: 64,
     question:
       "Write a function called findMode that takes an array of numbers as input and returns the mode of the array (the number that appears most frequently).",
     answer: "",
@@ -2634,7 +2072,7 @@ console.log(findMedian([1, 3, 5, 7, 9, 11])); // Output: 6`,
 console.log(findMode([1, 2, 2, 3, 1, 4, 2])); // Output: 2`,
   },
   {
-    qID: 80,
+    qID: 65,
     question: "Repeat a String",
     answer: "",
     code: `const repeatString = (str, num) => {
@@ -2644,7 +2082,7 @@ console.log(findMode([1, 2, 2, 3, 1, 4, 2])); // Output: 2`,
 console.log(repeatString("abc", 3)); // Output: "abcabcabcabcabc"`,
   },
   {
-    qID: 81,
+    qID: 66,
     question: "Truncate a String",
     answer: "",
     code: `const truncateString = (str, count) => {
@@ -2662,7 +2100,7 @@ console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));
 // Output: "A-tisket..."`,
   },
   {
-    qID: 82,
+    qID: 67,
     question: "Simple Password Validator",
     answer: "",
     code: `//? password: A string representing the password to be validated.
@@ -2711,7 +2149,7 @@ console.log(simplePasswordValidator("afkdsfadsf1A")); // Output: true
 console.log(simplePasswordValidator("afkdsfadsf1Aa")); // Output: true`,
   },
   {
-    qID: 83,
+    qID: 68,
     question: "Recursive Number Range Generator",
     answer: "",
     code: `//* Input:
@@ -2741,7 +2179,7 @@ console.log(numberRangeRecursive(3, 7)); // Output: [3, 4, 5, 6, 7]
 console.log(numberRangeRecursive(-2, 2)); // Output: [-2, -1, 0, 1, 2]`,
   },
   {
-    qID: 84,
+    qID: 69,
     question: "Check Object Emptiness",
     answer: "",
     code: `const isEmptyObject = (obj) => {
@@ -2763,7 +2201,7 @@ console.log(isEmptyObject({ keyWithNull: null })); // Output: "it's empty"
 console.log(isEmptyObject({ keyWithUndefined: undefined })); // Output: "it's empty"`,
   },
   {
-    qID: 85,
+    qID: 70,
     question: "Convert Object to Array and Vice Versa",
     answer: "",
     code: `const obj = {
@@ -2783,7 +2221,7 @@ let newObj = Object.fromEntries(entries);
 console.log(newObj);`,
   },
   {
-    qID: 86,
+    qID: 71,
     question: "Number of Days Between Two Dates",
     answer: "",
     code: `const calculateDaysBetweenDates = (d1, d2) => {
@@ -2798,7 +2236,7 @@ console.log(newObj);`,
 console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 30`,
   },
   {
-    qID: 87,
+    qID: 72,
     question: "Calculate Age from birthDate",
     answer: "",
     code: `const calculateAge = (birthDate) => {
@@ -2825,7 +2263,7 @@ console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 3
 console.log(calculateAge("1990-05-15")); // Output will vary depending on the current date`,
   },
   {
-    qID: 88,
+    qID: 73,
     question: "Simple Bar Chart from Array Data",
     answer: "",
     code: `// const generateBarChart = (arr) => {
@@ -2853,7 +2291,7 @@ const generateBarChart = (arr) => {
 console.log(generateBarChart([5, 3, 9, 2]));`,
   },
   {
-    qID: 89,
+    qID: 74,
     question: "Simple Currency Converter",
     answer: "",
     code: `const rates = {
@@ -2888,7 +2326,7 @@ const convertCurrency = (amount, fC, tC) => {
 console.log(convertCurrency(100, "INR", "EUR")); // Output will depend on the rates provided`,
   },
   {
-    qID: 90,
+    qID: 75,
     question: "Validate a Credit Card Number (Luhn Algorithm)",
     answer: "",
     code: `//* Requirements:
@@ -2960,7 +2398,7 @@ console.log(validateCreditCard("4539 1488 0343 6467")); // Output: true
 console.log(validateCreditCard("8273 1232 7352 0569")); // Output: false`,
   },
   {
-    qID: 91,
+    qID: 76,
     question: "FizzBuzz Challenge",
     answer: "",
     code: `//? For each number i in the range from startNum to endNum (both inclusive):
@@ -2994,7 +2432,7 @@ console.log(fizzbuzz(33, 43));
 // Output: ["Fizz", 13, 14, "FizzBuzz", 16, 17, "Fizz", 19, "Buzz"]`,
   },
   {
-    qID: 92,
+    qID: 77,
     question: "mail Address Validation",
     answer: "",
     code: `//todo 1: The local part of the email address (before the "@") can contain:
@@ -3022,7 +2460,7 @@ console.log(validateEmail("missing@dotcom")); // false
 console.log(validateEmail("no@domain")); // false`,
   },
   {
-    qID: 93,
+    qID: 88,
     question: "Password Validation Coding Problem",
     answer: "",
     code: `//?todo  Minimum Length: The password must be at least 8 characters long.
@@ -3052,7 +2490,7 @@ console.log(validatePassword("12345678")); // Output: false (fails due to lack o
 console.log(validatePassword("P@ssw0rd")); // Output: true`,
   },
   {
-    qID: 94,
+    qID: 89,
     question: " Mobile Number Validation",
     answer: "",
     code: `//* Validation Requirements:
@@ -3070,7 +2508,7 @@ console.log(validateIndianMobileNumber("897654321")); // Expected output: false
 console.log(validateIndianMobileNumber("78965432107")); // Expected output: false`,
   },
   {
-    qID: 95,
+    qID: 90,
     question: "Extract Numbers from a String",
     answer: "",
     code: `//* Requirements
@@ -3094,11 +2532,12 @@ console.log(extractNumbers("100, 200 and 300")); // Expected output: ["100", "20
 console.log(extractNumbers("")); // Expected output: null`,
   },
   {
-    qID: 96,
+    qID: 91,
     question: "",
     answer: "",
     code: ``,
   },
 ];
+
 
 
