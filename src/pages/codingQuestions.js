@@ -1151,7 +1151,19 @@ console.log(getSum(arr1, 3));
     return true; // Strings are anagrams
 };
     
-console.log(isAnagram("anagram", "namaram")); `,
+console.log(isAnagram("listen", "silent")); 
+console.log(isAnagram("hello", "world"));
+
+//2nd way
+const normalize=(str)=>{
+    return str?.split("").sort().join("")
+}
+const isAnagramDirect=(str1,str2)=>{
+    return normalize(str1)===normalize(str2)
+}
+
+console.log(isAnagramDirect("listen", "silent")); 
+console.log(isAnagramDirect("hello", "world")); `,
   },
   {
     qID: 38,
@@ -3088,4 +3100,5 @@ console.log(extractNumbers("")); // Expected output: null`,
     code: ``,
   },
 ];
+
 
