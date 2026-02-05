@@ -253,5 +253,154 @@ I balance the need by making technical debt visible and quantifiable to stakehol
 The earlier version was built in Angular, and we migrated it to React using a metadata-driven approach. 
 Forms are driven by configuration, which controls validations, field visibility, and workflows. 
 This significantly improved maintainability and reduced development time while allowing teams to focus on core business features instead of repetitive UI work.`
+  },
+  {
+    qID:22,
+    question:`Webpack`,
+    answer:`Webpack is a dependency graph builder + bundler.
+    
+    It:
+
+Starts from entry file(s)
+Follows import / require
+Builds a dependency graph
+Transforms files via loaders
+Emits optimized bundles via plugins
+
+Key concepts to master:
+
+Entry
+Output
+Dependency graph
+Loaders vs Plugins (VERY important difference)
+Build lifecycle (compile → emit → done)
+
+Level 2: Configuration Fundamentals (hands-on)
+entry
+output
+module.rules
+resolve
+mode
+devtool
+target
+
+Level 3: Loaders (how code becomes bundle-able)
+Loaders transform files before bundling.
+
+Focus on:
+
+Loader order (right → left, bottom → top)
+Common loaders:
+babel-loader
+ts-loader
+css-loader
+style-loader
+sass-loader
+
+How loaders receive and return code
+🔥 Power move:
+Write a custom loader (even a simple one)
+Example: replace text, inject console.log, etc.
+
+📌 Goal: You understand why a loader breaks, not just how to fix it.
+
+Level 4: Plugins (this is where mastery starts)
+
+Plugins interact with Webpack internals.
+Learn:
+
+Plugin lifecycle hooks
+Compiler vs Compilation
+emit, done, afterCompile
+Popular plugins:
+HtmlWebpackPlugin
+MiniCssExtractPlugin
+DefinePlugin
+CleanWebpackPlugin
+
+🔥 Power move:
+
+Write a simple custom plugin
+Example: log build time
+Example: modify output files
+
+📌 Goal: Understand when plugins run and what they can touch.
+
+Level 5: Optimization & Performance (senior-level skill)
+
+This is what separates “user” from “master”.
+
+Learn deeply:
+
+mode: production vs development
+Tree shaking (ESM only!)
+Code splitting
+  import()
+  splitChunks
+Caching strategies
+  contenthash
+  long-term caching
+Bundle analysis
+  webpack-bundle-analyzer
+
+Exercises:
+Reduce bundle size by 30–50%
+Turn one huge bundle into lazy-loaded chunks
+Optimize rebuild speed
+
+📌 Goal: You know why the bundle is big and how to fix it.
+
+Level 6: Dev Experience & Tooling
+
+Make Webpack pleasant to work with.
+
+Learn:
+
+webpack-dev-server
+HMR (Hot Module Replacement)
+Source maps (cheap vs eval vs hidden)
+Environment configs
+  webpack.common.js
+  webpack.dev.js
+  webpack.prod.js
+
+📌 Goal: Fast reloads, clean builds, zero mystery.
+
+Level 7: Advanced & Modern Webpack
+
+Now you’re playing at expert level.
+
+Focus on:
+
+Module Federation (micro-frontends)
+Webpack 5 caching (filesystem cache)
+Monorepos
+Dynamic public paths
+SSR + Webpack
+Handling legacy browsers
+
+🔥 Power move:
+
+Build two apps sharing code via Module Federation
+Migrate Webpack 4 → 5 manually
+
+📌 Goal: You can design build architecture, not just config files.
+
+How to ACTUALLY master it (most important advice)
+
+Do not:
+❌ Memorize configs
+❌ Blindly copy boilerplates
+❌ Tie learning only to React/Vue
+
+Do:
+✅ Read Webpack error messages carefully
+✅ Break builds on purpose, then fix them
+✅ Build small demos:
+      pure JS app
+      CSS-heavy app
+      image-heavy app
+      micro-frontend demo
+`
   }
 ];
