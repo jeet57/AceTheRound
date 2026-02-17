@@ -31,7 +31,7 @@ To control unnecessary re-renders, I ensure:
 • Functions are wrapped with useCallback
 • Expensive computations are memoized using useMemo
 • State is kept as localized as possible`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 3,
@@ -58,7 +58,7 @@ Then I would:
 • Memoize filtered data using useMemo
 • If table is very large (1000+ rows), use list virtualization like react-window
 • Avoid storing entire dataset in global state if not required`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 5,
@@ -72,7 +72,7 @@ Then I would:
 The main purpose of useCallback is to maintain stable function references when passing callbacks to memoized child components.
 
 Without useCallback, a new function is created on every render, causing React.memo to fail its shallow comparison and trigger unnecessary re-renders.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 6,
@@ -88,7 +88,7 @@ I do NOT use them:
 • When premature optimization adds unnecessary complexity
 
 I first measure performance using React DevTools Profiler, then apply optimization only where needed.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 7,
@@ -128,7 +128,7 @@ Provide retry option
 Disable actions while request is in progress
 
 I ensure failures are handled gracefully without breaking the application.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 8,
@@ -215,7 +215,7 @@ If it's backend-related, I would collaborate with backend team and provide error
 
 After resolving, I would ensure better monitoring or retry logic is added if required, so similar issues are handled gracefully in future.
 `,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 9,
@@ -299,7 +299,7 @@ CI pipeline for quality checks
 
 This ensures the system remains scalable and easy to maintain as the application grows.
 `,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 10,
@@ -341,7 +341,7 @@ Avoid exposing sensitive logic in frontend.
 Always validate permissions on backend.
 
 This ensures both security and controlled access.`,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 11,
@@ -355,7 +355,7 @@ This ensures both security and controlled access.`,
 • The interceptor will call the refresh-token API.
 • If refresh is successful, a new access token is issued and the original request is retried automatically.
 • If refresh token is also expired or invalid, user is redirected to login for re-authentication.`,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 12,
@@ -370,7 +370,7 @@ Retry queued requests after new token
 Conceptually say:
 
 To prevent multiple refresh calls, I maintain a refresh flag and queue pending requests until the token is refreshed. Once refreshed, all failed requests are retried with the new token.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 13,
@@ -384,7 +384,7 @@ Once the token is stolen, the attacker can impersonate the user and access sensi
 In contrast, HttpOnly cookies cannot be accessed via JavaScript, which makes token theft through XSS much harder.
 
 That’s why for highly secure applications like banking platforms, HttpOnly and Secure cookies are preferred.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 14,
@@ -403,7 +403,7 @@ To determine if the user is logged in, the frontend usually calls a protected en
 If the request succeeds (200 response), it means the cookie was valid and user is authenticated.
 
 If the request returns 401, it means the session is invalid or expired.`,
-    code: ` `,
+    code: ``,
   },
    {
     qID: 16,
@@ -484,7 +484,7 @@ Lazy loading & code splitting
 Ensure code passes linting, tests, and build checks before merge
 
 This approach ensures the application remains scalable, readable, and easy to extend over time.`,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 18,
@@ -512,7 +512,7 @@ I implemented the required condition and added additional checks to ensure dynam
 The issue was resolved and deployed in the next patch release.
 
 I also added extra validation safeguards to prevent similar issues in future.`,
-    code: ` `,
+    code: ``,
   },
   {
     qID: 19,
@@ -1323,6 +1323,7 @@ Automation Testing (End-to-End or UI):
 `,
   },
 ];
+
 
 
 
