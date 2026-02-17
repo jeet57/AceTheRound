@@ -1,4 +1,4 @@
-[
+export const javascriptQuestions =[
   {
     "qID": 1,
     "question": "What is JavaScript?",
@@ -216,5 +216,6 @@
     "code": "console.time('loop');\nfor (let i = 0; i < 1000000; i++) {}\nconsole.timeEnd('loop');"
   }
 ]
+
 
 
