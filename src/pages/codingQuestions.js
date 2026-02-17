@@ -1281,27 +1281,18 @@ console.log(getSum(arr1));//[3,7,11] `,
     qID: 41,
     question: `Deep Clone an Object
 Problem: Create a true copy of object including nested objects/arrays (without reference sharing). `,
-    answer: `Handles nested arrays/objects.
-Uses WeakMap to avoid infinite loops in circular structures.
-Complexity: O(n) (n = number of keys).`,
-    code: `function deepClone(obj, map = new WeakMap()) {
+    answer: `function deepClone(obj) {
     // If obj is null OR not an object (primitive), return it directly (base case)
   if (obj === null || typeof obj !== "object") return obj;
   
-  // If this object was already cloned before, return the stored clone (handles circular refs)
-  if (map.has(obj)) return map.get(obj); // handle circular refs
-
 // Create a new empty clone (array or object depending on input type)
   let clone = Array.isArray(obj) ? [] : {};
-
-  // Store the reference in map before recursion (important for circular refs)
-  map.set(obj, clone);
 
  // Iterate through each own property of the object
   for (let key in obj) {
     if (obj.hasOwnProperty(key)) {
     // Recursively deep clone each property and assign it to the clone
-      clone[key] = deepClone(obj[key], map);
+      clone[key] = deepClone(obj[key]);
     }
   }
   // Return the fully cloned object
@@ -1591,31 +1582,31 @@ function ThemeToggle() {
     question: `Two Sum
 Problem: Given an array and a target, return indices of two numbers that add up to target. `,
     answer: "",
-    code: `function twoSum(nums, target) {
-  // Create a Map to store numbers and their indices
-  const map = new Map();
+    code: `const twoSum = (arr, target) => {
 
-  // Loop through the array
-  for (let i = 0; i < nums.length; i++) {
-    // Calculate the complement that would sum to target
-    let complement = target - nums[i];
+  let targetIndexs = [];
 
-    // If the complement exists in the map, return its index and current index
-    if (map.has(complement)) {
-      return [map.get(complement), i];
+  for (const index in arr) {
+
+    const numIndex = Number(index);
+
+    for (let j = numIndex + 1; j < arr.length; j++) {
+
+      let sum = arr[numIndex] + arr[j];
+
+      if (sum === target) {
+        targetIndexs = [numIndex, j];
+        return targetIndexs; // stop immediately
+      }
     }
-
-    // Otherwise, store the current number and its index in the map
-    map.set(nums[i], i);
   }
 
-  // If no solution is found, return an empty array
-  return [];
-}
-
+  return targetIndexs;
+};
 
 // Example
-console.log(twoSum([2, 7, 11, 15], 9)); // [0, 1] `,
+console.log(twoSum([2, 7, 11, 15], 9)); // [0, 1]
+`,
   },
   {
     qID: 49,
@@ -2433,111 +2424,12 @@ console.log(fizzbuzz(33, 43));
   },
   {
     qID: 77,
-    question: "mail Address Validation",
-    answer: "",
-    code: `//todo 1: The local part of the email address (before the "@") can contain:
-//? Alphanumeric characters (A-Z, a-z, 0-9)
-//? Special characters: period ".", underscore "_", percent "%", plus "+", or hyphen "-"
-//? Consecutive periods are not allowed
-//? Special characters cannot appear at the beginning or end of the local part
-
-//todo 2: The domain part of the email address (after the "@") can contain:
-//? Alphanumeric characters (A-Z, a-z, 0-9)
-//? Hyphen "-"
-//? Period "."
-//? Must contain at least one period
-//? The top-level domain (TLD) must consist of at least two alphabetic characters (e.g., "com", "org", "net", etc.)
-
-const validateEmail = (email) => {
-  return /^[A-Za-z0-9]+(?:[.%_+][A-Za-z0-9]+)*@[A-Za-z0-9]+\.[A-Za-z]{2,}$/.test(
-    email
-  );
-};
-
-console.log(validateEmail("john.doe@example.com")); // true
-console.log(validateEmail("invalid..dot@domain.com")); // false
-console.log(validateEmail("missing@dotcom")); // false
-console.log(validateEmail("no@domain")); // false`,
-  },
-  {
-    qID: 88,
-    question: "Password Validation Coding Problem",
-    answer: "",
-    code: `//?todo  Minimum Length: The password must be at least 8 characters long.
-//?todo Case Requirements: The password must include at least one uppercase letter and at least one lowercase letter.
-//?todo Numerical Requirement: The password must contain at least one digit.
-//?todo Special Character Requirement: The password must have at least one special character from the set !@#$%^&*()-_+=.
-
-//* Requirements
-//? The function should return true if the password meets all the criteria, and false otherwise.
-//? You are to implement this function using JavaScript.
-
-function validatePassword(password) {
-  const regex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[\d])(?=.*[\W_]).{8,}$/;
-  return regex.test(password);
-}
-
-// Example 1
-console.log(validatePassword("Pass123!")); // Output: true
-
-// Example 2
-console.log(validatePassword("password")); // Output: false (fails due to lack of uppercase, digits, and special characters)
-
-// Example 3
-console.log(validatePassword("12345678")); // Output: false (fails due to lack of uppercase, lowercase, and special characters)
-
-// Example 4
-console.log(validatePassword("P@ssw0rd")); // Output: true`,
-  },
-  {
-    qID: 89,
-    question: " Mobile Number Validation",
-    answer: "",
-    code: `//* Validation Requirements:
-//? Length: An Indian mobile number should have exactly 10 digits.
-//? Starting Digit: The number must start with 6, 7, 8, or 9, which are valid starting digits for Indian mobile numbers.
-
-const validateIndianMobileNumber = (number) => {
-  return /^[6-9][\d]{9}$/.test(number);
-};
-
-// Test Cases
-console.log(validateIndianMobileNumber("9876543210")); // Expected output: true
-console.log(validateIndianMobileNumber("0123456789")); // Expected output: false
-console.log(validateIndianMobileNumber("897654321")); // Expected output: false
-console.log(validateIndianMobileNumber("78965432107")); // Expected output: false`,
-  },
-  {
-    qID: 90,
-    question: "Extract Numbers from a String",
-    answer: "",
-    code: `//* Requirements
-//? Extract all numbers from a string.
-//? Return the numbers as an array.
-
-//* Use Cases
-//? Parsing numerical data from text.
-//? Extracting numeric values for calculations.
-//? Filtering numbers from mixed content.
-
-const extractNumbers = (str) => {
-  let regex = /\d+/g;
-  return str.match(regex);
-};
-
-console.log(extractNumbers("abc123def456")); // Expected output: ["123", "456"]
-console.log(extractNumbers("no numbers here")); // Expected output: null
-console.log(extractNumbers("1a2b3c4d")); // Expected output: ["1", "2", "3", "4"]
-console.log(extractNumbers("100, 200 and 300")); // Expected output: ["100", "200", "300"]
-console.log(extractNumbers("")); // Expected output: null`,
-  },
-  {
-    qID: 91,
     question: "",
-    answer: "",
+    answer: ``,
     code: ``,
   },
 ];
+
 
 
 
