@@ -98,35 +98,26 @@ I first measure performance using React DevTools Profiler, then apply optimizati
 1️⃣ API Layer
 
 I use a centralized API service layer using Axios instance.
-
 Interceptors handle common errors like 401 (unauthorized), 403, and 500.
-
 For 401, we trigger token refresh or logout flow.
-
 All API calls are wrapped in try-catch with proper fallback handling.
 
 2️⃣ UI Layer
 
 Show user-friendly error messages.
-
 Avoid exposing backend error details.
-
 Maintain consistent error UI patterns (toasts, inline errors, modals).
 
 3️⃣ Global Error Handling
 
 Use Error Boundaries to catch rendering errors.
-
 Log errors to monitoring systems like Sentry (if integrated).
 
 4️⃣ User Experience
 
 Show loading states
-
 Provide retry option
-
 Disable actions while request is in progress
-
 I ensure failures are handled gracefully without breaking the application.`,
     code: ``,
   },
@@ -139,13 +130,9 @@ I ensure failures are handled gracefully without breaking the application.`,
 First, I would try to reproduce the issue and observe the network tab to understand failure patterns — whether it is 401, 500, timeout, or network-related.
 
 Check:
-
 Status codes
-
 Response body
-
 Frequency
-
 Specific user role?
 
 2️⃣ Analyze Logs & Monitoring
@@ -153,49 +140,32 @@ Specific user role?
 I would check browser logs, backend logs, and monitoring dashboards to identify error spikes and patterns.
 
 Important senior line:
-
 I focus on identifying whether it's frontend-triggered, backend failure, or network latency issue.
 
 3️⃣ Identify Root Cause
 
 Possibilities:
-
 Token expiry / auth issue
-
 Backend instability
-
 CORS issue
-
 Large payload timing out
-
 Race condition in frontend
-
 Multiple duplicate API calls
-
 Missing dependency in useEffect
 
 Say:
-
 I isolate whether the issue is deterministic or random and gather logs to validate the hypothesis.
 
 4️⃣ Fix & Stabilize
 
 Depending on issue:
-
 Add retry logic
-
 Improve error handling
-
 Add debouncing
-
 Optimize request payload
-
 Coordinate with backend for fix
-
 Add proper timeout handling
-
 And always end with:
-
 After fixing, I ensure proper monitoring is in place to detect similar failures early.
 
 //OR 
@@ -234,67 +204,50 @@ For an enterprise banking platform, I focus on scalability, maintainability, and
 1️⃣ Project Structure
 
 Feature-based folder structure
-
 Each feature contains its components, hooks, services, and tests
-
 Shared folder for reusable UI components
 
 2️⃣ State Management Strategy
 
 Local state for component-specific logic
-
 Redux Toolkit for global state like authentication, user roles, and shared data
-
 Avoid unnecessary global state to prevent performance issues
 
 3️⃣ Business Logic Separation
 
 Custom hooks to isolate business logic from UI
-
 Service layer for API communication
-
 Axios instance with interceptors for centralized request handling
 
 4️⃣ Security
 
 JWT stored in HttpOnly cookies
-
 Role-based access control
-
 Avoid exposing sensitive logic on frontend
-
 Proper error sanitization
 
 5️⃣ Performance
 
 Code splitting & lazy loading
-
 Memoization strategies
-
 Server-side pagination
-
 Virtualized lists for large datasets
 
 6️⃣ Error Handling
 
 Centralized API error handling
-
 Error boundaries
-
 User-friendly feedback
 
 7️⃣ Testing Strategy
 
 Unit testing with Jest & React Testing Library
-
 Maintain test coverage for critical flows
 
 8️⃣ Collaboration & CI/CD
 
 Code reviews
-
 Linting rules
-
 CI pipeline for quality checks
 
 This ensures the system remains scalable and easy to maintain as the application grows.
@@ -309,45 +262,33 @@ This ensures the system remains scalable and easy to maintain as the application
 🔹 Authentication Flow:
 
 User logs in with credentials.
-
 Backend validates and issues an access token and refresh token.
-
 Access token is stored securely (preferably HttpOnly cookie).
-
 Axios interceptors attach token to every request.
 
 🔹 Token Handling:
 
 If access token expires, refresh token is used to generate a new one.
-
 If refresh fails, user is redirected to login.
 
 🔹 Authorization (Role-Based Access):
 
 Backend sends user roles/permissions.
-
 Roles stored in global state (Redux).
-
 Protected routes are implemented using custom PrivateRoute component.
-
 UI elements are conditionally rendered based on roles.
 
 🔹 Security Considerations:
 
 Never store tokens in localStorage for banking apps.
-
 Avoid exposing sensitive logic in frontend.
-
 Always validate permissions on backend.
-
 This ensures both security and controlled access.`,
     code: ``,
   },
   {
     qID: 11,
-    question: `If access token expires while user is active on page…
-
-👉 What should happen ideally in a banking app?`,
+    question: `If access token expires while user is active on page, What should happen ideally in a banking app?`,
     answer: `If the access token expires while the user is active:
 
 • The API request will return a 401 Unauthorized response.
@@ -378,11 +319,8 @@ To prevent multiple refresh calls, I maintain a refresh flag and queue pending r
     answer: `Storing JWT in localStorage is considered insecure mainly because of XSS (Cross-Site Scripting) attacks.
 
 If an attacker successfully injects malicious JavaScript into the application, they can access localStorage and steal the JWT token.
-
 Once the token is stolen, the attacker can impersonate the user and access sensitive banking data.
-
 In contrast, HttpOnly cookies cannot be accessed via JavaScript, which makes token theft through XSS much harder.
-
 That’s why for highly secure applications like banking platforms, HttpOnly and Secure cookies are preferred.`,
     code: ``,
   },
@@ -399,9 +337,7 @@ That’s why for highly secure applications like banking platforms, HttpOnly and
     answer: `Since HttpOnly cookies cannot be accessed by JavaScript, the frontend cannot directly read the token.
 
 To determine if the user is logged in, the frontend usually calls a protected endpoint like /me or /profile when the app loads.
-
 If the request succeeds (200 response), it means the cookie was valid and user is authenticated.
-
 If the request returns 401, it means the session is invalid or expired.`,
     code: ``,
   },
@@ -412,15 +348,10 @@ If the request returns 401, it means the session is invalid or expired.`,
 These roles are stored in global state (like Redux).
 
 For route protection, I create a ProtectedRoute wrapper that checks:
-
 If user is authenticated
-
 If user has required role to access that route
-
 If the user does not have required role (e.g. viewer trying to access admin route), I:
-
 Redirect them to "Unauthorized" page
-
 Or redirect to dashboard
 
 Additionally, I ensure backend also validates role permissions, because frontend authorization alone is not secure.`,
@@ -444,45 +375,37 @@ Additionally, I ensure backend also validates role permissions, because frontend
 1️⃣ Project Structure
 
 Feature-based folder structure
-
 Separation of UI, business logic (custom hooks), and service layer
 
 2️⃣ Component Design
 
 Break large components into smaller reusable components
-
 Follow single responsibility principle
-
 Create shared component library for consistency
 
 3️⃣ Type Safety & Standards
 
 Strict TypeScript usage
-
 ESLint + Prettier for consistent code style
 
 4️⃣ Code Reviews
 
 Participate in peer reviews
-
 Maintain clean and readable code
 
 5️⃣ Testing
 
 Unit testing with Jest and React Testing Library
-
 Focus testing on critical business flows
 
 6️⃣ Performance & Scalability
 
 Avoid unnecessary re-renders
-
 Lazy loading & code splitting
 
 7️⃣ CI/CD & Quality Checks
 
 Ensure code passes linting, tests, and build checks before merge
-
 This approach ensures the application remains scalable, readable, and easy to extend over time.`,
     code: ``,
   },
@@ -492,26 +415,20 @@ This approach ensures the application remains scalable, readable, and easy to ex
     answer: `In one of our production releases, users reported that certain dynamic form field rules were not applying correctly when a specific field value changed.
 
 🔹 Situation:
-The issue was affecting form validation logic in production for specific scenarios.
+    The issue was affecting form validation logic in production for specific scenarios.
 
 🔹 Task:
-I was responsible for identifying and resolving the issue quickly since it was impacting user workflow.
+    I was responsible for identifying and resolving the issue quickly since it was impacting user workflow.
 
 🔹 Action:
-
-I first connected with the reporter to understand exact reproduction steps.
-
-Once reproduced, I used browser DevTools and logging to trace the state updates.
-
-I discovered that the issue was related to missing conditional handling for FormArray updates, which caused the validation rules not to re-evaluate properly.
-
-I implemented the required condition and added additional checks to ensure dynamic fields re-render correctly.
+    I first connected with the reporter to understand exact reproduction steps.
+    Once reproduced, I used browser DevTools and logging to trace the state updates.
+    I discovered that the issue was related to missing conditional handling for FormArray updates, which caused the validation rules not to re-evaluate properly.
+    I implemented the required condition and added additional checks to ensure dynamic fields re-render correctly.
 
 🔹 Result:
-
-The issue was resolved and deployed in the next patch release.
-
-I also added extra validation safeguards to prevent similar issues in future.`,
+    The issue was resolved and deployed in the next patch release.
+    I also added extra validation safeguards to prevent similar issues in future.`,
     code: ``,
   },
   {
@@ -1323,6 +1240,7 @@ Automation Testing (End-to-End or UI):
 `,
   },
 ];
+
 
 
 
