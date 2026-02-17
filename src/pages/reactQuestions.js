@@ -6,6 +6,32 @@ export const reactQuestions = [
 
 React then calculates the minimal set of changes and updates only the affected parts of the real DOM. This makes rendering efficient.
 
+React rendering works in two major phases:
+
+1️⃣ Render Phase (Reconciliation Phase)
+- React builds a new Fiber tree in memory.
+- It compares it with the previous Fiber tree.
+- This phase is interruptible in React 18 (Concurrent Rendering).
+- No DOM mutations happen here.
+- React can pause, resume, or discard work.
+
+2️⃣ Commit Phase
+- React applies minimal calculated changes to the real DOM.
+- This phase is synchronous and cannot be interrupted.
+- Effects (useEffect) execute after commit.
+
+React uses Fiber architecture to enable:
+• Priority-based updates
+• Time slicing
+• Interruptible rendering
+• Better responsiveness under heavy load
+
+In React 18:
+• Automatic batching applies everywhere
+• Concurrent rendering improves UX
+• useTransition marks low-priority updates
+• Suspense can delay UI gracefully
+
 However, React re-renders a component whenever its parent re-renders unless optimized. So to prevent unnecessary re-renders in large applications, I use:
 
 • React.memo for functional components
@@ -40,7 +66,17 @@ To control unnecessary re-renders, I ensure:
 
 So if you pass below code Object is recreated every render → reference changes → re-render.
 
-Even if content same.`,
+Even if content same. 
+
+React.memo does NOT prevent re-render caused by:
+• Context value changes
+• Internal state update
+• Parent key change
+• useSelector state change
+• StrictMode double render (dev)
+
+It only memoizes props comparison.
+`,
     code: `<Child data={{ name: "John" }} /> `,
   },
    {
@@ -251,6 +287,19 @@ Linting rules
 CI pipeline for quality checks
 
 This ensures the system remains scalable and easy to maintain as the application grows.
+
+Enterprise Considerations:
+
+• Feature-based modular architecture
+• Lazy loading + route-level splitting
+• Micro-frontend via Module Federation if multi-team
+• Shared design system library
+• Strict TypeScript contracts for API layer
+• Accessibility compliance (WCAG)
+• Performance budgets & Lighthouse checks
+• CI/CD enforcing lint, test coverage, bundle size limits
+• SSR or Streaming if SEO/business requires
+• Observability integrated from start
 `,
     code: ``,
   },
@@ -1239,7 +1288,66 @@ Automation Testing (End-to-End or UI):
 | 📉 **Failure Indicates** | Bug in isolated logic                             | Bug in full flow, environment, or integration             |
 `,
   },
+  {
+  qID: 41,
+  question: "Explain automatic batching in React 18.",
+  answer: `React 18 introduced automatic batching across all contexts.
+
+Before React 18:
+Only updates inside React event handlers were batched.
+
+Now:
+Updates inside promises, setTimeout, async calls are also batched.
+
+This reduces unnecessary re-renders.
+
+It improves performance especially in async-heavy apps.`,
+  code: ``,
+},
+  {
+  qID: 42,
+  question: "What is Concurrent Rendering in React?",
+  answer: `Concurrent rendering allows React to interrupt, pause, or resume rendering work.
+
+It improves user experience by:
+• Prioritizing urgent updates
+• Keeping UI responsive
+• Avoiding UI blocking
+
+Enabled internally with createRoot in React 18.`,
+  code: ``,
+},
+  {
+  qID: 43,
+  question: "What causes memory leaks in React?",
+  answer: `Common causes:
+• Uncleaned event listeners
+• setInterval not cleared
+• WebSocket not closed
+• Async state update after unmount
+• Large closures
+
+Fix:
+Always clean up in useEffect.
+Use AbortController for fetch.
+Profile memory if needed.`,
+  code: ``,
+},
+  {
+  qID: 44,
+  question: "Why does React render components twice in StrictMode?",
+  answer: `In development mode, StrictMode intentionally double-invokes certain lifecycle and effects.
+
+Purpose:
+• Detect unsafe side effects
+• Highlight impure rendering logic
+• Prepare for concurrent rendering
+
+It does not affect production builds.`,
+  code: ``,
+}
 ];
+
 
 
 
