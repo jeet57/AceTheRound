@@ -656,17 +656,39 @@ It allows side-effect handling in a declarative way.
     `,
   },
   {
-    qID: 3,
+    qID: 21,
     question:
-      "What are React hooks? Can you explain useEffect and its dependencies in depth?",
+      "What are React hooks? Can you explain useEffect and its dependencies in depth? Can hooks completely replace class components?",
     answer: `React Hooks are functions that let you “hook into” React state and lifecycle features in functional components. 
     They were introduced in React 16.8 to allow developers to use state and other features without writing class components.
-    useState,useEffect,useRef,useMemo,useCallback,useReducer,useContext`,
+    useState,useEffect,useRef,useMemo,useCallback,useReducer,useContext 
+    
+    In modern React, hooks can replace almost all functionality of class components, including state management, lifecycle methods, context, and performance optimization.
+However, historically, error boundaries were only possible using class components.
+But now, with improvements and libraries, even most of those cases are manageable without writing full class components.
+In practice, most new enterprise applications are built entirely using functional components.`,
     code: ``,
   },
   {
-    qID: 4,
-    question: "useEffect",
+    qID: 22,
+    question:
+      "Why did React introduce hooks when class components were already working?",
+    answer: `React introduced hooks to solve several problems that existed with class components.
+
+1️⃣ Logic reuse was difficult – In class components, sharing stateful logic required higher-order components or render props, which made the component tree complex.
+
+2️⃣ Classes were harder to understand – Developers had to deal with this binding, lifecycle methods spread across the component, and complex patterns.
+
+3️⃣ Better separation of concerns – Hooks allow related logic (like API call + state + cleanup) to stay together instead of being split across lifecycle methods.
+
+4️⃣ Simpler and more functional design – Hooks encourage functional programming patterns and make components easier to read and test.
+
+Because of these advantages, functional components with hooks became the standard for modern React development.`,
+    code: ``,
+  },
+  {
+    qID: 23,
+    question: "useEffect,What problems can incorrect dependency array in useEffect cause?",
     answer: `useEffect allows you to run side effects in your component (like fetching data, subscribing to events, manipulating the DOM, setting timers, etc.).
     useEffect(() => {
       // side effect code
@@ -679,7 +701,23 @@ It allows side-effect handling in a declarative way.
     []	Effect runs only once on mount (like componentDidMount).
     [var1, var2]	Effect runs when var1 or var2 changes.
     No array provided	Effect runs after every render, which can be inefficient.
-    return () => {}	Cleanup function runs before unmount or before the effect reruns.`,
+    return () => {}	Cleanup function runs before unmount or before the effect reruns. 
+    
+    Incorrect dependency arrays in useEffect can cause multiple types of issues:
+
+1️⃣ Infinite Re-renders
+If a state variable updated inside the effect is also listed as a dependency incorrectly, it can trigger continuous re-renders.
+
+2️⃣ Stale Closures
+If a dependency is missing, the effect may capture an outdated value of state or props, leading to bugs where UI doesn't reflect latest data.
+
+3️⃣ Missed Updates
+If important dependencies are not included, the effect may not re-run when expected.
+
+4️⃣ Performance Issues
+If unnecessary dependencies are included (like unstable objects or inline functions), the effect may run more frequently than needed.
+
+That’s why it’s important to carefully manage dependencies and ensure values are stable when needed.`,
     code: `useEffect(() => {
       const timer = setInterval(() => {
         console.log('Tick');
@@ -688,10 +726,27 @@ It allows side-effect handling in a declarative way.
       return () => {
         clearInterval(timer); // cleanup
       };
-    }, []); // set up once on mount, clean up on unmount`,
+    }, []); // set up once on mount, clean up on unmount
+    
+    🔹 Infinite Loop Example
+    useEffect(() => {
+  setCount(count + 1);
+}, [count]);
+//This creates endless loop.
+
+🔹 Stale Closure Example
+useEffect(() => {
+  const timer = setInterval(() => {
+    console.log(count);
+  }, 1000);
+}, []);
+//If count changes, interval still logs old value.
+//Because dependency missing.
+//That’s called stale closure.
+    `,
   },
   {
-    qID: 5,
+    qID: 24,
     question: "useReducer",
     answer: `useReducer is a React Hook that provides a more powerful alternative to useState for managing complex state logic in functional components. 
     It’s particularly useful when:
@@ -735,7 +790,7 @@ It allows side-effect handling in a declarative way.
     You want a predictable update pattern similar to Redux.`,
   },
   {
-    qID: 6,
+    qID: 25,
     question: "useCallback",
     answer: `useCallback is a React Hook that memoizes a function—it returns the same function instance between renders unless 
     its dependencies change. This is helpful when passing callbacks to deeply nested or memoized components that rely on reference 
@@ -757,7 +812,7 @@ It allows side-effect handling in a declarative way.
     }`,
   },
   {
-    qID: 7,
+    qID: 26,
     question: "useMemo",
     answer: `useMemo is a React Hook that memoizes a computed value, so it is only recalculated when its dependencies change. 
     It’s useful for optimizing expensive calculations or avoiding unnecessary recalculations on re-render.
@@ -802,7 +857,7 @@ It allows side-effect handling in a declarative way.
    `,
   },
   {
-    qID: 8,
+    qID: 27,
     question: "What is React.memo? When and how would you use it?",
     answer: `React.memo is a higher-order component (HOC) that memoizes a functional component. It helps optimize performance by preventing unnecessary
     re-renders when the props haven't changed.
@@ -817,7 +872,7 @@ It allows side-effect handling in a declarative way.
     });`,
   },
   {
-    qID: 9,
+    qID: 28,
     question: "How would you optimize a large React application?",
     answer: `Here are some common strategies to optimize performance in a large React app:
   
@@ -845,7 +900,7 @@ It allows side-effect handling in a declarative way.
   `,
   },
   {
-    qID: 10,
+    qID: 29,
     question:
       "What’s the difference between controlled and uncontrolled components?",
     answer: `Controlled: When you need validation, real-time feedback, conditionally disabled buttons, or complex interactivity.
@@ -854,7 +909,7 @@ It allows side-effect handling in a declarative way.
     code: ``,
   },
   {
-    qID: 11,
+    qID: 30,
     question: "Explain reconciliation in React and how keys help.",
     answer: `When you update a component (via setState, new props, etc.), React re-renders the component and produces a new virtual DOM. 
     The reconciliation algorithm then compares the new virtual DOM with the previous one and calculates the difference (diff). 
@@ -864,7 +919,7 @@ It allows side-effect handling in a declarative way.
     code: ``,
   },
   {
-    qID: 12,
+    qID: 31,
     question: "How do you handle error boundaries in React?",
     answer: `In React, error boundaries are special components that catch JavaScript errors anywhere in their child component tree, 
     log those errors, and display a fallback UI instead of crashing the whole application.
@@ -904,7 +959,7 @@ It allows side-effect handling in a declarative way.
     They don’t catch:Errors inside event handlers ,Asynchronous code (e.g., setTimeout, Promises),Server-side rendering errors`,
   },
   {
-    qID: 14,
+    qID: 32,
     question: "React Router & Navigation",
     answer: `React Router is a standard library for routing in React. It enables navigation among views or pages in a single-page application (SPA), 
     allowing you to change the URL and render different components without reloading the page.
@@ -942,19 +997,7 @@ You're deploying to a static host (like GitHub Pages) where you can’t configur
     }`,
   },
   {
-    qID: 15,
-    question: "Calculate the factorial of a number using recursion",
-    answer: ``,
-    code: `function factorial(n) 
-        {
-          if (n === 0 || n === 1) return 1;
-          return n * factorial(n - 1);
-        }
-        
-        console.log(factorial(4));//24`,
-  },
-  {
-    qID: 16,
+    qID: 33,
     question:
       " How do you pass props to components in a route? Can you explain `useParams` and `useHistory` hooks?",
     answer: ``,
@@ -996,7 +1039,7 @@ You're deploying to a static host (like GitHub Pages) where you can’t configur
      Note: In React Router v5, you’d use useHistory().push('/path'). In v6, use navigate('/path').`,
   },
   {
-    qID: 17,
+    qID: 34,
     question: "Designing a Large‑Scale React‑Redux App with Feature Loading",
     answer: `For huge applications, only load reducers and logic when needed to avoid bundle bloat and speed up startup:
 
@@ -1047,7 +1090,7 @@ You're deploying to a static host (like GitHub Pages) where you can’t configur
     `,
   },
   {
-    qID: 18,
+    qID: 35,
     question: "Preventing Unnecessary Re‑Renders in Connected Components",
     answer: `Use React.memo to wrap presentational components.
     Memoize selectors using reselect (e.g. createSelector).
@@ -1080,7 +1123,7 @@ You're deploying to a static host (like GitHub Pages) where you can’t configur
 `,
   },
   {
-    qID: 19,
+    qID: 36,
     question: "Explain React's reconciliation process.",
     answer: `React’s reconciliation process is how React updates the DOM efficiently when a component’s state or props change. It’s the process of figuring out what exactly needs to change in the DOM, rather than re-rendering everything from scratch.
 
@@ -1127,13 +1170,7 @@ React avoids unnecessary re-renders using memoization (React.memo, PureComponent
 `,
   },
   {
-    qID: 20,
-    question: "What are React keys, and why are they important in lists?",
-    answer: ``,
-    code: ``,
-  },
-  {
-    qID: 21,
+    qID: 37,
     question: "What are React keys, and why are they important in lists?",
     answer: `React keys are special string (or number) identifiers you provide to elements in a list to help React identify which items have changed, been added, or removed.
 
@@ -1164,7 +1201,7 @@ You have user interactions or local component state.`,
     //Here, each <li> has a key equal to its content. If the list changes (e.g., "Banana" is removed), React knows exactly which <li> to remove.`,
   },
    {
-    qID: 22,
+    qID: 38,
     question: "react js can we pass props to child or vise versa?",
     answer: `In React, props are used to pass data from parent to child components — but not directly from child to parent. Here's how it works:
     `,
@@ -1207,7 +1244,7 @@ Child calls this function to "send" data to the parent.
 `,
   },
    {
-    qID: 23,
+    qID: 39,
     question: "why used jest. jest and rtl alone sufficient?",
     answer: `Jest is a JavaScript testing framework developed by Meta (Facebook). It's primarily used for unit testing and integration testing.
     
@@ -1265,7 +1302,7 @@ test('renders the title', () => {
 `,
   },
   {
-    qID: 24,
+    qID: 40,
     question: "Unit Testing vs Automation Testing",
     answer: `🎯 In Simple Terms:
 Unit Testing:
@@ -1286,5 +1323,6 @@ Automation Testing (End-to-End or UI):
 `,
   },
 ];
+
 
 
