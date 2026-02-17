@@ -1,6 +1,521 @@
 export const reactQuestions = [
   {
     qID: 1,
+    question: "How does React rendering work internally, and how do you prevent unnecessary re-renders in a large application?",
+    answer: `React follows a reconciliation process. Whenever state or props change, React creates a new Virtual DOM tree and compares it with the previous Virtual DOM using a diffing algorithm.
+
+React then calculates the minimal set of changes and updates only the affected parts of the real DOM. This makes rendering efficient.
+
+However, React re-renders a component whenever its parent re-renders unless optimized. So to prevent unnecessary re-renders in large applications, I use:
+
+• React.memo for functional components
+• useCallback for memoizing functions
+• useMemo for expensive calculations
+• Proper key usage in lists
+• Avoiding inline functions in JSX
+• Splitting components to isolate state
+• Avoiding unnecessary global state updates`,
+    code: ``,
+  },
+  {
+    qID: 2,
+    question: "If parent component re-renders, will all children re-render?",
+    answer: `By default, when a parent component re-renders, all its child components will also re-render.
+
+However, re-render does not necessarily mean the DOM updates — React still performs reconciliation.
+
+If a child component is wrapped with React.memo, it will only re-render when its props change based on shallow comparison.
+
+To control unnecessary re-renders, I ensure:
+• Props are stable (memoized if needed)
+• Functions are wrapped with useCallback
+• Expensive computations are memoized using useMemo
+• State is kept as localized as possible`,
+    code: ` `,
+  },
+   {
+    qID: 3,
+    question: "Why sometimes React.memo does NOT prevent re-render?",
+    answer: `Because React.memo does shallow comparison.
+
+So if you pass below code Object is recreated every render → reference changes → re-render.
+
+Even if content same.`,
+    code: `<Child data={{ name: "John" }} /> `,
+  },
+   {
+    qID: 4,
+    question: `Suppose you have a large table with 1000 rows.
+Each row is a child component.
+Typing in search input makes whole table re-render.
+👉 How will you optimize this?`,
+    answer: `If typing in search input causes whole table to re-render, I would first ensure that search state is isolated and not unnecessarily triggering re-renders.
+
+Then I would:
+
+• Wrap each row component in React.memo
+• Ensure props passed to rows are stable (avoid inline objects/functions)
+• Memoize filtered data using useMemo
+• If table is very large (1000+ rows), use list virtualization like react-window
+• Avoid storing entire dataset in global state if not required`,
+    code: ` `,
+  },
+   {
+    qID: 5,
+    question: "What is the difference between useMemo and useCallback? When would you use each?",
+    answer: `Both useMemo and useCallback are optimization hooks.
+
+• useMemo is used to memoize the result of an expensive computation so it doesn’t re-run on every render unless dependencies change.
+
+• useCallback memoizes a function reference so that it is not recreated on every render.
+
+The main purpose of useCallback is to maintain stable function references when passing callbacks to memoized child components.
+
+Without useCallback, a new function is created on every render, causing React.memo to fail its shallow comparison and trigger unnecessary re-renders.`,
+    code: ` `,
+  },
+   {
+    qID: 6,
+    question: "When should you NOT use useMemo or useCallback?",
+    answer: `I avoid using useMemo or useCallback unless there is a real performance issue.
+
+These hooks themselves have a small overhead because React has to store and compare dependencies.
+
+I do NOT use them:
+• When computation is very lightweight
+• When component is not re-rendering frequently
+• When child components are not memoized
+• When premature optimization adds unnecessary complexity
+
+I first measure performance using React DevTools Profiler, then apply optimization only where needed.`,
+    code: ` `,
+  },
+   {
+    qID: 7,
+    question: "How do you handle error handling in a React application integrated with multiple APIs?",
+    answer: `I handle error management at multiple levels in the application.
+
+1️⃣ API Layer
+
+I use a centralized API service layer using Axios instance.
+
+Interceptors handle common errors like 401 (unauthorized), 403, and 500.
+
+For 401, we trigger token refresh or logout flow.
+
+All API calls are wrapped in try-catch with proper fallback handling.
+
+2️⃣ UI Layer
+
+Show user-friendly error messages.
+
+Avoid exposing backend error details.
+
+Maintain consistent error UI patterns (toasts, inline errors, modals).
+
+3️⃣ Global Error Handling
+
+Use Error Boundaries to catch rendering errors.
+
+Log errors to monitoring systems like Sentry (if integrated).
+
+4️⃣ User Experience
+
+Show loading states
+
+Provide retry option
+
+Disable actions while request is in progress
+
+I ensure failures are handled gracefully without breaking the application.`,
+    code: ` `,
+  },
+   {
+    qID: 8,
+    question: "Suppose your API starts failing intermittently in production. Users complain about random failures. How will you debug and resolve this?",
+    answer: `You should always answer production issues in 4 steps:
+    1️⃣ Reproduce & Observe
+
+First, I would try to reproduce the issue and observe the network tab to understand failure patterns — whether it is 401, 500, timeout, or network-related.
+
+Check:
+
+Status codes
+
+Response body
+
+Frequency
+
+Specific user role?
+
+2️⃣ Analyze Logs & Monitoring
+
+I would check browser logs, backend logs, and monitoring dashboards to identify error spikes and patterns.
+
+Important senior line:
+
+I focus on identifying whether it's frontend-triggered, backend failure, or network latency issue.
+
+3️⃣ Identify Root Cause
+
+Possibilities:
+
+Token expiry / auth issue
+
+Backend instability
+
+CORS issue
+
+Large payload timing out
+
+Race condition in frontend
+
+Multiple duplicate API calls
+
+Missing dependency in useEffect
+
+Say:
+
+I isolate whether the issue is deterministic or random and gather logs to validate the hypothesis.
+
+4️⃣ Fix & Stabilize
+
+Depending on issue:
+
+Add retry logic
+
+Improve error handling
+
+Add debouncing
+
+Optimize request payload
+
+Coordinate with backend for fix
+
+Add proper timeout handling
+
+And always end with:
+
+After fixing, I ensure proper monitoring is in place to detect similar failures early.
+
+//OR 
+First, I would connect with the reporter or QA to clearly understand the steps to reproduce the issue and check if it is happening consistently or intermittently.
+
+Then I would analyze the issue using browser DevTools:
+• Check Network tab for API status codes
+• Inspect response payload
+• Verify request headers and tokens
+• Check timing and failures pattern
+
+Next, I would identify whether it is a frontend issue or backend issue.
+
+If it appears to be a frontend issue, I would try to reproduce it locally, use debugger and logs to trace the root cause — such as incorrect dependency in useEffect, duplicate API calls, race condition, or stale state issue.
+
+If it's backend-related, I would collaborate with backend team and provide error logs and request traces to help isolate the issue quickly.
+
+After resolving, I would ensure better monitoring or retry logic is added if required, so similar issues are handled gracefully in future.
+`,
+    code: ` `,
+  },
+  {
+    qID: 9,
+    question: "How do you design a scalable and maintainable React application for an enterprise banking platform?",
+    answer: `Think:
+
+Folder structure
+State management
+API layer
+Security
+Performance
+Testing 
+
+For an enterprise banking platform, I focus on scalability, maintainability, and security from the beginning.
+
+1️⃣ Project Structure
+
+Feature-based folder structure
+
+Each feature contains its components, hooks, services, and tests
+
+Shared folder for reusable UI components
+
+2️⃣ State Management Strategy
+
+Local state for component-specific logic
+
+Redux Toolkit for global state like authentication, user roles, and shared data
+
+Avoid unnecessary global state to prevent performance issues
+
+3️⃣ Business Logic Separation
+
+Custom hooks to isolate business logic from UI
+
+Service layer for API communication
+
+Axios instance with interceptors for centralized request handling
+
+4️⃣ Security
+
+JWT stored in HttpOnly cookies
+
+Role-based access control
+
+Avoid exposing sensitive logic on frontend
+
+Proper error sanitization
+
+5️⃣ Performance
+
+Code splitting & lazy loading
+
+Memoization strategies
+
+Server-side pagination
+
+Virtualized lists for large datasets
+
+6️⃣ Error Handling
+
+Centralized API error handling
+
+Error boundaries
+
+User-friendly feedback
+
+7️⃣ Testing Strategy
+
+Unit testing with Jest & React Testing Library
+
+Maintain test coverage for critical flows
+
+8️⃣ Collaboration & CI/CD
+
+Code reviews
+
+Linting rules
+
+CI pipeline for quality checks
+
+This ensures the system remains scalable and easy to maintain as the application grows.
+`,
+    code: ` `,
+  },
+  {
+    qID: 10,
+    question: "In a large banking application, how would you manage authentication and authorization in React?",
+    answer: `In enterprise banking applications, authentication and authorization are handled using a secure token-based system, typically JWT.
+
+🔹 Authentication Flow:
+
+User logs in with credentials.
+
+Backend validates and issues an access token and refresh token.
+
+Access token is stored securely (preferably HttpOnly cookie).
+
+Axios interceptors attach token to every request.
+
+🔹 Token Handling:
+
+If access token expires, refresh token is used to generate a new one.
+
+If refresh fails, user is redirected to login.
+
+🔹 Authorization (Role-Based Access):
+
+Backend sends user roles/permissions.
+
+Roles stored in global state (Redux).
+
+Protected routes are implemented using custom PrivateRoute component.
+
+UI elements are conditionally rendered based on roles.
+
+🔹 Security Considerations:
+
+Never store tokens in localStorage for banking apps.
+
+Avoid exposing sensitive logic in frontend.
+
+Always validate permissions on backend.
+
+This ensures both security and controlled access.`,
+    code: ` `,
+  },
+  {
+    qID: 11,
+    question: `If access token expires while user is active on page…
+
+👉 What should happen ideally in a banking app?`,
+    answer: `If the access token expires while the user is active:
+
+• The API request will return a 401 Unauthorized response.
+• An Axios interceptor will intercept the 401 error.
+• The interceptor will call the refresh-token API.
+• If refresh is successful, a new access token is issued and the original request is retried automatically.
+• If refresh token is also expired or invalid, user is redirected to login for re-authentication.`,
+    code: ` `,
+  },
+  {
+    qID: 12,
+    question: "What if multiple API calls fail at the same time due to expired token? How do you prevent multiple refresh calls?",
+    answer: `We use:
+
+A refresh flag (isRefreshing)
+Queue pending requests
+Allow only one refresh call
+Retry queued requests after new token
+
+Conceptually say:
+
+To prevent multiple refresh calls, I maintain a refresh flag and queue pending requests until the token is refreshed. Once refreshed, all failed requests are retried with the new token.`,
+    code: ` `,
+  },
+   {
+    qID: 13,
+    question: "Why is storing JWT in localStorage considered insecure for banking applications?",
+    answer: `Storing JWT in localStorage is considered insecure mainly because of XSS (Cross-Site Scripting) attacks.
+
+If an attacker successfully injects malicious JavaScript into the application, they can access localStorage and steal the JWT token.
+
+Once the token is stolen, the attacker can impersonate the user and access sensitive banking data.
+
+In contrast, HttpOnly cookies cannot be accessed via JavaScript, which makes token theft through XSS much harder.
+
+That’s why for highly secure applications like banking platforms, HttpOnly and Secure cookies are preferred.`,
+    code: ` `,
+  },
+   {
+    qID: 14,
+    question: "How do you set HttpOnly cookie in React?",
+    answer: `HttpOnly cookies are set by backend through Set-Cookie headers. The frontend cannot access or set them directly. We configure Axios with withCredentials to ensure cookies are included in requests.`,
+    code: `axios.defaults.withCredentials = true;
+ `,
+  },
+   {
+    qID: 15,
+    question: "How does frontend know whether user is logged in or not?",
+    answer: `Since HttpOnly cookies cannot be accessed by JavaScript, the frontend cannot directly read the token.
+
+To determine if the user is logged in, the frontend usually calls a protected endpoint like /me or /profile when the app loads.
+
+If the request succeeds (200 response), it means the cookie was valid and user is authenticated.
+
+If the request returns 401, it means the session is invalid or expired.`,
+    code: ` `,
+  },
+   {
+    qID: 16,
+    question: 'If user has role "viewer", how will you prevent them from accessing "/admin" route?',
+    answer: `After login, backend returns user profile along with roles/permissions.
+These roles are stored in global state (like Redux).
+
+For route protection, I create a ProtectedRoute wrapper that checks:
+
+If user is authenticated
+
+If user has required role to access that route
+
+If the user does not have required role (e.g. viewer trying to access admin route), I:
+
+Redirect them to "Unauthorized" page
+
+Or redirect to dashboard
+
+Additionally, I ensure backend also validates role permissions, because frontend authorization alone is not secure.`,
+    code: `<Route
+  path="/admin"
+  element={
+    user.role === "admin" ? <AdminPage /> : <Navigate to="/unauthorized" />
+  }
+/>
+//Or via wrapper component:
+<RoleBasedRoute allowedRoles={["admin"]}>
+  <AdminPage />
+</RoleBasedRoute>
+`,
+  },
+  {
+    qID: 17,
+    question: "How do you ensure code quality and maintainability in a large React application?",
+    answer: `I ensure code quality and maintainability through both architectural decisions and engineering practices.
+
+1️⃣ Project Structure
+
+Feature-based folder structure
+
+Separation of UI, business logic (custom hooks), and service layer
+
+2️⃣ Component Design
+
+Break large components into smaller reusable components
+
+Follow single responsibility principle
+
+Create shared component library for consistency
+
+3️⃣ Type Safety & Standards
+
+Strict TypeScript usage
+
+ESLint + Prettier for consistent code style
+
+4️⃣ Code Reviews
+
+Participate in peer reviews
+
+Maintain clean and readable code
+
+5️⃣ Testing
+
+Unit testing with Jest and React Testing Library
+
+Focus testing on critical business flows
+
+6️⃣ Performance & Scalability
+
+Avoid unnecessary re-renders
+
+Lazy loading & code splitting
+
+7️⃣ CI/CD & Quality Checks
+
+Ensure code passes linting, tests, and build checks before merge
+
+This approach ensures the application remains scalable, readable, and easy to extend over time.`,
+    code: ` `,
+  },
+  {
+    qID: 18,
+    question: "Tell me about a challenging production issue you handled and how you resolved it.",
+    answer: `In one of our production releases, users reported that certain dynamic form field rules were not applying correctly when a specific field value changed.
+
+🔹 Situation:
+The issue was affecting form validation logic in production for specific scenarios.
+
+🔹 Task:
+I was responsible for identifying and resolving the issue quickly since it was impacting user workflow.
+
+🔹 Action:
+
+I first connected with the reporter to understand exact reproduction steps.
+
+Once reproduced, I used browser DevTools and logging to trace the state updates.
+
+I discovered that the issue was related to missing conditional handling for FormArray updates, which caused the validation rules not to re-evaluate properly.
+
+I implemented the required condition and added additional checks to ensure dynamic fields re-render correctly.
+
+🔹 Result:
+
+The issue was resolved and deployed in the next patch release.
+
+I also added extra validation safeguards to prevent similar issues in future.`,
+    code: ` `,
+  },
+  {
+    qID: 19,
     question:
       "What are the main differences between a class component and a functional component?",
     answer: "",
@@ -19,9 +534,118 @@ export const reactQuestions = [
   `,
   },
   {
-    qID: 2,
+    qID: 20,
     question: "How does the React rendering lifecycle work?",
-    answer: ``,
+    answer: `React lifecycle has 4 main phases:
+    1️⃣ Mounting (Component created)
+
+When component first renders.
+
+Methods:
+constructor()
+static getDerivedStateFromProps()
+render()
+componentDidMount()
+
+Example explanation:
+componentDidMount runs once after the component is added to the DOM. Commonly used for API calls.
+
+🔹 getDerivedStateFromProps (Mount + Update)
+Static method
+Cannot access this
+Used to sync state with props
+Rarely needed in modern React
+
+Example use case:
+When component state must change based on prop updates
+
+2️⃣ Updating (State/Props change)
+
+Triggered when:
+setState
+props change
+
+Methods:
+static getDerivedStateFromProps()
+shouldComponentUpdate()
+render()
+getSnapshotBeforeUpdate()
+componentDidUpdate()
+
+Explanation:
+componentDidUpdate runs after re-render. Used to react to prop/state changes.
+
+🔹 getSnapshotBeforeUpdate()
+
+Runs right before DOM is updated
+Captures information (like scroll position)
+Value returned is passed to componentDidUpdate
+
+Example use case:
+Preserving scroll position during updates.
+
+Senior-level line:
+getSnapshotBeforeUpdate is useful when you need to capture DOM state before React updates it.
+
+3️⃣ Unmounting (Component removed)
+
+Method:
+componentWillUnmount()
+
+Used for:
+Cleanup
+Clear timers
+Remove event listeners
+
+4️⃣ Error Handling Phase
+React 16+ added:
+static getDerivedStateFromError()
+componentDidCatch()
+
+Used for:
+Error boundaries
+
+🟢 React Lifecycle with Hooks (Modern React)
+
+In functional components, lifecycle is handled using:
+
+useEffect
+
+It combines:
+componentDidMount
+componentDidUpdate
+componentWillUnmount
+
+🧠 Case 1: Runs once (like componentDidMount)
+useEffect(() => {
+  // API call
+}, []);
+Empty dependency array → runs once
+
+🧠 Case 2: Runs on dependency change (like componentDidUpdate)
+useEffect(() => {
+  console.log(count);
+}, [count]);
+Runs whenever count changes.
+
+🧠 Case 3: Cleanup (like componentWillUnmount)
+useEffect(() => {
+  const timer = setInterval(() => {}, 1000);
+
+  return () => {
+    clearInterval(timer);
+  };
+}, []);
+
+Cleanup runs:
+Before next effect
+On unmount
+
+In modern React applications, we mostly use functional components.
+The lifecycle is managed using useEffect hook.
+Depending on dependency array, we control whether effect runs once, on updates, or performs cleanup.
+It allows side-effect handling in a declarative way.
+`,
     code: `MOUNTING PHASE                UPDATING PHASE                UNMOUNTING
 
     constructor                    getDrivedStateFromProps      componentWillUnmount
@@ -662,4 +1286,5 @@ Automation Testing (End-to-End or UI):
 `,
   },
 ];
+
 
