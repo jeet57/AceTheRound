@@ -402,5 +402,212 @@ Do:
       image-heavy app
       micro-frontend demo
 `
-  }
+  },
+   {
+    qID:23,
+    question:`10 Year React Developer – Expected Skill Matrix`,
+    answer:`1️⃣ React Mastery (Surface Knowledge नहीं चलेगा)
+
+You should know:
+
+Core Deep Concepts:
+
+Reconciliation algorithm
+
+Fiber architecture basics
+
+Rendering phases
+
+Concurrent features
+
+Strict mode behavior
+
+Suspense & lazy loading
+
+Error boundaries
+
+Hooks Advanced:
+
+useEffect lifecycle edge cases
+
+useMemo vs useCallback difference
+
+Custom hooks abstraction patterns
+
+Avoiding stale closures
+
+👉 Explanation level: You must explain why, not just how.
+
+2️⃣ Architecture Level Thinking
+
+At 10 years, expected:
+
+Feature-based folder structure
+
+Scalable state design
+
+Domain driven components
+
+Reusable component library
+
+API layer abstraction
+
+Role-based routing
+
+Code splitting strategy
+
+Micro-frontend understanding
+
+If company is large (finance, IoT, logistics):
+
+Real-time dashboards
+
+Handling large data sets
+
+WebSocket handling
+
+3️⃣ Performance Optimization (Very Important in Bangalore)
+
+You should confidently talk about:
+
+Re-render debugging
+
+React DevTools Profiler
+
+Virtualization (large lists)
+
+Memoization strategies
+
+Bundle size optimization
+
+Lighthouse metrics
+
+They may ask:
+
+App slow ho gaya, what will you do?
+
+You must answer in structured step-by-step way.
+
+4️⃣ JavaScript Strong Foundation
+
+Bangalore interviews check JS depth heavily.
+
+You must know:
+
+Closure
+
+Event loop
+
+Microtask vs Macrotask
+
+Promise chain behavior
+
+Hoisting
+
+Prototype inheritance
+
+This binding
+
+Debounce & throttle implementation
+
+5️⃣ TypeScript (Now Expected)
+
+At 10 years level:
+
+Generics
+
+Utility types (Pick, Omit, Partial, Record)
+
+Type inference
+
+Interface vs Type
+
+Strict mode benefits
+
+Many companies won’t consider Senior React without TS now.
+
+6️⃣ State Management Strategy
+
+You should explain:
+
+Redux Toolkit architecture
+
+Middleware concept
+
+Context limitations
+
+Server state management (React Query / RTK Query)
+
+Caching strategy
+
+7️⃣ Testing (Senior Level Expected)
+
+Jest
+
+React Testing Library
+
+Mocking APIs
+
+Integration tests
+
+Why not test implementation details
+
+8️⃣ DevOps Awareness
+
+Senior level expectation:
+
+CI/CD basic understanding
+
+Docker basics (optional but plus)
+
+Environment-based builds
+
+Versioning strategy
+
+👑 10 Year Level Behaviour Expectation
+
+At 10 years, interviewer assumes:
+
+You can handle production bugs
+
+You have faced real failures
+
+You have led decisions
+
+You can mentor
+
+You understand trade-offs
+
+They don’t want:
+❌ “I only worked on tickets”
+❌ “Backend did that, I don’t know”
+
+They want:
+✅ “I designed this”
+✅ “I proposed this improvement”
+✅ “I optimized performance by X%”
+
+🧠 Typical Bangalore 10+ Year Questions
+
+Design a scalable frontend architecture.
+
+How to avoid unnecessary re-renders?
+
+Explain reconciliation deeply.
+
+How would you structure micro-frontend?
+
+Tell me about a big production issue.
+
+How do you handle conflicting requirements?
+
+When not to use Redux?
+
+How do you structure code review as lead?
+
+Accessibility strategy?
+
+How do you measure frontend performance?`,
+    code:``
+   }
 ];
