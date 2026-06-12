@@ -7,6 +7,8 @@ import { htmlQuestions } from "./pages/htmlQuestions";
 import { cssQuestions } from "./pages/cssQuestions";
 import { codingQuestions } from "./pages/codingQuestions";
 import { miscellaneousQuestions } from "./pages/miscellaneousQuestions";
+import { OtherQuestions } from "./pages/OtherQuestions";
+
 
 export const contentMap = {
   react: {
@@ -54,6 +56,11 @@ export const contentMap = {
     title: "Miscellaneous",
     description: "General Question Answers",
     content: miscellaneousQuestions,
+  },
+  other: {
+    title: "Other",
+    description: "General Question Answers",
+    content: OtherQuestions,
   }
 };
 
