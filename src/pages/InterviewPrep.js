@@ -48,6 +48,9 @@ const InterviewPrepPage = () => {
 const handleOpenPDF = () => {
     window.open("../../best_jscourse_p1.pdf", "_blank", "noopener,noreferrer");
 };
+const handleOpenDocument = () => {
+    window.open("../../Germany_12Month_Plan_Jitendra.docx", "_blank", "noopener,noreferrer");
+};
 
 
   return (
@@ -71,7 +74,17 @@ const handleOpenPDF = () => {
     </Button>
   </Box>
 )}
-
+{topicKey==="other" && (
+  <Box sx={{ mb: 3 }}>
+    <Button
+      variant="contained"
+      color="primary"
+      onClick={handleOpenDocument}
+    >
+      View document
+    </Button>
+  </Box>
+)}
 
       <Paper sx={{ p: 3 }}>
         {currentContent.map((qa, index) => (
