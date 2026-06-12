@@ -49,7 +49,7 @@ const handleOpenPDF = () => {
     window.open("../../best_jscourse_p1.pdf", "_blank", "noopener,noreferrer");
 };
 const handleOpenDocument = () => {
-    window.open("../../Germany_12Month_Plan_Jitendra.docx", "_blank", "noopener,noreferrer");
+    window.open("../../Germany_12Month_Plan_Jitendra.pdf", "_blank", "noopener,noreferrer");
 };
 
 
