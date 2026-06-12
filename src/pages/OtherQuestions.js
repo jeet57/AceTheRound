@@ -1,4 +1,4 @@
-export const htmlQuestions = [
+export const otherQuestions = [
   {
     qID: 1,
     question: "",
