@@ -7,7 +7,7 @@ import { htmlQuestions } from "./pages/htmlQuestions";
 import { cssQuestions } from "./pages/cssQuestions";
 import { codingQuestions } from "./pages/codingQuestions";
 import { miscellaneousQuestions } from "./pages/miscellaneousQuestions";
-import { OtherQuestions } from "./pages/OtherQuestions";
+import { otherQuestions } from "./pages/otherQuestions";
 
 
 export const contentMap = {
@@ -60,7 +60,7 @@ export const contentMap = {
   other: {
     title: "Other",
     description: "General Question Answers",
-    content: OtherQuestions,
+    content: otherQuestions,
   }
 };
 
