@@ -25,6 +25,7 @@ const menuData = [
       { title: "HTML", path: "/interview-prep?topic=html" },
       { title: "Coding", path: "/interview-prep?topic=coding" },
       { title: "Miscellaneous", path: "/interview-prep?topic=miscellaneous" },
+       { title: "Other", path: "/interview-prep?topic=other" },
     ],
   },
 ];
