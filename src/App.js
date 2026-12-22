@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes } from "react-router-dom";
 import { ThemeProvider, createTheme, CssBaseline } from "@mui/material";
 import Navbar from "./Navbar";
 import ErrorBoundary from "./ErrorBoundary";
-import { ProgressRouteContext } from "./progressRoute";
+import ProgressRouteContext from "./progressRoute";
+import appRoutes from "./routes";
 
 const theme = createTheme({
   palette: { mode: "light" },

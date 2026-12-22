@@ -21,6 +21,7 @@ import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useTheme } from "@mui/material/styles";
 import AppLink from "./AppLink";
+import { useProgressRoute } from "./progressRoute";
 import menuData from "./menuData";
 
 const Navbar = () => {
@@ -32,7 +33,7 @@ const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerSubMenuOpen, setDrawerSubMenuOpen] = useState({});
 
-  const { confirmIfEditing, setConfirmIfEditing } = useProgressRoute();
+  const { confirmIfEditing } = useProgressRoute();
 
   const handleMenuOpen = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -197,7 +198,7 @@ const Navbar = () => {
                     </ListItemButton>
                   </ListItem>
                 )}
-              </>
+              </React.Fragment>
             ))}
           </List>
         </Box>

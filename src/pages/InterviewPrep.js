@@ -72,7 +72,6 @@ const ResumePrompt = ({ onAccept }) => (
 const CodePlayground = () => {
   const { setConfirmIfEditing } = useProgressRoute();
   const [code, setCode] = useState("");
-  const [output, setOutput] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [showRestore, setShowRestore] = useState(false);
   const [snack, setSnack] = useState("");
@@ -138,7 +137,6 @@ const CodePlayground = () => {
 
   const handleClear = () => {
     setCode("");
-    setOutput([]);
     setIsEditing(false);
     persistDraft("");
     setSnack("Draft cleared.");

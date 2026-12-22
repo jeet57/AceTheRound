@@ -1,10 +1,10 @@
 import React from "react";
 import { Route, Navigate } from "react-router-dom";
-import Home from "../pages/Home";
-import Tutorials from "../pages/Tutorials";
-import TutorialDetail from "../pages/TutorialDetail";
-import InterviewPrep from "../pages/InterviewPrep";
-import NotFound from "../pages/NotFound";
+import Home from "./pages/Home";
+import Tutorials from "./pages/Tutorials";
+import TutorialDetail from "./pages/TutorialDetail";
+import InterviewPrep from "./pages/InterviewPrep";
+import NotFound from "./pages/NotFound";
 
 const appRoutes = (
   <>
