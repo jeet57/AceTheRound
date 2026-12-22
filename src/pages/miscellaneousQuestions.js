@@ -97,7 +97,7 @@ export const miscellaneousQuestions = [
     question: "How do you handle working with cross-functional teams (e.g., QA, UAT, backend) and ensure smooth communication?",
     answer: `I collaborate closely with cross-functional Agile teams, including QA, UAT, and product owners.
     I ensure smooth communication through regular stand-ups, clear documentation of APIs and component usage, and using project management tools like Jira. 
-    For example, when integrating complex APIs, I involve the backend team early in the process to ensure alignment on schema design and error handling, which proactively addresses potential integration issues before UAT or production.`,
+    When integrating complex APIs, I involve the backend team early in the process to ensure alignment on schema design and error handling, which proactively addresses potential integration issues before UAT or production.`,
     code: ``,
   },
   {
@@ -157,7 +157,7 @@ The process involves scoping the issue with user details, monitoring production 
   {
     qID: 17,
     question: "What is your approach to running effective code reviews and providing constructive feedback that improves the overall code quality of the team?",
-    answer: `My approach to effective code reviews focuses on a blameless culture, clear standards, and continuous learning, aiming to improve code quality without slowing down velocity. Your resume already notes that you have "led code reviews and introduced modular, reusable component standards" (p. 1), so you have practical experience to back this up.
+    answer: `My approach to effective code reviews focuses on a blameless culture, clear standards, and continuous learning, aiming to improve code quality without slowing down velocity. In my roles, I have led code reviews and introduced modular, reusable component standards, so I have practical experience to back this up.
 Key Principles
 Blameless & Educational: The review is about the code, not the coder. Feedback should be delivered constructively, framing suggestions as opportunities to align with team standards or best practices.
 Focus on Impact & Risk: Prioritize comments that address potential bugs, performance issues, security vulnerabilities, or major maintainability problems. Avoid nitpicking formatting (which should be handled by automated tools like Prettier).
@@ -190,7 +190,7 @@ Design System and Component Library
 The most effective approach is a centralized system that acts as the single source of truth for design tokens, styles, and reusable components.
 Consistency in Design (UI/UX):
 Design Tokens: This defines all visual constants (colors, typography, spacing, shadows, etc.) that are used universally.
-Shared Component Library: Building reusable, well-tested components (like buttons, input fields, modals, and data tables) that everyone uses ensures visual consistency. Your resume mentions using Material-UI and Tailwind CSS, which are excellent tools for implementing this library effectively across various projects.
+Shared Component Library: Building reusable, well-tested components (like buttons, input fields, modals, and data tables) that everyone uses ensures visual consistency. Tools like Material-UI and Tailwind CSS are excellent foundations for implementing such a library effectively across projects.
 Documentation: Clear, accessible documentation (e.g., using Storybook) that provides usage guidelines, examples, and do's/don'ts.
 Consistency in Behavior (Functionality & Standards):
 Reusable Logic: The component library should encapsulate behavioral logic, such as form validation patterns or data fetching states, ensuring they behave the same everywhere.
@@ -206,15 +206,13 @@ Consistency is primarily maintained through a centralized Design System and shar
   {
     qID: 19,
     question: "Describe a time you successfully refactored a risky legacy part of an application without stopping ongoing feature delivery. How did you ensure safety?",
-    answer: `Here is a structured answer for the question: "Describe a time you successfully refactored a risky legacy part of an application without stopping ongoing feature delivery. How did you ensure safety?"
-Refactoring a Risky Legacy System: Sample Answer
-Situation:
+    answer: `Situation:
 In a previous role at DXC Technology, we had a critical cargo management and booking application built on a legacy stack of AngularJS and jQuery. This codebase was a significant technical debt burden: it was hard to maintain, difficult to add new features to, and highly prone to bugs. Feature delivery was slow because every change was risky.
 Task:
 I was tasked with migrating this legacy application to a modern React.js based platform without disrupting the ongoing business operations or stopping new feature development that was already in the pipeline.
 Action:
 The core of my approach was a strategy of incremental migration and a robust safety net of testing.
-Incremental Migration: Instead of a risky "big bang" rewrite, we used a micro-frontend architecture approach (mentioned in your resume). We started by identifying isolated modules (like the "booking modules") and rebuilt them from scratch in React. We then used a "strangler fig pattern" approach, serving the new React app for those specific routes while the rest of the application remained in the legacy stack.
+Incremental Migration: Instead of a risky "big bang" rewrite, we used a micro-frontend architecture approach. We started by identifying isolated modules (like the "booking modules") and rebuilt them from scratch in React. We then used a "strangler fig pattern" approach, serving the new React app for those specific routes while the rest of the application remained in the legacy stack.
 Ensuring Safety (Testing Strategy): Safety was our top priority:
 Comprehensive Test Coverage: Before touching any code, we ensured we had extensive automated end-to-end (E2E) tests covering the existing legacy functionality. This gave us a safety net to immediately detect regressions.
 Unit & Integration Tests: As we built the new React modules, we implemented robust unit and integration testing strategies (using Jest and React Testing Library, as noted on your resume), achieving high test coverage for the new code.
@@ -229,7 +227,6 @@ I successfully migrated a legacy application using an incremental migration stra
     qID: 20,
     question: "How do you balance the need for short-term delivery pressure against ensuring the long-term technical health (managing technical debt) of the codebase?",
     answer: `Balancing delivery pressure and technical health is a core responsibility of a senior IC engineer, and my approach is centered on visibility, data-driven decisions, and incremental change.
-Balancing Delivery Pressure and Technical Debt: Sample Answer
 Situation:
 In a previous project, we were under immense pressure to deliver a set of new features to meet a critical market launch deadline. Simultaneously, our engineering team was struggling with an aging codebase that had a lot of hidden technical debt, leading to slow development times and increased bug frequency in critical areas.
 Task:
@@ -238,7 +235,7 @@ Action:
 I approached this by making the invisible visible and prioritizing strategically.
 Visibility & Quantification: I worked with the team to identify and quantify the highest-risk areas of technical debt. I highlighted specific instances where the debt directly impacted the current feature development timeline (e.g., "This feature will take 3 days in the current codebase vs. 1 day if we do a 1-day refactor first").
 Data-Driven Prioritization: I presented these findings to the product and project management teams. We agreed to allocate a small percentage (around 15-20%) of each sprint to "engineering health" tasks. This wasn't a large, multi-week refactor but small, incremental improvements.
-Incremental Refactoring: We used the "boy scout rule" ("Always leave the campground cleaner than you found it"). Engineers were empowered to fix small pieces of debt while working on a related feature. We also used the agreed-upon 20% time to tackle the highest-impact debt items, such as improving core API integrations or enhancing UI performance. Your resume mentions enhancing UI/UX and reducing technical debt through modernization initiatives, which is a great example of this in action.
+Incremental Refactoring: We used the "boy scout rule" ("Always leave the campground cleaner than you found it"). Engineers were empowered to fix small pieces of debt while working on a related feature. We also used the agreed-upon 20% time to tackle the highest-impact debt items, such as improving core API integrations or enhancing UI performance. Modernization initiatives that enhance UI/UX while reducing technical debt are a great example of this in action.
 Result:
 We successfully met our market launch deadline, and we did so with a much healthier codebase than we would have otherwise had. By proactively communicating and allocating specific time for technical debt, we maintained velocity while improving the developer experience and reducing the frequency of post-launch bugs.
 Answer:
@@ -248,7 +245,7 @@ I balance the need by making technical debt visible and quantifiable to stakehol
   },
   {
     qID:21,
-    question:`project`,
+    question:`Walk me through a project you have worked on recently.`,
     answer:`Our current project is a Configurable Form Engine used to build complex enterprise forms without rewriting UI code every time. 
 The earlier version was built in Angular, and we migrated it to React using a metadata-driven approach. 
 Forms are driven by configuration, which controls validations, field visibility, and workflows. 

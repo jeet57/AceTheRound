@@ -264,7 +264,7 @@ store.injectReducer = (key, reducer) => {
   answer: `
 Middleware in Redux is essentially:
 
-store => next => action
+store => next => action =>
 
 Execution Order:
 dispatch(action)

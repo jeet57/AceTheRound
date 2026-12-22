@@ -1,45 +1,51 @@
 export const codingQuestions = [
   {
     qID: 1,
-    question: "sort-array-bubble-sort",
-    answer: "",
-    code: `
-// Function to sort an array in ascending order
-const sortArray = (arr) => {
-  const arrLength = arr.length;
+    question: "Sort an array using bubble sort (ascending and descending)",
+    answer: `**Problem:** Sort an array of numbers in ascending order without the built-in sort().
 
-  // Outer loop iterates over each element
-  for (let i = 0; i < arrLength; i++) {
+**Approach:** Bubble sort repeatedly steps through the array, comparing adjacent pairs and swapping them when they are out of order. After each full pass, the largest unsorted element "bubbles" to its final position at the end, so each pass can look at one fewer element.
 
-    // Inner loop compares current element with all following elements
-    for (let j = i + 1; j < arrLength; j++) {
+**Time complexity:** O(n^2) worst and average case; O(n) best case with the swapped-flag optimization on nearly-sorted input.
+**Space complexity:** O(1) - sorts in place.
 
-      // If current element is greater than next element, swap them
-      if (arr[i] > arr[j]) {
-        swap(arr, i, j);
+**Edge cases:** empty array, single element, already sorted, reverse-sorted, duplicates.
+
+**Test cases:**
+- [1, 5, 0, 11, 8, 3, 9] -> [0, 1, 3, 5, 8, 9, 11]
+- [] -> []
+- [2, 2, 1] -> [1, 2, 2]
+- [3, 2, 1] -> [1, 2, 3] (reverse-sorted, worst case)`,
+    code: `// Bubble sort: compare adjacent pairs, swap if out of order
+const bubbleSort = (arr) => {
+  const result = [...arr];          // do not mutate the input
+
+  for (let i = 0; i < result.length - 1; i++) {
+    let swapped = false;
+
+    // after each pass the last i elements are already in place
+    for (let j = 0; j < result.length - 1 - i; j++) {
+      if (result[j] > result[j + 1]) {
+        [result[j], result[j + 1]] = [result[j + 1], result[j]]; // swap
+        swapped = true;
       }
     }
+
+    if (!swapped) break;           // already sorted - O(n) best case
   }
 
-  // Return the sorted array
-  return arr;
+  return result;
 };
 
-// Helper function to swap two elements in the array
-const swap = (arr, i, j) => {
-  const temp = arr[i];
-  arr[i] = arr[j];
-  arr[j] = temp;
-};
+const descending = (arr) => bubbleSort(arr).reverse();
+// or, using the built-in sort with a numeric comparator:
+const sortAsc = (arr) => [...arr].sort((a, b) => a - b);  // ascending
+const sortDesc = (arr) => [...arr].sort((a, b) => b - a); // descending
 
-const arr1 = [1, 5, 0, 11, 8, 3, 9];
-const sortedArr = sortArray(arr1);
-console.log(sortedArr);
-
-const sortAscending = (arr) => {
-  return arr.sort((a, b) => b - a);
-};
-    `,
+console.log(bubbleSort([1, 5, 0, 11, 8, 3, 9])); // [0, 1, 3, 5, 8, 9, 11]
+console.log(descending([1, 5, 0, 11, 8, 3, 9])); // [11, 9, 8, 5, 3, 1, 0]
+console.log(sortAsc([1, 5, 0, 11, 8, 3, 9]));    // [0, 1, 3, 5, 8, 9, 11]
+console.log(sortDesc([1, 5, 0, 11, 8, 3, 9]));   // [11, 9, 8, 5, 3, 1, 0]`,
   },
   {
     qID: 2,
@@ -950,12 +956,13 @@ console.log(flattenObject(input));
     answer: `
 Execution Order:
 1. Synchronous logs: "1", "4", "8"
-2. After ~300ms: logs "3", rejection triggers .catch
-3. After ~500ms: logs "2" (resolve ignored)
-4. .catch prints "6"
-5. .finally prints "7"
+2. After ~300ms the timer logs "3" and calls reject() — the .catch callback runs immediately after (microtask): logs "6"
+3. .finally runs right after the catch: logs "7"
+4. After ~500ms the other timer fires: logs "2" (its resolve() is ignored — the promise is already settled)
 
-Final output sequence: 1, 4, 8, 3, 2, 6, 7
+Final output sequence: 1, 4, 8, 3, 6, 7, 2
+
+Key points: catch/finally run at 300ms (right after the rejection), NOT after the 500ms timer. A promise settles once — the later resolve() is a no-op.
   `,
     code: `
 console.log("1");
@@ -997,8 +1004,9 @@ const flatten=(arr, depth=0, maxDepth=Infinity,result=[])=> {
 
 const arr1 = [1, 2, 3, [4, 5, 6], [7, 8, [9,10,11,[99,22,[33,55]]],12],[13,14,15]];
 console.log(flatten(arr1, 0,1))
-console.log(flatten(arr1, 0,2)); // [1,2,3,4,5,6,7,8,[9,10,11],12,13,14,15]
-console.log(flatten(arr1)); // [1,2,3,4,5,6,7,8,[9,10,11],12,13,14,15]
+console.log(flatten(arr1, 0, 2)); // [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+console.log(flatten(arr1, 0, 1)); // [1,2,3,4,5,6,7,8,[9,10,11,[99,22,[33,55]]],12,13,14,15]
+console.log(flatten(arr1));       // [1,2,3,4,5,6,7,8,9,10,11,99,22,33,55,12,13,14,15] (default Infinity)
   `,
   },
 
@@ -1200,8 +1208,8 @@ Output: 4`,
   return nums.length;
 };
 
-nums1 = [1,3,5,6], target1 = 4
-console.log(searchInsert(nums1,target1)) `,
+const nums1 = [1,3,5,6], target1 = 4;
+console.log(searchInsert(nums1,target1)); // 2`,
   },
   {
     qID: 39,
@@ -1883,19 +1891,19 @@ function findLongestWord(str) {
   }
   return longest;
 }
-console.log(findLongestWord("The quick brown fox jumped over the lazy dog");
+console.log(findLongestWord("The quick brown fox jumped over the lazy dog"));
 // "jumped"
 
-//🔹 Clean & Functional (reduce)
-function findLongestWord(str) {
+// Clean & Functional (reduce)
+function findLongestWordReduce(str) {
   return str
     .split(" ")
     .reduce((longest, word) =>
       word.length > longest.length ? word : longest
     , "");
 }
-
-)
+console.log(findLongestWordReduce("The quick brown fox jumped over the lazy dog"));
+// "jumped"
 `,
   },
   {
@@ -2070,7 +2078,7 @@ console.log(findMode([1, 2, 2, 3, 1, 4, 2])); // Output: 2`,
   return num > 0 ? str.repeat(num) : str;
 };
 // Example usage:
-console.log(repeatString("abc", 3)); // Output: "abcabcabcabcabc"`,
+console.log(repeatString("abc", 3)); // Output: "abcabcabc"`,
   },
   {
     qID: 66,
@@ -2174,22 +2182,15 @@ console.log(numberRangeRecursive(-2, 2)); // Output: [-2, -1, 0, 1, 2]`,
     question: "Check Object Emptiness",
     answer: "",
     code: `const isEmptyObject = (obj) => {
-  // return obj.length === 0 ? 'it's empty' : 'it's not empty';
-
-  // for (let key in obj) {
-  //   if (obj.hasOwnProperty(key)) {
-  //     return 'it's not empty';
-  //   }
-  // }
-  // return 'it's empty';
-
+  // Note: this returns a boolean, not a string.
+  // Objects with own keys count as non-empty, even if the value is null/undefined.
   return Object.keys(obj).length === 0;
 };
 
-console.log(isEmptyObject({ name: "vinod" })); // Output: "it's not empty"
-console.log(isEmptyObject({})); // Output: "it's empty"
-console.log(isEmptyObject({ keyWithNull: null })); // Output: "it's empty"
-console.log(isEmptyObject({ keyWithUndefined: undefined })); // Output: "it's empty"`,
+console.log(isEmptyObject({ name: "vinod" })); // Output: false (not empty)
+console.log(isEmptyObject({})); // Output: true (empty)
+console.log(isEmptyObject({ keyWithNull: null })); // Output: false — it HAS a key, the value is just null
+console.log(isEmptyObject({ keyWithUndefined: undefined })); // Output: false — same: one own key`,
   },
   {
     qID: 70,
@@ -2224,7 +2225,7 @@ console.log(newObj);`,
   return diff / (24 * 60 * 60 * 1000);
 };
 
-console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 30`,
+console.log(calculateDaysBetweenDates("2024-01-05", "2024-01-31")); // Output: 26`,
   },
   {
     qID: 72,
@@ -2257,29 +2258,20 @@ console.log(calculateAge("1990-05-15")); // Output will vary depending on the cu
     qID: 73,
     question: "Simple Bar Chart from Array Data",
     answer: "",
-    code: `// const generateBarChart = (arr) => {
-//   const newArr = arr.map((curElem, index) => {
-//     let star = "";
-//     let number = 0;
-//     while (number < curElem) {
-//       star = star + "*";
-//       number++;
-//     }
-//     return index + 1: star;
-//   });
-//   return newArr.join("\n");
-// };
-
-// 2nd alternate solution
-const generateBarChart = (arr) => {
+    code: `const generateBarChart = (arr) => {
   return arr
     .map((curElem, index) => {
-      return index + 1: "*"+repeat(curElem);
+      return (index + 1) + ": " + "*".repeat(curElem);
     })
     .join("\n");
 };
 
-console.log(generateBarChart([5, 3, 9, 2]));`,
+console.log(generateBarChart([5, 3, 9, 2]));
+// Output:
+// 1: *****
+// 2: ***
+// 3: *********
+// 4: **`,
   },
   {
     qID: 74,
@@ -2317,7 +2309,7 @@ const convertCurrency = (amount, fC, tC) => {
 console.log(convertCurrency(100, "INR", "EUR")); // Output will depend on the rates provided`,
   },
   {
-    qID: 75,
+    qID: 78,
     question: "Validate a Credit Card Number (Luhn Algorithm)",
     answer: "",
     code: `//* Requirements:
@@ -2402,11 +2394,11 @@ const fizzbuzz = (sNum, eNum) => {
   let arr = [];
   for (let i = sNum; i <= eNum; i++) {
     if (i % 3 === 0 && i % 5 === 0) {
-      arr.push("fizzbuzz");
+      arr.push("FizzBuzz");
     } else if (i % 3 === 0) {
-      arr.push("fizz");
+      arr.push("Fizz");
     } else if (i % 5 === 0) {
-      arr.push("buzz");
+      arr.push("Buzz");
     } else {
       arr.push(i);
     }
@@ -2416,17 +2408,11 @@ const fizzbuzz = (sNum, eNum) => {
 
 // Example 1
 console.log(fizzbuzz(1, 15));
-//* Output: [1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz"]
+// Output: [1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz"]
 
 // Example 2
 console.log(fizzbuzz(33, 43));
-// Output: ["Fizz", 13, 14, "FizzBuzz", 16, 17, "Fizz", 19, "Buzz"]`,
-  },
-  {
-    qID: 77,
-    question: "",
-    answer: ``,
-    code: ``,
+// Output: ["FizzBuzz", 34, "Fizz", 36, "Buzz", 38, "Fizz", 40, 41, "FizzBuzz", 43]`,
   },
 ];
 

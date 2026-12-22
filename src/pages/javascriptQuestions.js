@@ -182,7 +182,7 @@ export const javascriptQuestions =[
   {
     "qID": 31,
     "question": "Difference between Map, WeakMap and Object?",
-    "answer": "All are used to store key-value pairs.\n\n1. Object:\n   - Keys are strings/symbols.\n   - No guaranteed order.\n2. Map:\n   - Keys can be any type.\n   - Maintains insertion order.\n3. WeakMap:\n   - Keys must be objects.\n   - Does not prevent garbage collection.\n\nSenior Insight:\nWeakMap is useful for caching without memory leaks.",
+    "answer": "All are used to store key-value pairs.\n\n1. Object:\n   - Keys are strings/symbols.\n   - Insertion order is guaranteed for string keys; integer-like keys come first in ascending numeric order.\n2. Map:\n   - Keys can be any type.\n   - Maintains insertion order.\n3. WeakMap:\n   - Keys must be objects.\n   - Does not prevent garbage collection.\n\nSenior Insight:\nWeakMap is useful for caching without memory leaks.",
     "code": "const map = new Map();\nmap.set('a', 1);\n\nconst weakMap = new WeakMap();\nlet obj = {};\nweakMap.set(obj, 'data');"
   },
   {

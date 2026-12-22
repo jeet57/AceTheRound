@@ -584,7 +584,7 @@ use project references carefully.
     code: `// Optimize using composite projects`
   },
   {
-    qID: 16,
+    qID: 29,
     question: "How should React functional components be typed in modern TypeScript applications?",
     answer: `
 🚀 Senior Standard
@@ -638,7 +638,7 @@ function Header({ title }: Props) {
   },
 
   {
-    qID: 17,
+    qID: 30,
     question: "How do you correctly type children in React components?",
     answer: `
 🚀 Senior-Level Approach
@@ -679,7 +679,7 @@ function Card({ children }: Props) {
   },
 
   {
-    qID: 18,
+    qID: 31,
     question: "How do you type generic React components?",
     answer: `
 🚀 Enterprise Use Case

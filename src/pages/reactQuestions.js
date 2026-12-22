@@ -614,10 +614,10 @@ It allows side-effect handling in a declarative way.
 `,
     code: `MOUNTING PHASE                UPDATING PHASE                UNMOUNTING
 
-    constructor                    getDrivedStateFromProps      componentWillUnmount
-    getDrivedStateFromProps        shouldComponentUpdate
+    constructor                    getDerivedStateFromProps      componentWillUnmount
+    getDerivedStateFromProps        shouldComponentUpdate
     render                         render
-    ComponentDidMount              getSnapshotBeforeUpdate
+    componentDidMount              getSnapshotBeforeUpdate
                                    componentDidUpdate
     `,
   },
@@ -965,44 +965,35 @@ You're deploying to a static host (like GitHub Pages) where you can’t configur
   {
     qID: 33,
     question:
-      " How do you pass props to components in a route? Can you explain `useParams` and `useHistory` hooks?",
-    answer: ``,
-    code: `In React Router v6, you can’t directly pass props via the element prop like in older versions. Instead, you wrap the component and pass props manually.
-    const MyComponent = ({ message }) => {
-      return <h1>{message}</h1>;
-    };
-    
-    <Route
-      path="/example"
-      element={<MyComponent message="Hello from route!" />}
-    />
-    If you need dynamic values (like route params), you can use the useParams hook inside the component instead of passing props manually.
-    
-    🧭 2. useParams Hook
-    The useParams hook lets you access URL parameters in a component.
-    <Route path="/users/:id" element={<UserProfile />} />
-    In UserProfile.js:
-    import { useParams } from 'react-router-dom';
-    
-    const UserProfile = () => {
-      const { id } = useParams(); // 'id' comes from ':id' in the route
-      return <div>User ID: {id}</div>;
-    };
-    
-    🔙 3. useNavigate (replacement for useHistory in React Router v6)
-    import { useNavigate } from 'react-router-dom';
-    
-    const Login = () => {
-      const navigate = useNavigate();
-    
-      const handleLogin = () => {
-        // Do login logic
-        navigate('/dashboard'); // Redirect to dashboard after login
-      };
-    
-      return <button onClick={handleLogin}>Login</button>;
-    };
-     Note: In React Router v5, you’d use useHistory().push('/path'). In v6, use navigate('/path').`,
+      " How do you pass props to components in a route? Can you explain `useParams` and `useNavigate` hooks?",
+    answer: `React Router v6 lets you pass props directly through the element prop — the route's element is a normal JSX element, so any prop works. There is no need for a wrapper component.
+
+For dynamic values, useParams reads URL parameters inside the component. For programmatic navigation, useNavigate replaces the v5 useHistory hook.
+
+Common mistake: using useHistory in v6 code — it was removed. The v6 equivalent is const navigate = useNavigate().`,
+    code: `// Passing static props: element is plain JSX, so props work directly
+<Route path="/example" element={<MyComponent message="Hello from route!" />} />
+
+// Dynamic URL values: useParams
+<Route path="/users/:id" element={<UserProfile />} />
+
+const UserProfile = () => {
+  const { id } = useParams(); // 'id' comes from ':id' in the route
+  return <div>User ID: {id}</div>;
+};
+
+// Programmatic navigation: useNavigate (replaces v5 useHistory)
+const Login = () => {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    navigate('/dashboard');           // push
+    // navigate('/dashboard', { replace: true })  — replaces history entry
+    // navigate(-1)                  — go back
+  };
+
+  return <button onClick={handleLogin}>Login</button>;
+};`,
   },
   {
     qID: 34,
