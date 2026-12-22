@@ -33,7 +33,11 @@ test("old dead routes (/services/*) now fall through to 404 instead of a blank p
 });
 
 test("standalone NotFound has a go-home link", () => {
-  render(<NotFound title="Custom" />);
+  render(
+    <MemoryRouter>
+      <NotFound title="Custom" />
+    </MemoryRouter>
+  );
   expect(screen.getByText("Custom")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /go home/i })).toHaveAttribute("href", "/");
 });

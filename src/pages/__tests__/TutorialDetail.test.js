@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import TutorialDetail from "./TutorialDetail";
-import Tutorials from "./Tutorials";
+import TutorialDetail from "../TutorialDetail";
+import Tutorials from "../Tutorials";
 
 const renderAt = (path) =>
   render(

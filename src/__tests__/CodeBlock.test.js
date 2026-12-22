@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import CodeBlock from "../CodeBlock";
 
@@ -17,19 +17,23 @@ test("defaults to js language", () => {
 test("copies code to the clipboard and shows confirmation", async () => {
   const user = userEvent.setup();
   const writeText = jest.fn().mockResolvedValue();
-  Object.assign(navigator, { clipboard: { writeText } });
+  Object.defineProperty(navigator, "clipboard", {
+    value: { writeText },
+    configurable: true,
+  });
 
   render(<CodeBlock code="const a = 1;" />);
   await user.click(screen.getByRole("button", { name: /copy code/i }));
 
   expect(writeText).toHaveBeenCalledWith("const a = 1;");
-  await waitFor(() => expect(screen.getByText("Copied!")).toBeInTheDocument());
+  await screen.findByText("Copied!");
 });
 
 test("copy failure does not crash the component", async () => {
   const user = userEvent.setup();
-  Object.assign(navigator, {
-    clipboard: { writeText: jest.fn().mockRejectedValue(new Error("denied")) },
+  Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: jest.fn().mockRejectedValue(new Error("denied")) },
+    configurable: true,
   });
   jest.spyOn(console, "error").mockImplementation(() => {});
 

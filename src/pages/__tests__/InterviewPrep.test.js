@@ -2,9 +2,9 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import InterviewPrep from "./InterviewPrep";
-import { contentMap } from "../contentData";
-import { buildProgressKey, resetTopicProgress } from "../progress";
+import InterviewPrep from "../InterviewPrep";
+import { contentMap } from "../../contentData";
+import { buildProgressKey, resetTopicProgress } from "../../progress";
 
 const renderPrep = (url) =>
   render(
@@ -63,7 +63,7 @@ test("bookmarking and completing persist to localStorage", async () => {
   const user = userEvent.setup();
   renderPrep("/interview-prep?topic=css");
   await user.click(screen.getAllByRole("button", { name: /bookmark question/i })[0]);
-  await user.click(screen.getByRole("button", { name: /mark as completed/i }));
+  await user.click(screen.getAllByRole("button", { name: /mark as completed/i })[0]);
 
   const stored = JSON.parse(localStorage.getItem("acetheround.progress.v1"));
   const key = buildProgressKey("css", contentMap.css.content[0].qID);

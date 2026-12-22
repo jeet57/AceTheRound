@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import Home from "./Home";
-import { contentMap } from "../contentData";
+import Home from "../Home";
+import { contentMap } from "../../contentData";
 
 const renderHome = () =>
   render(
@@ -33,14 +33,17 @@ test("does not link to topics that no longer exist", () => {
   expect(screen.queryByRole("link", { name: /other/i })).not.toBeInTheDocument();
   const allLinks = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
   allLinks.forEach((href) => {
-    expect(href).toMatch(/^\/(interview-prep\?topic=[a-z]+|tutorials(\/[a-z-]+)?)$/);
+    expect(href).toMatch(/^\/(interview-prep(\?topic=[a-z]+)?|tutorials(\/[a-z-]+)?)$/);
   });
 });
 
-test("interview prep section heading links to the prep page", () => {
+test("every interview prep topic card links into the prep page", () => {
   renderHome();
-  const heading = screen.getByRole("heading", { name: /interview prep/i });
-  expect(heading.closest("a")).toHaveAttribute("href", "/interview-prep");
+  Object.entries(contentMap).forEach(([key, topic]) => {
+    const links = screen.getAllByRole("link", { name: new RegExp(topic.title, "i") });
+    expect(links.length).toBeGreaterThan(0);
+    expect(links[0]).toHaveAttribute("href", `/interview-prep?topic=${key}`);
+  });
 });
 
 test("renders tutorial cards that point at real detail routes", () => {

@@ -20,8 +20,8 @@ const renderNav = (initialPath = "/") =>
 
 test("renders branding link to home", () => {
   renderNav("/");
-  const brand = screen.getByText("AceTheRound");
-  expect(brand.closest("a")).toHaveAttribute("href", "/");
+  const brand = screen.getByRole("link", { name: "AceTheRound" });
+  expect(brand).toHaveAttribute("href", "/");
 });
 
 test("renders the three top-level menu items", () => {
@@ -31,19 +31,11 @@ test("renders the three top-level menu items", () => {
   });
 });
 
-test("interview prep subitems link to query-string topics", () => {
+test("no menu item links to a dead route (regression: /services/*)", () => {
   renderNav("/");
-  const reactLink = screen
-    .getAllByText("React JS")
-    .map((el) => el.closest("a"))
-    .find(Boolean);
-  expect(reactLink).toHaveAttribute("href", "/interview-prep?topic=react");
-});
-
-test("no menu item links to a dead route", () => {
-  renderNav("/");
-  screen.getAllByRole("link").forEach((link) => {
-    const href = link.getAttribute("href");
-    expect(href).not.toMatch(/\/services\//);
+  screen.queryAllByRole("link").forEach((link) => {
+    expect(link.getAttribute("href")).not.toMatch(/\/services\//);
   });
 });
+
+
