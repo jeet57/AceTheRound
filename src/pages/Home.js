@@ -1,13 +1,17 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { Box, Paper, Typography } from "@mui/material";
+import { Box, Paper, Typography, Chip } from "@mui/material";
 import CodeIcon from "@mui/icons-material/Code";
-import HtmlIcon from "@mui/icons-material/Html";
 import CssIcon from "@mui/icons-material/Palette";
 import JavascriptIcon from "@mui/icons-material/Javascript";
-import StorageIcon from "@mui/icons-material/Storage";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import QuizIcon from "@mui/icons-material/Quiz";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import DescriptionIcon from "@mui/icons-material/Description";
+import TerminalIcon from "@mui/icons-material/Terminal";
+import AppLink from "../AppLink";
 import menuData from "../menuData";
+import { contentMap } from "../contentData";
 
 export const ReactIcon = ({ size = 40, color = "#61DAFB" }) => (
   <svg
@@ -26,85 +30,132 @@ export const ReactIcon = ({ size = 40, color = "#61DAFB" }) => (
 );
 
 const iconMap = {
-  "Web Development": <CodeIcon fontSize="large" />,
-  SEO: <StorageIcon fontSize="large" />,
   "React JS": <ReactIcon size={36} />,
   JavaScript: <JavascriptIcon fontSize="large" />,
-  Redux: <CodeIcon fontSize="large" />,
+  Redux: <MenuBookIcon fontSize="large" />,
   TypeScript: <CodeIcon fontSize="large" />,
   Github: <GitHubIcon fontSize="large" />,
   CSS: <CssIcon fontSize="large" />,
-  HTML: <HtmlIcon fontSize="large" />,
-  Coding: <CodeIcon fontSize="large" />,
+  HTML: <CodeIcon fontSize="large" />,
+  Coding: <TerminalIcon fontSize="large" />,
+  Miscellaneous: <HelpOutlineIcon fontSize="large" />,
+  Other: <DescriptionIcon fontSize="large" />,
+};
+
+const sectionMeta = {
+  "Interview Prep": {
+    description: "Topic-wise question banks for frontend interviews.",
+    icon: <QuizIcon fontSize="small" sx={{ mr: 1, verticalAlign: "bottom" }} />,
+  },
+  Tutorials: {
+    description: "Guided reading on core engineering topics.",
+    icon: <MenuBookIcon fontSize="small" sx={{ mr: 1, verticalAlign: "bottom" }} />,
+  },
 };
 
 export default function Home() {
-  // CodeBlock-inspired color palette
-  const colors = [
-    "#f6f8fa", // light code background
-    "#eaecef", // output background
-    "#e1e4e8", // header bg in CodeBlock
-    "#d1d5da", // subtle darker gray
-    "#c6cbd1", // even darker for variety
-  ];
+  const sections = menuData.filter((main) => main.path !== "/");
 
   return (
-    <Box sx={{ p: 3, minHeight: "100vh" }}>
-      {menuData
-        .filter((main) => main.path !== "/")
-        .map((main) => (
-          <Box key={main.title} sx={{ mb: 4 }}>
-            <Typography variant="h5" sx={{ mb: 2, fontWeight: "bold" }}>
-              <Link
-                to={main.path}
-                style={{ textDecoration: "none", color: "inherit" }}
-              >
-                {main.title}
-              </Link>
+    <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1200, mx: "auto" }}>
+      <Box sx={{ textAlign: "center", py: { xs: 4, md: 6 } }}>
+        <Typography
+          variant="h3"
+          component="h1"
+          sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "2rem", md: "3rem" } }}
+        >
+          AceTheRound
+        </Typography>
+        <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400 }}>
+          Interview preparation and learning for frontend engineers.
+        </Typography>
+      </Box>
+
+      {sections.map((main) => {
+        const meta = sectionMeta[main.title] || {};
+        return (
+          <Box key={main.title} sx={{ mb: 6 }}>
+            <Typography
+              variant="h5"
+              sx={{ mb: 0.5, fontWeight: 700 }}
+              component={AppLink}
+              to={main.path}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              {meta.icon}
+              {main.title}
             </Typography>
+            {meta.description && (
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {meta.description}
+              </Typography>
+            )}
 
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  sm: "repeat(2, 1fr)",
+                  md: "repeat(auto-fit, minmax(220px, 1fr))",
+                },
                 gap: 2,
               }}
             >
-              {(main.subItems || [main]).map((item, subIndex) => (
-                <Link
-                  key={item.title}
-                  to={item.path}
-                  style={{ textDecoration: "none" }}
-                >
-                  <Paper
-                    elevation={2}
-                    sx={{
-                      height: 150,
-                      bgcolor: colors[subIndex % colors.length],
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: 2,
-                      fontWeight: "bold",
-                      fontSize: "1.25rem",
-                      color: "#000",
-                      textAlign: "center",
-                      transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                      "&:hover": {
-                        transform: "translateY(-4px)",
-                        boxShadow: 4,
-                      },
-                    }}
+              {(main.subItems || [main]).map((item) => {
+                const topicKey = new URLSearchParams(
+                  item.path.split("?")[1] || ""
+                ).get("topic");
+                const count = topicKey
+                  ? (contentMap[topicKey]?.content || []).length
+                  : null;
+
+                return (
+                  <AppLink
+                    key={item.title}
+                    to={item.path}
+                    style={{ textDecoration: "none" }}
                   >
-                    {iconMap[item.title] || <CodeIcon fontSize="large" />}
-                    {item.title}
-                  </Paper>
-                </Link>
-              ))}
+                    <Paper
+                      elevation={2}
+                      sx={{
+                        height: "100%",
+                        minHeight: 150,
+                        p: 2,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: 2,
+                        color: "text.primary",
+                        textAlign: "center",
+                        transition:
+                          "transform 0.2s ease, box-shadow 0.2s ease",
+                        "&:hover": {
+                          transform: "translateY(-4px)",
+                          boxShadow: 6,
+                        },
+                      }}
+                    >
+                      <Box sx={{ mb: 1 }}>
+                        {iconMap[item.title] || <CodeIcon fontSize="large" />}
+                      </Box>
+                      <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>
+                      {count != null && (
+                        <Chip
+                          size="small"
+                          label={`${count} question${count === 1 ? "" : "s"}`}
+                          sx={{ mt: 1 }}
+                        />
+                      )}
+                    </Paper>
+                  </AppLink>
+                );
+              })}
             </Box>
           </Box>
-        ))}
+        );
+      })}
     </Box>
   );
 }

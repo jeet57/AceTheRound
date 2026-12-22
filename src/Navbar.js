@@ -1,4 +1,3 @@
-// src/components/Navbar.js
 import React, { useState } from "react";
 import {
   AppBar,
@@ -21,7 +20,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useTheme } from "@mui/material/styles";
-import { Link as RouterLink } from "react-router-dom";
+import AppLink from "./AppLink";
 import menuData from "./menuData";
 
 const Navbar = () => {
@@ -32,6 +31,8 @@ const Navbar = () => {
   const [openIndex, setOpenIndex] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerSubMenuOpen, setDrawerSubMenuOpen] = useState({});
+
+  const { confirmIfEditing, setConfirmIfEditing } = useProgressRoute();
 
   const handleMenuOpen = (event, index) => {
     setAnchorEl(event.currentTarget);
@@ -54,24 +55,47 @@ const Navbar = () => {
     }));
   };
 
+  const closeDrawer = () => {
+    if (confirmIfEditing && !confirmIfEditing()) return;
+    setDrawerOpen(false);
+  };
+
+  const handleDrawerClose = (_event) => {
+    // Only close if the user initiated it (click / Escape); ignore programmatic
+    // resets. Guard keeps unsaved work from being discarded.
+    if (confirmIfEditing && !confirmIfEditing()) return;
+    setDrawerOpen(false);
+  };
+
+  const handleGuardedNav = (event) => {
+    if (confirmIfEditing && !confirmIfEditing()) {
+      event.preventDefault();
+      handleMenuClose();
+    }
+  };
+
   return (
     <>
       <AppBar position="static">
         <Toolbar>
-          <Typography variant="h6"
-  sx={{ flexGrow: 1, cursor: "pointer" }}
-  component={RouterLink}
-  to="/"
-  style={{ textDecoration: "none", color: "inherit" }}>
+          <Typography
+            variant="h6"
+            sx={{ flexGrow: 1, cursor: "pointer" }}
+            component={AppLink}
+            to="/"
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
             AceTheRound
           </Typography>
 
           {isMobile ? (
-            <>
-              <IconButton color="inherit" onClick={toggleDrawer}>
-                <MenuIcon />
-              </IconButton>
-            </>
+            <IconButton
+              color="inherit"
+              onClick={toggleDrawer}
+              aria-label="Open navigation menu"
+            >
+              <MenuIcon />
+            </IconButton>
           ) : (
             <Box sx={{ display: "flex", gap: 2 }}>
               {menuData.map((item, index) => (
@@ -100,9 +124,9 @@ const Navbar = () => {
                         {item.subItems.map((sub, subIndex) => (
                           <MenuItem
                             key={subIndex}
-                            component={RouterLink}
+                            component={AppLink}
                             to={sub.path}
-                            onClick={handleMenuClose}
+                            onClick={handleGuardedNav}
                           >
                             {sub.title}
                           </MenuItem>
@@ -110,11 +134,7 @@ const Navbar = () => {
                       </Menu>
                     </>
                   ) : (
-                    <Button
-                      color="inherit"
-                      component={RouterLink}
-                      to={item.path}
-                    >
+                    <Button color="inherit" component={AppLink} to={item.path}>
                       {item.title}
                     </Button>
                   )}
@@ -126,7 +146,7 @@ const Navbar = () => {
       </AppBar>
 
       {/* Drawer for mobile */}
-      <Drawer anchor="left" open={drawerOpen} onClose={toggleDrawer}>
+      <Drawer anchor="left" open={drawerOpen} onClose={handleDrawerClose}>
         <Box sx={{ width: 250, mt: 2 }} role="presentation">
           <List>
             {menuData.map((item, index) => (
@@ -134,9 +154,7 @@ const Navbar = () => {
                 {item.subItems ? (
                   <>
                     <ListItem disablePadding>
-                      <ListItemButton
-                        onClick={() => toggleDrawerSubMenu(index)}
-                      >
+                      <ListItemButton onClick={() => toggleDrawerSubMenu(index)}>
                         <ListItemText primary={item.title} />
                         {drawerSubMenuOpen[index] ? (
                           <ExpandLess />
@@ -154,10 +172,13 @@ const Navbar = () => {
                         {item.subItems.map((sub, subIndex) => (
                           <ListItemButton
                             key={subIndex}
-                            component={RouterLink}
+                            component={AppLink}
                             to={sub.path}
                             sx={{ pl: 4 }}
-                            onClick={toggleDrawer}
+                            onClick={(e) => {
+                              closeDrawer();
+                              handleGuardedNav(e);
+                            }}
                           >
                             <ListItemText primary={sub.title} />
                           </ListItemButton>
@@ -168,15 +189,15 @@ const Navbar = () => {
                 ) : (
                   <ListItem disablePadding>
                     <ListItemButton
-                      component={RouterLink}
+                      component={AppLink}
                       to={item.path}
-                      onClick={toggleDrawer}
+                      onClick={closeDrawer}
                     >
                       <ListItemText primary={item.title} />
                     </ListItemButton>
                   </ListItem>
                 )}
-              </React.Fragment>
+              </>
             ))}
           </List>
         </Box>
@@ -186,4 +207,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
