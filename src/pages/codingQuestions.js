@@ -2346,7 +2346,7 @@ console.log(convertCurrency(100, "INR", "EUR")); // Output will depend on the ra
 
 const validateCreditCard = (str) => {
   // initial step
-  str = str.replace(/\D/g, "");
+ str = str.replace(/[^0-9]/g, "");
 
   // step 1: Reverse the Digits:
   let revNum = "";
