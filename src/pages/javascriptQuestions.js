@@ -3,7 +3,7 @@ export const javascriptQuestions =[
     "qID": 1,
     "question": "What is JavaScript?",
     "answer": "JavaScript is a high-level, interpreted, single-threaded programming language used to build interactive web applications.\n\n1. It is event-driven and asynchronous.\n2. It follows prototype-based inheritance.\n3. It runs in browser and server environments (Node.js).\n4. It is dynamically typed.\n\nSenior Insight:\nModern engines like V8 use JIT compilation to optimize frequently executed code.",
-    "code": "console.log(typeof function(){}); // 'function'\n\nfunction greet(name) {\n  return `Hello ${name}`;\n}\n\nconsole.log(greet('Jitendra'));"
+   "code": "console.log(typeof function(){}); // 'function'\n\nfunction greet(name) {\n  return 'Hello ' + name;\n}\n\nconsole.log(greet('Jitendra'));"
   },
   {
     "qID": 2,
@@ -159,7 +159,7 @@ export const javascriptQuestions =[
     "qID": 27,
     "question": "Explain Prototype and Prototype Chain.",
     "answer": "Every JavaScript object has an internal [[Prototype]] reference.\n\n1. Property lookup checks object first.\n2. If not found, searches prototype chain.\n3. Chain continues until null.\n\nSenior Insight:\nPrototype mutation at runtime can cause performance de-optimization.",
-    "code": "function Person(name) {\n  this.name = name;\n}\n\nPerson.prototype.greet = function() {\n  return `Hello ${this.name}`;\n};\n\nconst user = new Person('Jitendra');\nconsole.log(user.greet());"
+   "code": "function Person(name) {\n  this.name = name;\n}\n\nPerson.prototype.greet = function() {\n  return 'Hello ' + this.name;\n};\n\nconst user = new Person('Jitendra');\nconsole.log(user.greet());"
   },
   {
     "qID": 28,
